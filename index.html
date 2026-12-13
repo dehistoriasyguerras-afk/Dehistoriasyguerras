@@ -47,9 +47,10 @@
         
         .header-logo {
             height: 110px; 
-            width: auto; 
+            width: 110px; 
             max-width: 100%;
-            object-fit: contain; 
+            object-fit: cover;
+            border-radius: 8px;
             position: relative;
             z-index: 5; 
         }
@@ -358,7 +359,7 @@
                 padding: 10px 10px;
                 min-height: 70px;
             }
-            .header-logo { height: 50px; flex-shrink: 0; }
+            .header-logo { height: 50px; width: 50px; border-radius: 5px; flex-shrink: 0; }
             .titulos-container { flex: 1; justify-content: flex-start; min-width: 0; }
             header h1 { font-size: clamp(0.85rem, 4.1vw, 1.35rem); text-align: left; }
 
@@ -416,7 +417,7 @@
 </div>
 
 <header id="zona-cabecera">
-    <img src="logo.png" alt="Escudo D&G" class="header-logo" id="logo-principal">
+    <img src="logo.png" alt="Escudo DG" class="header-logo" id="logo-principal">
     <div class="titulos-container">
         <h1 id="titulo-principal">De Historias y Guerras</h1>
         <h2 id="lema-emergente">Geopolítica, Historia, Actualidad</h2>
