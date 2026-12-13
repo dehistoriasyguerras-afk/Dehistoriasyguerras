@@ -59,6 +59,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            z-index: 6;
         }
 
         header h1 { 
@@ -78,37 +79,25 @@
 
         header h1 span {
             display: inline-block;
-            transition: transform 0.3s cubic-bezier(0.2, 1, 0.3, 1), opacity 0.3s, filter 0.3s, color 0.25s ease, text-shadow 0.25s ease;
+            transition: transform 0.3s cubic-bezier(0.2, 1, 0.3, 1), opacity 0.3s, filter 0.3s, color 0.2s ease;
             transform-origin: bottom center;
             will-change: transform;
         }
 
-        /* D CONVERTIDA EN BOTÓN DE REPRODUCCIÓN AL REAPARECER EL TÍTULO */
-        header h1 span.letra-play-activa {
+        /* "D" CONVERTIDA EN SÍMBOLO DE PLAY / PAUSE CON LA ESTÉTICA DEL TÍTULO */
+        header h1 span.letra-simbolo-audio {
             cursor: pointer;
             color: var(--news-red);
-            position: relative;
-            padding: 0 0.06em;
-            border-radius: 4px;
-            text-shadow: 0 0 12px rgba(184, 0, 0, 0.25);
+            font-family: 'Georgia', serif;
+            font-weight: 900;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
         }
 
-        header h1 span.letra-play-activa::after {
-            content: "\25B6";
-            font-family: Arial, sans-serif;
-            font-size: 0.28em;
-            vertical-align: super;
-            margin-left: 0.08em;
-            color: var(--news-red);
-        }
-
-        header h1 span.letra-play-activa.reproduciendo::after {
-            content: "\23F8";
-        }
-
-        header h1 span.letra-play-activa:hover {
+        header h1 span.letra-simbolo-audio:hover,
+        header h1 span.letra-simbolo-audio.reproduciendo {
             color: #000;
-            text-shadow: 0 0 14px rgba(184, 0, 0, 0.45);
         }
 
         #lema-emergente {
@@ -709,36 +698,71 @@ function cargarVideoBeso() {
     }
 }
 
-// --- AUDIO DE CABECERA EN LA "D" DE "DE HISTORIAS Y GUERRAS" ---
+// --- AUDIO DE CABECERA: LA "D" SE CONVIERTE EN ▶ (Y AL REPRODUCIR EN ⏸) ---
 const audioHimno = new Audio('si_me_quieres_escribir.mp3');
-audioHimno.preload = 'none';
+audioHimno.preload = 'auto';
 let botonPlayD = null;
+let audioListenerRegistrado = false;
 
-function activarBotonPlayEnD() {
+function actualizarSimboloD() {
+    if (!botonPlayD) return;
+    if (!audioHimno.paused) {
+        botonPlayD.textContent = '⏸';
+        botonPlayD.classList.add('reproduciendo');
+        botonPlayD.title = 'Pausar "Si me quieres escribir"';
+    } else {
+        botonPlayD.textContent = '▶';
+        botonPlayD.classList.remove('reproduciendo');
+        botonPlayD.title = 'Reproducir "Si me quieres escribir"';
+    }
+}
+
+function alternarAudioHimno(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    if (!botonPlayD) return;
+
+    if (audioHimno.paused) {
+        const promesa = audioHimno.play();
+        if (promesa && typeof promesa.then === 'function') {
+            promesa.then(() => {
+                actualizarSimboloD();
+            }).catch(() => {
+                botonPlayD.title = 'No se pudo reproducir el audio (revisa el archivo MP3)';
+            });
+        } else {
+            actualizarSimboloD();
+        }
+    } else {
+        audioHimno.pause();
+        actualizarSimboloD();
+    }
+}
+
+function convertirDEnSimboloPlay() {
     const primeraLetra = document.querySelector('#titulo-principal span');
     if (!primeraLetra) return;
 
     botonPlayD = primeraLetra;
-    botonPlayD.classList.add('letra-play-activa');
-    botonPlayD.title = 'Reproducir o pausar "Si me quieres escribir"';
+    botonPlayD.classList.add('letra-simbolo-audio');
     botonPlayD.setAttribute('role', 'button');
-    botonPlayD.setAttribute('aria-label', 'Reproducir o pausar Si me quieres escribir');
+    botonPlayD.setAttribute('tabindex', '0');
+    actualizarSimboloD();
 
-    botonPlayD.onclick = function(e) {
-        e.stopPropagation();
-        if (audioHimno.paused) {
-            audioHimno.play().then(() => {
-                botonPlayD.classList.add('reproduciendo');
-            }).catch(() => {});
-        } else {
-            audioHimno.pause();
-            botonPlayD.classList.remove('reproduciendo');
-        }
-    };
-
-    audioHimno.onended = function() {
-        if (botonPlayD) botonPlayD.classList.remove('reproduciendo');
-    };
+    if (!audioListenerRegistrado) {
+        audioListenerRegistrado = true;
+        botonPlayD.addEventListener('click', alternarAudioHimno);
+        botonPlayD.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                alternarAudioHimno(e);
+            }
+        });
+        audioHimno.addEventListener('play', actualizarSimboloD);
+        audioHimno.addEventListener('pause', actualizarSimboloD);
+        audioHimno.addEventListener('ended', actualizarSimboloD);
+    }
 }
 
 // Pestañas CON MEMORIA
@@ -905,7 +929,7 @@ window.addEventListener("load", function() {
                 span.style.filter = 'blur(0)';
             });
             if(bala.parentNode) bala.remove();
-            activarBotonPlayEnD();
+            convertirDEnSimboloPlay();
         }, 7600); 
         
     }, 800);
