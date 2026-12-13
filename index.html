@@ -84,20 +84,31 @@
             will-change: transform;
         }
 
-        /* "D" CONVERTIDA EN SÍMBOLO DE PLAY / PAUSE CON LA ESTÉTICA DEL TÍTULO */
+        /* "D" CONVERTIDA EN SÍMBOLO NEGRO DE MISMA ALTURA */
         header h1 span.letra-simbolo-audio {
             cursor: pointer;
-            color: var(--news-red);
-            font-family: 'Georgia', serif;
-            font-weight: 900;
+            color: #111;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: -0.05em;
+            margin-right: 0.04em;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
             touch-action: manipulation;
         }
 
-        header h1 span.letra-simbolo-audio:hover,
-        header h1 span.letra-simbolo-audio.reproduciendo {
-            color: #000;
+        header h1 span.letra-simbolo-audio svg {
+            width: 0.72em;
+            height: 0.72em;
+            fill: currentColor;
+            display: block;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        header h1 span.letra-simbolo-audio:hover svg {
+            transform: scale(1.06);
+            opacity: 0.75;
         }
 
         #lema-emergente {
@@ -698,20 +709,23 @@ function cargarVideoBeso() {
     }
 }
 
-// --- AUDIO DE CABECERA: LA "D" SE CONVIERTE EN ▶ (Y AL REPRODUCIR EN ⏸) ---
+// --- AUDIO DE CABECERA: LA "D" SE CONVIERTE EN SÍMBOLO NEGRO DE MISMA ALTURA ---
 const audioHimno = new Audio('si_me_quieres_escribir.mp3');
 audioHimno.preload = 'auto';
 let botonPlayD = null;
 let audioListenerRegistrado = false;
 
+const SVG_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5,3 20,12 5,21"></polygon></svg>';
+const SVG_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18"></rect><rect x="14" y="3" width="5" height="18"></rect></svg>';
+
 function actualizarSimboloD() {
     if (!botonPlayD) return;
     if (!audioHimno.paused) {
-        botonPlayD.textContent = '⏸';
+        botonPlayD.innerHTML = SVG_PAUSE;
         botonPlayD.classList.add('reproduciendo');
         botonPlayD.title = 'Pausar "Si me quieres escribir"';
     } else {
-        botonPlayD.textContent = '▶';
+        botonPlayD.innerHTML = SVG_PLAY;
         botonPlayD.classList.remove('reproduciendo');
         botonPlayD.title = 'Reproducir "Si me quieres escribir"';
     }
@@ -730,7 +744,7 @@ function alternarAudioHimno(e) {
             promesa.then(() => {
                 actualizarSimboloD();
             }).catch(() => {
-                botonPlayD.title = 'No se pudo reproducir el audio (revisa el archivo MP3)';
+                botonPlayD.title = 'No se pudo reproducir el audio';
             });
         } else {
             actualizarSimboloD();
