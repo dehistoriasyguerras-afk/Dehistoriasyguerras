@@ -78,9 +78,37 @@
 
         header h1 span {
             display: inline-block;
-            transition: transform 0.3s cubic-bezier(0.2, 1, 0.3, 1), opacity 0.3s, filter 0.3s;
+            transition: transform 0.3s cubic-bezier(0.2, 1, 0.3, 1), opacity 0.3s, filter 0.3s, color 0.25s ease, text-shadow 0.25s ease;
             transform-origin: bottom center;
             will-change: transform;
+        }
+
+        /* D CONVERTIDA EN BOTÓN DE REPRODUCCIÓN AL REAPARECER EL TÍTULO */
+        header h1 span.letra-play-activa {
+            cursor: pointer;
+            color: var(--news-red);
+            position: relative;
+            padding: 0 0.06em;
+            border-radius: 4px;
+            text-shadow: 0 0 12px rgba(184, 0, 0, 0.25);
+        }
+
+        header h1 span.letra-play-activa::after {
+            content: "\25B6";
+            font-family: Arial, sans-serif;
+            font-size: 0.28em;
+            vertical-align: super;
+            margin-left: 0.08em;
+            color: var(--news-red);
+        }
+
+        header h1 span.letra-play-activa.reproduciendo::after {
+            content: "\23F8";
+        }
+
+        header h1 span.letra-play-activa:hover {
+            color: #000;
+            text-shadow: 0 0 14px rgba(184, 0, 0, 0.45);
         }
 
         #lema-emergente {
@@ -681,6 +709,38 @@ function cargarVideoBeso() {
     }
 }
 
+// --- AUDIO DE CABECERA EN LA "D" DE "DE HISTORIAS Y GUERRAS" ---
+const audioHimno = new Audio('si_me_quieres_escribir.mp3');
+audioHimno.preload = 'none';
+let botonPlayD = null;
+
+function activarBotonPlayEnD() {
+    const primeraLetra = document.querySelector('#titulo-principal span');
+    if (!primeraLetra) return;
+
+    botonPlayD = primeraLetra;
+    botonPlayD.classList.add('letra-play-activa');
+    botonPlayD.title = 'Reproducir o pausar "Si me quieres escribir"';
+    botonPlayD.setAttribute('role', 'button');
+    botonPlayD.setAttribute('aria-label', 'Reproducir o pausar Si me quieres escribir');
+
+    botonPlayD.onclick = function(e) {
+        e.stopPropagation();
+        if (audioHimno.paused) {
+            audioHimno.play().then(() => {
+                botonPlayD.classList.add('reproduciendo');
+            }).catch(() => {});
+        } else {
+            audioHimno.pause();
+            botonPlayD.classList.remove('reproduciendo');
+        }
+    };
+
+    audioHimno.onended = function() {
+        if (botonPlayD) botonPlayD.classList.remove('reproduciendo');
+    };
+}
+
 // Pestañas CON MEMORIA
 let geopoliticaVisitada = false;
 
@@ -844,7 +904,8 @@ window.addEventListener("load", function() {
                 span.style.opacity = '1';
                 span.style.filter = 'blur(0)';
             });
-            if(bala.parentNode) bala.remove(); 
+            if(bala.parentNode) bala.remove();
+            activarBotonPlayEnD();
         }, 7600); 
         
     }, 800);
