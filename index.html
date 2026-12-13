@@ -101,7 +101,8 @@
         header h1 span.letra-simbolo-audio svg {
             width: 0.72em;
             height: 0.72em;
-            fill: currentColor;
+            fill: #111;
+            color: #111;
             display: block;
             transition: transform 0.2s ease, opacity 0.2s ease;
         }
@@ -355,32 +356,45 @@
                 justify-content: flex-start; 
                 gap: 10px;
                 padding: 10px 10px;
-                min-height: 70px; /* Cabecera fina */
+                min-height: 70px;
             }
             .header-logo { height: 50px; flex-shrink: 0; }
-            .titulos-container { flex: 1; justify-content: flex-start; }
-            header h1 { font-size: clamp(0.9rem, 4.5vw, 1.4rem); text-align: left; }
+            .titulos-container { flex: 1; justify-content: flex-start; min-width: 0; }
+            header h1 { font-size: clamp(0.85rem, 4.1vw, 1.35rem); text-align: left; }
+
+            header h1 span.letra-simbolo-audio svg {
+                width: 14px;
+                height: 14px;
+                min-width: 14px;
+                min-height: 14px;
+            }
             
             #lema-emergente {
                 left: 0;
-                transform: translate(0, -50%);
-                font-size: clamp(0.7rem, 2.5vw, 1rem); 
+                right: 0;
+                width: 100%;
+                transform: translateY(-50%);
+                font-size: clamp(0.62rem, 2.8vw, 0.88rem);
+                letter-spacing: 0.8px;
+                white-space: normal;
+                text-align: center;
+                line-height: 1.15;
             }
-            #lema-emergente.visible { transform: translate(0, -50%); }
+            #lema-emergente.visible { transform: translateY(-50%); }
             
             .bala-negra { height: 6px; width: 30px; }
 
             /* NAVEGACIÓN EN UNA SOLA LÍNEA DE 1 */
             nav {
-                flex-wrap: nowrap; /* ESTO FUERZA A QUE NO SALTEN DE LÍNEA */
-                overflow: hidden; /* Nada de barras de scroll raras */
+                flex-wrap: nowrap;
+                overflow: hidden;
             }
             nav button { 
-                padding: 12px 1px; /* Casi nada de margen entre botones */
-                font-size: clamp(0.55rem, 2.2vw, 0.8rem); /* Letra ultra elástica */
-                flex: 1; /* Ocupan todo el ancho por igual */
-                min-width: 0; /* Permite comprimir las palabras */
-                letter-spacing: -0.3px; /* Junta las letras un poquito */
+                padding: 12px 1px;
+                font-size: clamp(0.55rem, 2.2vw, 0.8rem);
+                flex: 1;
+                min-width: 0;
+                letter-spacing: -0.3px;
                 text-align: center;
             }
 
