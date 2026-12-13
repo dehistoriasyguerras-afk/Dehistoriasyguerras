@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>De Historias y Guerras | Crónica Histórica</title>
     
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%23000000'/%3E%3Cpath d='M50 14 L82 26 V54 C82 73 66 85 50 92 C34 85 18 73 18 54 V26 Z' fill='none' stroke='%23ffffff' stroke-width='5'/%3E%3Cline x1='50' y1='14' x2='50' y2='92' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M25 32 H38 C43 32 45 36 45 43 V65 C45 72 41 76 34 76 H25 Z M32 39 V69 H35 C37 69 38 67 38 64 V44 C38 41 37 39 35 39 Z' fill='%23ffffff'/%3E%3Cpath d='M75 32 H58 C54 32 53 35 53 40 V68 C53 73 55 76 60 76 H75 V54 H63 V60 H68 V69 H61 C60 69 60 68 60 66 V41 C60 39 61 39 62 39 H75 Z' fill='%23ffffff'/%3E%3C/svg%3E">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
@@ -49,10 +49,11 @@
             height: 110px; 
             width: 110px; 
             max-width: 100%;
-            object-fit: cover;
             border-radius: 8px;
+            flex-shrink: 0;
             position: relative;
             z-index: 5; 
+            display: block;
         }
 
         .titulos-container {
@@ -417,7 +418,13 @@
 </div>
 
 <header id="zona-cabecera">
-    <img src="logo.png" alt="Escudo DG" class="header-logo" id="logo-principal">
+    <svg id="logo-principal" class="header-logo" viewBox="0 0 100 100" role="img" aria-label="Escudo DG">
+        <rect width="100" height="100" rx="12" fill="#000000"/>
+        <path d="M50 14 L82 26 V54 C82 73 66 85 50 92 C34 85 18 73 18 54 V26 Z" fill="none" stroke="#ffffff" stroke-width="5"/>
+        <line x1="50" y1="14" x2="50" y2="92" stroke="#ffffff" stroke-width="4"/>
+        <path d="M25 32 H38 C43 32 45 36 45 43 V65 C45 72 41 76 34 76 H25 Z M32 39 V69 H35 C37 69 38 67 38 64 V44 C38 41 37 39 35 39 Z" fill="#ffffff"/>
+        <path d="M75 32 H58 C54 32 53 35 53 40 V68 C53 73 55 76 60 76 H75 V54 H63 V60 H68 V69 H61 C60 69 60 68 60 66 V41 C60 39 61 39 62 39 H75 Z" fill="#ffffff"/>
+    </svg>
     <div class="titulos-container">
         <h1 id="titulo-principal">De Historias y Guerras</h1>
         <h2 id="lema-emergente">Geopolítica, Historia, Actualidad</h2>
