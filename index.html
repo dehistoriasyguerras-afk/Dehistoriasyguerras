@@ -16,8 +16,8 @@
     <meta property="og:site_name" content="De Historias y Guerras">
     <meta property="og:title" content="De Historias y Guerras | Crónica Histórica">
     <meta property="og:description" content="Divulgación histórica, memoria democrática, entrevistas, geopolítica y actualidad en De Historias y Guerras.">
-    <meta property="og:image" content="https://www.dehistoriasyguerras.com/logo-dg.png?v=2">
-    <meta property="og:image:secure_url" content="https://www.dehistoriasyguerras.com/logo-dg.png?v=2">
+    <meta property="og:image" content="https://www.dehistoriasyguerras.com/logo.png">
+    <meta property="og:image:secure_url" content="https://www.dehistoriasyguerras.com/logo.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1024">
     <meta property="og:image:height" content="1024">
@@ -26,7 +26,7 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="De Historias y Guerras | Crónica Histórica">
     <meta name="twitter:description" content="Divulgación histórica, memoria democrática, entrevistas, geopolítica y actualidad en De Historias y Guerras.">
-    <meta name="twitter:image" content="https://www.dehistoriasyguerras.com/logo-dg.png?v=2">
+    <meta name="twitter:image" content="https://www.dehistoriasyguerras.com/logo.png">
     
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%23000000'/%3E%3Cpath d='M50 14 L82 26 V54 C82 73 66 85 50 92 C34 85 18 73 18 54 V26 Z' fill='none' stroke='%23ffffff' stroke-width='5'/%3E%3Cline x1='50' y1='14' x2='50' y2='92' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M25 32 H38 C43 32 45 36 45 43 V65 C45 72 41 76 34 76 H25 Z M32 39 V69 H35 C37 69 38 67 38 64 V44 C38 41 37 39 35 39 Z' fill='%23ffffff'/%3E%3Cpath d='M75 32 H58 C54 32 53 35 53 40 V68 C53 73 55 76 60 76 H75 V54 H63 V60 H68 V69 H61 C60 69 60 68 60 66 V41 C60 39 61 39 62 39 H75 Z' fill='%23ffffff'/%3E%3C/svg%3E">
     
@@ -44,7 +44,7 @@
           "url": "https://www.dehistoriasyguerras.com/",
           "inLanguage": "es",
           "description": "Crónica histórica, memoria democrática, entrevistas, geopolítica y actualidad.",
-          "image": "https://www.dehistoriasyguerras.com/logo-dg.png?v=2",
+          "image": "https://www.dehistoriasyguerras.com/logo.png",
           "publisher": {
             "@id": "https://www.dehistoriasyguerras.com/#person"
           }
@@ -59,6 +59,22 @@
             "https://www.tiktok.com/@dehistoriasyguerras",
             "https://www.instagram.com/dehistoriasyguerras/"
           ]
+        },
+        {
+          "@type": "VideoObject",
+          "name": "Entrevista a Míster Jägger y otros en la acampada por la vivienda en Sol",
+          "description": "Voces desde la Puerta del Sol sobre el acceso a la vivienda, el alquiler, la organización vecinal y los desahucios con Míster Jägger.",
+          "thumbnailUrl": "https://www.dehistoriasyguerras.com/portada_jagger.jpg",
+          "contentUrl": "https://www.dehistoriasyguerras.com/entrevista_jagger.mp4",
+          "uploadDate": "2026-02-20T12:00:00+01:00"
+        },
+        {
+          "@type": "VideoObject",
+          "name": "Entrevista a Sergio Gómez Reyes, alcalde de Marinaleda",
+          "description": "Avance de la entrevista realizada a Sergio Gómez Reyes, alcalde de Marinaleda, sobre el modelo municipal y la lucha por la vivienda.",
+          "thumbnailUrl": "https://www.dehistoriasyguerras.com/portada2.jpg",
+          "contentUrl": "https://www.dehistoriasyguerras.com/entrevista2.MP4",
+          "uploadDate": "2026-02-15T12:00:00+01:00"
         },
         {
           "@type": "ImageGallery",
@@ -660,6 +676,15 @@
             font-weight: bold; 
             color: var(--ink-black);
             line-height: 1.25;
+        }
+
+        .video-card h3 a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .video-card h3 a:hover {
+            color: var(--news-red);
         }
         
         video, .img-seccion { 
@@ -1319,16 +1344,17 @@
 
     <div id="entrevistas" class="tab-content">
         <div class="video-card">
-            <h3>Entrevista a Míster Jägger y otros en la acampada por la vivienda en Sol</h3>
+            <h3><a href="entrevista-mister-jagger-sol.html">Entrevista a Míster Jägger y otros en la acampada por la vivienda en Sol</a></h3>
             <video controls playsinline poster="portada_jagger.jpg" preload="none" style="width:100%; height:auto;">
                 <source src="entrevista_jagger.mp4" type="video/mp4">
             </video>
             <p class="caption-note">
                 Voces desde la Puerta del Sol sobre el acceso a la vivienda, el alquiler, la organización vecinal y el capital social, con la participación de Míster Jägger y asistentes a la acampada.
             </p>
+            <a href="entrevista-mister-jagger-sol.html" class="editorial-link">ABRIR PÁGINA DE LA ENTREVISTA Y CRÓNICA →</a>
         </div>
         <div class="video-card">
-            <h3>Entrevista íntegra a MrJägger</h3>
+            <h3><a href="entrevista-mister-jagger-sol.html">Entrevista íntegra a MrJägger</a></h3>
             <video controls playsinline poster="portada_jagger_integra.jpg" preload="none" style="width:100%; height:auto;">
                 <source src="entrevista_jagger_integra.mp4" type="video/mp4">
             </video>
@@ -1343,17 +1369,21 @@
             </video>
         </div>
         <div class="video-card">
-            <h3>Avance de Entrevista a Sergio Gómez Reyes, alcalde de Marinaleda</h3>
+            <h3><a href="entrevista-sergio-gomez-marinaleda.html">Avance de Entrevista a Sergio Gómez Reyes, alcalde de Marinaleda</a></h3>
             <video controls playsinline poster="portada2.jpg" preload="none" style="width:100%; height:auto;">
                 <source src="entrevista2.MP4" type="video/mp4">
             </video>
+            <p class="caption-note">
+                Conversación con Sergio Gómez Reyes, alcalde de Marinaleda (Sevilla), sobre el cooperativismo agrario, el acceso a la vivienda y el modelo municipal de la localidad.
+            </p>
+            <a href="entrevista-sergio-gomez-marinaleda.html" class="editorial-link">ABRIR PÁGINA DE LA ENTREVISTA →</a>
         </div>
     </div>
 
     <div id="mis-videos" class="tab-content">
         <!-- 1. CITA DE HUFFPOST ARRIBA DEL TODO + VÍDEOS CON MÍSTER JÄGGER INDEXADOS -->
         <div class="video-card">
-            <h3>Míster Jägger y la acampada por la vivienda en Sol — Juan de Codina (HuffPost)</h3>
+            <h3><a href="entrevista-mister-jagger-sol.html">Míster Jägger y la acampada por la vivienda en Sol — Juan de Codina (HuffPost)</a></h3>
             <p class="caption-note">
                 «el creador de contenido @DeHistoria, que, como su propio nombre de usuario indica, publica vídeos en redes sociales sobre historia. Esta vez ha hecho un amplio reportaje sobre la vivienda y los desahucios y ha tenido la oportunidad de preguntar al youtuber qué pueden hacer los ciudadanos para lograr el cambio:»
             </p>
@@ -1361,6 +1391,9 @@
             <div class="related-videos-box">
                 <h4>Vídeos con Míster Jägger</h4>
                 <ul class="related-videos-list">
+                    <li>
+                        <a href="entrevista-mister-jagger-sol.html" class="editorial-link">VER ENTREVISTA COMPLETA EN LA WEB →</a>
+                    </li>
                     <li>
                         <a href="https://vm.tiktok.com/ZGd4GSR9E/" class="editorial-link" target="_blank" rel="noopener noreferrer">VER VÍDEO 1 EN TIKTOK →</a>
                     </li>
