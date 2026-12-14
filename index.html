@@ -261,16 +261,62 @@
             display: block;
         }
 
-        .yt-embed-box {
+        /* FACHADA DE REPRODUCCIÓN CON PORTADA Y BOTÓN DE PLAY */
+        .yt-poster-facade {
             position: relative;
             width: 100%;
             aspect-ratio: 16 / 9;
-            background: #000;
             margin-top: 10px;
-            border-radius: 4px;
+            border-radius: 5px;
             overflow: hidden;
+            background: #000;
+            cursor: pointer;
         }
-        .yt-embed-box iframe {
+        .yt-poster-facade img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            margin-top: 0;
+        }
+        .yt-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 72px;
+            height: 72px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(184, 0, 0, 0.92);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .yt-poster-facade:hover .yt-play-btn {
+            transform: translate(-50%, -50%) scale(1.08);
+            background: #960000;
+        }
+        .yt-play-btn svg {
+            width: 28px;
+            height: 28px;
+            fill: currentColor;
+            margin-left: 4px;
+        }
+        .yt-player-box {
+            display: none;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            margin-top: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            background: #000;
+        }
+        .yt-player-box iframe {
             width: 100%;
             height: 100%;
             border: 0;
@@ -730,8 +776,14 @@
 
                         <div class="video-card" style="border:none; padding:0; margin-bottom: 30px;">
                             <h4 style="margin-top:0; font-family:'Georgia', serif;">Fortificaciones de Quijorna (1)</h4>
-                            <div class="yt-embed-box">
-                                <iframe src="https://www.youtube.com/embed/zXdTaMrSnos?rel=0" title="Fortificaciones de Quijorna (1)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <div id="facade-quijorna-1" class="yt-poster-facade" onclick="reproducirQuijorna(1)">
+                                <img src="quijorna_portada_1.jpg" alt="Portada Fortificaciones de Quijorna 1" class="no-modal" loading="lazy">
+                                <button type="button" class="yt-play-btn" aria-label="Reproducir Fortificaciones de Quijorna (1)">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                                </button>
+                            </div>
+                            <div id="wrapper-quijorna-1" class="yt-player-box">
+                                <div id="yt-quijorna-1" style="width:100%; height:100%;"></div>
                             </div>
                             <p style="font-size: 0.95rem; color: #444; margin-top: 10px; font-style: italic; background: #f9f9f9; padding: 15px; border-left: 4px solid var(--news-red);">
                                 Toma aérea con dron en zona de monte bajo y encinar que aproxima el plano a una fortificación de hormigón de perfil redondeado/abovedado situada en ladera junto a un sendero, concebida como búnker o casamata de protección y control del terreno.
@@ -740,8 +792,14 @@
 
                         <div class="video-card" style="border:none; padding:0; margin-bottom: 0;">
                             <h4 style="margin-top:0; font-family:'Georgia', serif;">Fortificaciones Quijorna (2)</h4>
-                            <div class="yt-embed-box">
-                                <iframe src="https://www.youtube.com/embed/h_zh4YIWCjc?rel=0" title="Fortificaciones Quijorna (2)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <div id="facade-quijorna-2" class="yt-poster-facade" onclick="reproducirQuijorna(2)">
+                                <img src="quijorna_portada_2.jpg" alt="Portada Fortificaciones Quijorna 2" class="no-modal" loading="lazy">
+                                <button type="button" class="yt-play-btn" aria-label="Reproducir Fortificaciones Quijorna (2)">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                                </button>
+                            </div>
+                            <div id="wrapper-quijorna-2" class="yt-player-box">
+                                <div id="yt-quijorna-2" style="width:100%; height:100%;"></div>
                             </div>
                             <p style="font-size: 0.95rem; color: #444; margin-top: 10px; font-style: italic; background: #f9f9f9; padding: 15px; border-left: 4px solid var(--news-red);">
                                 Plano aéreo en ladera despejada con matorral sobre una posición fortificada de hormigón con dominio visual sobre el entorno, propia de un búnker o nido de ametralladora/observatorio defensivo del sector de Quijorna.
@@ -840,19 +898,86 @@
 <script>
 // --- INICIALIZACIÓN API YOUTUBE (EVITA BLOQUEO EN MÓVIL) ---
 var ytPlayer;
+var ytQuijorna1;
+var ytQuijorna2;
+var ytApiReady = false;
+var quijornaPendiente = null;
+
+function crearJugadorQuijorna(num, autoplayFlag) {
+    if (num === 1 && !ytQuijorna1) {
+        ytQuijorna1 = new YT.Player('yt-quijorna-1', {
+            videoId: 'zXdTaMrSnos',
+            playerVars: {
+                'playsinline': 1,
+                'autoplay': autoplayFlag ? 1 : 0,
+                'controls': 1,
+                'modestbranding': 1,
+                'rel': 0
+            },
+            events: {
+                'onReady': function(ev) {
+                    if (autoplayFlag) ev.target.playVideo();
+                }
+            }
+        });
+    } else if (num === 2 && !ytQuijorna2) {
+        ytQuijorna2 = new YT.Player('yt-quijorna-2', {
+            videoId: 'h_zh4YIWCjc',
+            playerVars: {
+                'playsinline': 1,
+                'autoplay': autoplayFlag ? 1 : 0,
+                'controls': 1,
+                'modestbranding': 1,
+                'rel': 0
+            },
+            events: {
+                'onReady': function(ev) {
+                    if (autoplayFlag) ev.target.playVideo();
+                }
+            }
+        });
+    }
+}
+
 function onYouTubeIframeAPIReady() {
-    // Pre-cargamos el reproductor de forma invisible detrás de la foto
+    ytApiReady = true;
+    // Pre-cargamos el reproductor del beso de forma invisible detrás de la foto
     ytPlayer = new YT.Player('yt-player', {
         videoId: 'Mj3Hk3bKNSY',
         playerVars: {
             'playsinline': 1,
-            'controls': 0, // Adiós botones molestos
-            'modestbranding': 1, // Adiós logo YouTube
-            'rel': 0, // No recomendar otros canales
+            'controls': 0,
+            'modestbranding': 1,
+            'rel': 0,
             'disablekb': 1,
             'fs': 0
         }
     });
+
+    if (quijornaPendiente !== null) {
+        crearJugadorQuijorna(quijornaPendiente, true);
+        quijornaPendiente = null;
+    }
+}
+
+function reproducirQuijorna(num) {
+    const facade = document.getElementById('facade-quijorna-' + num);
+    const wrapper = document.getElementById('wrapper-quijorna-' + num);
+    if (!facade || !wrapper) return;
+
+    facade.style.display = 'none';
+    wrapper.style.display = 'block';
+
+    if (ytApiReady && typeof YT !== 'undefined' && YT.Player) {
+        const player = num === 1 ? ytQuijorna1 : ytQuijorna2;
+        if (player && typeof player.playVideo === 'function') {
+            player.playVideo();
+        } else {
+            crearJugadorQuijorna(num, true);
+        }
+    } else {
+        quijornaPendiente = num;
+    }
 }
 
 function cargarVideoBeso() {
