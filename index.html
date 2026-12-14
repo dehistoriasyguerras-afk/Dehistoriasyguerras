@@ -254,7 +254,7 @@
             opacity: 1;
         }
 
-        /* CAZA REPUBLICANO EN VUELO REALISTA DE IZQUIERDA A DERECHA */
+        /* CAZA REPUBLICANO EN VUELO UNIFORME DE IZQUIERDA A DERECHA */
         .caza-vuelo {
             position: absolute;
             top: 22%;
@@ -269,33 +269,23 @@
         }
 
         .caza-vuelo.volando {
-            animation: vuelo-realista-izquierda-derecha 5.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            animation: vuelo-uniforme-izquierda-derecha 4.6s linear forwards;
         }
 
-        @keyframes vuelo-realista-izquierda-derecha {
+        @keyframes vuelo-uniforme-izquierda-derecha {
             0% {
                 opacity: 0;
-                transform: translate3d(var(--plane-start-x), -46%, 0) scaleX(-1) rotate(-1.5deg);
+                transform: translate3d(var(--plane-start-x), -50%, 0) scaleX(-1);
             }
-            10% {
+            8% {
                 opacity: 1;
-                transform: translate3d(calc(var(--plane-start-x) + ((var(--plane-end-x) - var(--plane-start-x)) * 0.1)), -51%, 0) scaleX(-1) rotate(0.8deg);
             }
-            35% {
+            92% {
                 opacity: 1;
-                transform: translate3d(calc(var(--plane-start-x) + ((var(--plane-end-x) - var(--plane-start-x)) * 0.35)), -47%, 0) scaleX(-1) rotate(-1deg);
-            }
-            65% {
-                opacity: 1;
-                transform: translate3d(calc(var(--plane-start-x) + ((var(--plane-end-x) - var(--plane-start-x)) * 0.65)), -52%, 0) scaleX(-1) rotate(1.2deg);
-            }
-            88% {
-                opacity: 1;
-                transform: translate3d(calc(var(--plane-start-x) + ((var(--plane-end-x) - var(--plane-start-x)) * 0.88)), -49%, 0) scaleX(-1) rotate(-0.5deg);
             }
             100% {
                 opacity: 0;
-                transform: translate3d(var(--plane-end-x), -50%, 0) scaleX(-1) rotate(0deg);
+                transform: translate3d(var(--plane-end-x), -50%, 0) scaleX(-1);
             }
         }
 
@@ -1017,8 +1007,8 @@
             #lema-emergente.visible { transform: translateY(-50%); }
 
             .caza-vuelo {
-                top: 16%;
-                width: 66px;
+                top: 28%;
+                width: 50px;
             }
 
             #firma-autor-cabecera {
@@ -1961,7 +1951,7 @@ window.addEventListener("load", function() {
             }, tiempoImpacto);
         });
         
-        // 1. Aparece lema + vuelo realista y lento del caza de izquierda a derecha
+        // 1. Aparece lema + vuelo uniforme de izquierda a derecha del caza
         setTimeout(() => {
             if (lema) lema.classList.add('visible');
             if (caza) {
