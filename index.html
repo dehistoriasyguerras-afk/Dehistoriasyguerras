@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>De Historias y Guerras | Crónica Histórica</title>
-    <meta name="description" content="De Historias y Guerras: crónica histórica, memoria democrática, entrevistas, geopolítica y actualidad por José María Jover Rubio.">
+    <meta name="description" content="De Historias y Guerras: crónica histórica, memoria democrática, entrevistas, geopolítica, actualidad y recursos de Historia de España para la EvAU por José María Jover Rubio.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.dehistoriasyguerras.com/">
     <meta name="google-site-verification" content="C8qFyVGnAKXho3NwhqGjtKqdvu9kPo4ILZjKm2sHDB8" />
@@ -99,6 +99,29 @@
               "contentUrl": "https://www.dehistoriasyguerras.com/tiktok-qr.jpg",
               "name": "Código QR oficial de TikTok @dehistoriasyguerras",
               "description": "Tarjeta de acceso directo mediante código QR al canal oficial de TikTok de De Historias y Guerras."
+            }
+          ]
+        },
+        {
+          "@type": "LearningResource",
+          "@id": "https://www.dehistoriasyguerras.com/#historia-evau",
+          "name": "Historia de España para la EvAU (2.º Bachillerato LOMLOE)",
+          "description": "Presentación académica interactiva y cuestionario de autoevaluación de 100 preguntas sobre los 12 temas de Historia de España de 2.º de Bachillerato.",
+          "inLanguage": "es",
+          "educationalLevel": "2.º Bachillerato / EvAU",
+          "author": {
+            "@id": "https://www.dehistoriasyguerras.com/#person"
+          },
+          "hasPart": [
+            {
+              "@type": "PresentationDigitalDocument",
+              "name": "Presentación Historia de España 2.º Bachillerato (EvAU)",
+              "url": "https://www.dehistoriasyguerras.com/presentacion-evau.html"
+            },
+            {
+              "@type": "Quiz",
+              "name": "Cuestionario Interactivo Historia de España (100 preguntas EvAU)",
+              "url": "https://www.dehistoriasyguerras.com/cuestionario-evau.html"
             }
           ]
         }
@@ -352,10 +375,10 @@
             color: rgba(255, 255, 255, 0.94); 
             font-weight: 700; 
             cursor: pointer; 
-            font-size: 0.86rem; 
-            letter-spacing: 0.6px;
+            font-size: 0.84rem; 
+            letter-spacing: 0.5px;
             text-transform: uppercase; 
-            padding: 15px 22px; 
+            padding: 15px 18px; 
             font-family: inherit; 
             transition: background-color 0.2s ease, color 0.2s ease;
             white-space: nowrap;
@@ -469,6 +492,67 @@
             line-height: 1;
             margin-left: 12px;
             flex-shrink: 0;
+        }
+
+        /* VISOR LIGERO PARA RECURSOS EVAU (CARGA BAJO DEMANDA) */
+        .evau-embed-shell {
+            background: #faf9f6;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 16px;
+            margin-bottom: 28px;
+        }
+        .evau-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .evau-badge {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--news-red);
+        }
+        .evau-frame {
+            width: 100%;
+            height: 640px;
+            border: 1px solid #d5d2cc;
+            border-radius: 3px;
+            background: #ffffff;
+            display: block;
+        }
+        .evau-frame-quiz {
+            height: 760px;
+        }
+        .evau-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .btn-evau-sec {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #222;
+            color: #fff;
+            border: none;
+            border-radius: 2px;
+            padding: 9px 15px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .btn-evau-sec:hover {
+            background: var(--news-red);
         }
 
         /* SUBBLOQUE DE VÍDEOS RELACIONADOS DENTRO DE FICHA EDITORIAL */
@@ -1023,18 +1107,25 @@
             nav {
                 flex-wrap: nowrap;
                 justify-content: space-between;
-                padding: 0 4px;
+                padding: 0 3px;
             }
             nav button { 
-                padding: 12px 4px;
-                font-size: clamp(0.54rem, 2.3vw, 0.78rem);
+                padding: 12px 3px;
+                font-size: clamp(0.46rem, 1.95vw, 0.72rem);
                 flex: 0 1 auto;
-                letter-spacing: 0px;
+                letter-spacing: -0.1px;
                 text-align: center;
             }
 
             .container {
                 padding: 26px 16px;
+            }
+
+            .evau-frame {
+                height: 440px;
+            }
+            .evau-frame-quiz {
+                height: 600px;
             }
 
             .social-grid {
@@ -1092,6 +1183,7 @@
     <button type="button" data-tab="dehistoria" onclick="openTab('dehistoria')">Dehistoria</button>
     <button type="button" data-tab="entrevistas" onclick="openTab('entrevistas')">Entrevistas</button>
     <button type="button" data-tab="mis-videos" onclick="openTab('mis-videos')" id="defaultOpen">Mis Vídeos</button>
+    <button type="button" data-tab="historia-evau" onclick="openTab('historia-evau')">Historia para la EvAU</button>
 </nav>
 
 <main class="container">
@@ -1531,6 +1623,64 @@
             </div>
         </section>
     </div>
+
+    <!-- NUEVA SECCIÓN: HISTORIA PARA LA EVAU (CARGA BAJO DEMANDA PARA NO CONSUMIR ALMACENAMIENTO NI MEMORIA) -->
+    <div id="historia-evau" class="tab-content">
+        <div class="video-card" style="margin-bottom: 26px;">
+            <h3>Historia para la EvAU — 2.º de Bachillerato</h3>
+            <p style="color: var(--dark-grey); margin: 0 0 12px 0;">
+                Material didáctico completo adaptado al currículo LOMLOE de Historia de España. Despliega la presentación magistral o el cuestionario interactivo de autoevaluación para estudiar directamente desde la web o abrirlos a pantalla completa.
+            </p>
+        </div>
+
+        <!-- 1. PRESENTACIÓN MAGISTRAL -->
+        <div class="video-card accordion-trigger" onclick="toggleEvauResource('evau-presentacion-box', 'iframe-evau-presentacion', 'presentacion-evau.html', this)" style="border-left: 5px solid var(--news-red); background-color: #faf9f6; margin-bottom: 18px;">
+            <h3 style="margin:0; display:flex; justify-content:space-between; align-items:center; font-size: 1.45rem;">
+                <span>1. Presentación Académica: Historia de España (Temas 1 al 12)</span>
+                <span class="accordion-icon" style="font-size: 1.5rem; color: var(--news-red);">+</span>
+            </h3>
+            <p style="margin: 6px 0 0 0; color: var(--muted-grey);">Haz clic para desplegar la presentación interactiva con esquemas, fechas clave y claves de examen.</p>
+        </div>
+
+        <div id="evau-presentacion-box" class="evau-embed-shell" style="display: none;">
+            <div class="evau-toolbar">
+                <span class="evau-badge">Temario Completo 2.º Bachillerato · LOMLOE</span>
+                <div class="evau-actions">
+                    <button type="button" class="btn-evau-sec" onclick="ampliarIframeEvau('iframe-evau-presentacion')">
+                        <i class="fas fa-expand" aria-hidden="true"></i> Pantalla completa
+                    </button>
+                    <a href="presentacion-evau.html" class="editorial-link" target="_blank" rel="noopener noreferrer" style="margin-top:0;">
+                        ABRIR EN PESTAÑA NUEVA →
+                    </a>
+                </div>
+            </div>
+            <iframe id="iframe-evau-presentacion" class="evau-frame" title="Presentación Historia de España 2.º Bachillerato EvAU" loading="lazy" allowfullscreen></iframe>
+        </div>
+
+        <!-- 2. CUESTIONARIO DE AUTOEVALUACIÓN (100 PREGUNTAS) -->
+        <div class="video-card accordion-trigger" onclick="toggleEvauResource('evau-cuestionario-box', 'iframe-evau-cuestionario', 'cuestionario-evau.html', this)" style="border-left: 5px solid var(--ink-black); background-color: #faf9f6; margin-bottom: 18px;">
+            <h3 style="margin:0; display:flex; justify-content:space-between; align-items:center; font-size: 1.45rem;">
+                <span>2. Cuestionario Interactivo de Repaso (100 Preguntas Tipo Test y V/F)</span>
+                <span class="accordion-icon" style="font-size: 1.5rem; color: var(--ink-black);">+</span>
+            </h3>
+            <p style="margin: 6px 0 0 0; color: var(--muted-grey);">Haz clic para desplegar el test autocorregible con filtros por bloques, nota sobre 10 y repaso de fallos.</p>
+        </div>
+
+        <div id="evau-cuestionario-box" class="evau-embed-shell" style="display: none;">
+            <div class="evau-toolbar">
+                <span class="evau-badge">100 Preguntas · Corrección Instantánea</span>
+                <div class="evau-actions">
+                    <button type="button" class="btn-evau-sec" onclick="ampliarIframeEvau('iframe-evau-cuestionario')">
+                        <i class="fas fa-expand" aria-hidden="true"></i> Pantalla completa
+                    </button>
+                    <a href="cuestionario-evau.html" class="editorial-link" target="_blank" rel="noopener noreferrer" style="margin-top:0;">
+                        ABRIR EN PESTAÑA NUEVA →
+                    </a>
+                </div>
+            </div>
+            <iframe id="iframe-evau-cuestionario" class="evau-frame evau-frame-quiz" title="Cuestionario Interactivo Historia de España EvAU" loading="lazy" allowfullscreen></iframe>
+        </div>
+    </div>
 </main>
 
 <footer>
@@ -1674,6 +1824,38 @@ function cargarVideoBeso() {
     
     if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
         ytPlayer.playVideo();
+    }
+}
+
+// --- CARGA BAJO DEMANDA DE RECURSOS EVAU (PRESENTACIÓN Y CUESTIONARIO) ---
+function toggleEvauResource(boxId, iframeId, srcUrl, triggerEl) {
+    const box = document.getElementById(boxId);
+    const iframe = document.getElementById(iframeId);
+    if (!box) return;
+
+    const estaCerrado = (box.style.display === 'none' || box.style.display === '');
+    if (estaCerrado) {
+        if (iframe && !iframe.getAttribute('src')) {
+            iframe.setAttribute('src', srcUrl);
+        }
+        box.style.display = 'block';
+        actualizarIconoAcordeon(triggerEl, true);
+    } else {
+        box.style.display = 'none';
+        actualizarIconoAcordeon(triggerEl, false);
+    }
+}
+
+function ampliarIframeEvau(iframeId) {
+    const iframe = document.getElementById(iframeId);
+    if (!iframe) return;
+    const reqFs = iframe.requestFullscreen || iframe.webkitRequestFullscreen || iframe.mozRequestFullScreen || iframe.msRequestFullscreen;
+    if (reqFs) {
+        reqFs.call(iframe).catch(() => {
+            window.open(iframe.src, '_blank', 'noopener,noreferrer');
+        });
+    } else {
+        window.open(iframe.src, '_blank', 'noopener,noreferrer');
     }
 }
 
