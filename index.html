@@ -324,27 +324,6 @@
             border: 0;
             display: block;
         }
-        .yt-fs-bar {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 8px;
-        }
-        .yt-fs-btn {
-            background: #222;
-            color: #fff;
-            border: none;
-            border-radius: 4px;
-            padding: 7px 12px;
-            font-size: 0.82rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .yt-fs-btn:hover {
-            background: var(--news-red);
-        }
 
         /* ESTILOS CITA GEOPOLÍTICA */
         #cita-twain {
@@ -808,11 +787,6 @@
                             <div id="wrapper-quijorna-1" class="yt-player-box">
                                 <div id="yt-quijorna-1" style="width:100%; height:100%;"></div>
                             </div>
-                            <div class="yt-fs-bar">
-                                <button type="button" class="yt-fs-btn" onclick="pantallaCompletaQuijorna(1, event)">
-                                    <i class="fas fa-expand" aria-hidden="true"></i> Pantalla completa
-                                </button>
-                            </div>
                             <p style="font-size: 0.95rem; color: #444; margin-top: 10px; font-style: italic; background: #f9f9f9; padding: 15px; border-left: 4px solid var(--news-red);">
                                 Toma aérea con dron en zona de monte bajo y encinar que aproxima el plano a una fortificación de hormigón de perfil redondeado/abovedado situada en ladera junto a un sendero, concebida como búnker o casamata de protección y control del terreno.
                             </p>
@@ -828,11 +802,6 @@
                             </div>
                             <div id="wrapper-quijorna-2" class="yt-player-box">
                                 <div id="yt-quijorna-2" style="width:100%; height:100%;"></div>
-                            </div>
-                            <div class="yt-fs-bar">
-                                <button type="button" class="yt-fs-btn" onclick="pantallaCompletaQuijorna(2, event)">
-                                    <i class="fas fa-expand" aria-hidden="true"></i> Pantalla completa
-                                </button>
                             </div>
                             <p style="font-size: 0.95rem; color: #444; margin-top: 10px; font-style: italic; background: #f9f9f9; padding: 15px; border-left: 4px solid var(--news-red);">
                                 Plano aéreo en ladera despejada con matorral sobre una posición fortificada de hormigón con dominio visual sobre el entorno, propia de un búnker o nido de ametralladora/observatorio defensivo del sector de Quijorna.
@@ -1023,20 +992,6 @@ function reproducirQuijorna(num, e) {
         }
     } else {
         quijornaPendiente = num;
-    }
-}
-
-function pantallaCompletaQuijorna(num, e) {
-    if (e) e.stopPropagation();
-    const wrapper = document.getElementById('wrapper-quijorna-' + num);
-    const player = num === 1 ? ytQuijorna1 : ytQuijorna2;
-    const iframe = player && typeof player.getIframe === 'function' ? player.getIframe() : wrapper && wrapper.querySelector('iframe');
-    const target = iframe || wrapper;
-    if (!target) return;
-
-    const reqFs = target.requestFullscreen || target.webkitRequestFullscreen || target.mozRequestFullScreen || target.msRequestFullscreen;
-    if (reqFs) {
-        reqFs.call(target).catch(() => {});
     }
 }
 
