@@ -788,17 +788,17 @@
             
             .bala-negra { height: 6px; width: 30px; }
 
-            /* NAVEGACIÓN EN UNA SOLA LÍNEA DE 1 */
+            /* NAVEGACIÓN EN UNA SOLA LÍNEA PROPORCIONADA */
             nav {
                 flex-wrap: nowrap;
-                overflow: hidden;
+                justify-content: space-between;
+                padding: 0 4px;
             }
             nav button { 
-                padding: 12px 1px;
-                font-size: clamp(0.55rem, 2.2vw, 0.8rem);
-                flex: 1;
-                min-width: 0;
-                letter-spacing: -0.2px;
+                padding: 12px 4px;
+                font-size: clamp(0.54rem, 2.3vw, 0.78rem);
+                flex: 0 1 auto;
+                letter-spacing: 0px;
                 text-align: center;
             }
 
