@@ -8,18 +8,22 @@
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.dehistoriasyguerras.com/">
 
+    <!-- PORTADA SERIA AL COMPARTIR EL ENLACE (1200x630 PNG/JPG) -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
     <meta property="og:url" content="https://www.dehistoriasyguerras.com/">
     <meta property="og:site_name" content="De Historias y Guerras">
     <meta property="og:title" content="De Historias y Guerras | Crónica Histórica">
     <meta property="og:description" content="Divulgación histórica, memoria democrática, entrevistas, geopolítica y actualidad en De Historias y Guerras.">
-    <meta property="og:image" content="https://www.dehistoriasyguerras.com/perfil.jpg">
+    <meta property="og:image" content="https://www.dehistoriasyguerras.com/portada-web.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="De Historias y Guerras — Crónica Histórica y Memoria Democrática">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="De Historias y Guerras | Crónica Histórica">
     <meta name="twitter:description" content="Divulgación histórica, memoria democrática, entrevistas, geopolítica y actualidad en De Historias y Guerras.">
-    <meta name="twitter:image" content="https://www.dehistoriasyguerras.com/perfil.jpg">
+    <meta name="twitter:image" content="https://www.dehistoriasyguerras.com/portada-web.png">
     
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%23000000'/%3E%3Cpath d='M50 14 L82 26 V54 C82 73 66 85 50 92 C34 85 18 73 18 54 V26 Z' fill='none' stroke='%23ffffff' stroke-width='5'/%3E%3Cline x1='50' y1='14' x2='50' y2='92' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M25 32 H38 C43 32 45 36 45 43 V65 C45 72 41 76 34 76 H25 Z M32 39 V69 H35 C37 69 38 67 38 64 V44 C38 41 37 39 35 39 Z' fill='%23ffffff'/%3E%3Cpath d='M75 32 H58 C54 32 53 35 53 40 V68 C53 73 55 76 60 76 H75 V54 H63 V60 H68 V69 H61 C60 69 60 68 60 66 V41 C60 39 61 39 62 39 H75 Z' fill='%23ffffff'/%3E%3C/svg%3E">
     
@@ -37,6 +41,7 @@
           "url": "https://www.dehistoriasyguerras.com/",
           "inLanguage": "es",
           "description": "Crónica histórica, memoria democrática, entrevistas, geopolítica y actualidad.",
+          "image": "https://www.dehistoriasyguerras.com/portada-web.png",
           "publisher": {
             "@id": "https://www.dehistoriasyguerras.com/#person"
           }
@@ -45,11 +50,37 @@
           "@type": "Person",
           "@id": "https://www.dehistoriasyguerras.com/#person",
           "name": "José María Jover Rubio",
-          "alternateName": "Pepe Jover",
+          "alternateName": ["Pepe Jover", "Dehistoria", "@dehistoriasyguerras"],
           "url": "https://www.dehistoriasyguerras.com/",
           "sameAs": [
             "https://www.tiktok.com/@dehistoriasyguerras",
             "https://www.instagram.com/dehistoriasyguerras/"
+          ]
+        },
+        {
+          "@type": "ImageGallery",
+          "@id": "https://www.dehistoriasyguerras.com/#canales-oficiales",
+          "name": "Canales Oficiales de De Historias y Guerras en TikTok e Instagram",
+          "about": "Perfiles verificados de divulgación histórica y crónica audiovisual de José María Jover Rubio (@dehistoriasyguerras)",
+          "associatedMedia": [
+            {
+              "@type": "ImageObject",
+              "contentUrl": "https://www.dehistoriasyguerras.com/tiktok-perfil.jpg",
+              "name": "Perfil oficial de TikTok @dehistoriasyguerras (Dehistoria)",
+              "description": "Cuenta de TikTok @dehistoriasyguerras con vídeos destacados sobre el Maquis, Marinaleda y la acampada por la vivienda en Sol."
+            },
+            {
+              "@type": "ImageObject",
+              "contentUrl": "https://www.dehistoriasyguerras.com/instagram-perfil.jpg",
+              "name": "Perfil oficial de Instagram @dehistoriasyguerras (Dehistoria)",
+              "description": "Cuenta de Instagram @dehistoriasyguerras dedicada a divulgación histórica y crónica."
+            },
+            {
+              "@type": "ImageObject",
+              "contentUrl": "https://www.dehistoriasyguerras.com/tiktok-qr.jpg",
+              "name": "Código QR oficial de TikTok @dehistoriasyguerras",
+              "description": "Tarjeta de acceso directo mediante código QR al canal oficial de TikTok de De Historias y Guerras."
+            }
           ]
         }
       ]
@@ -362,6 +393,103 @@
             line-height: 1;
             margin-left: 12px;
             flex-shrink: 0;
+        }
+
+        /* VITRINA DE REDES SOCIALES (ELEGANTE Y EDITORIAL) */
+        .social-showcase {
+            background: #faf9f6;
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--news-red);
+            padding: 26px 24px;
+            margin-bottom: 40px;
+        }
+        .social-showcase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid #dfddd7;
+            padding-bottom: 12px;
+            margin-bottom: 22px;
+        }
+        .social-showcase-header h3 {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1.55rem;
+            margin: 0;
+            color: var(--ink-black);
+        }
+        .social-showcase-header span {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--news-red);
+            font-weight: 700;
+        }
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            align-items: stretch;
+        }
+        .social-capture-card {
+            background: var(--paper-white);
+            border: 1px solid #dcd9d2;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            overflow: hidden;
+        }
+        .social-capture-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+        }
+        .social-capture-frame {
+            width: 100%;
+            aspect-ratio: 9 / 16;
+            background: #111;
+            overflow: hidden;
+            border-bottom: 1px solid #e4e2dd;
+        }
+        .social-capture-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            cursor: zoom-in;
+            transition: transform 0.35s ease;
+        }
+        .social-capture-card:hover .social-capture-frame img {
+            transform: scale(1.02);
+        }
+        .social-capture-meta {
+            padding: 14px 15px 16px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .social-capture-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--news-red);
+        }
+        .social-capture-title {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink-black);
+            margin: 0;
+            line-height: 1.3;
+        }
+        .social-capture-desc {
+            font-size: 0.84rem;
+            color: var(--muted-grey);
+            margin: 0 0 6px 0;
+            line-height: 1.45;
         }
 
         /* FACHADA DE REPRODUCCIÓN CON PORTADA Y BOTÓN DE PLAY */
@@ -806,6 +934,17 @@
                 padding: 26px 16px;
             }
 
+            .social-showcase {
+                padding: 18px 14px;
+            }
+            .social-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .social-capture-frame {
+                aspect-ratio: 4 / 5;
+            }
+
             .bio-card { flex-wrap: wrap; align-items: flex-start; gap: 15px; }
             .bio-photo { width: 110px; height: 110px; margin-bottom: 0; }
             .bio-text { flex: 1; min-width: 0; }
@@ -846,12 +985,12 @@
 </header>
 
 <nav aria-label="Navegación principal">
-    <button type="button" data-tab="bio" onclick="openTab('bio')" id="defaultOpen">Bio</button>
+    <button type="button" data-tab="bio" onclick="openTab('bio')">Bio</button>
     <button type="button" data-tab="geopolitica" onclick="openTab('geopolitica')" id="btn-geopolitica">Geopolítica</button>
     <button type="button" data-tab="espana" onclick="openTab('espana')">España</button>
     <button type="button" data-tab="dehistoria" onclick="openTab('dehistoria')">Dehistoria</button>
     <button type="button" data-tab="entrevistas" onclick="openTab('entrevistas')">Entrevistas</button>
-    <button type="button" data-tab="mis-videos" onclick="openTab('mis-videos')">Mis Vídeos</button>
+    <button type="button" data-tab="mis-videos" onclick="openTab('mis-videos')" id="defaultOpen">Mis Vídeos</button>
 </nav>
 
 <main class="container">
@@ -1206,6 +1345,53 @@
     </div>
 
     <div id="mis-videos" class="tab-content">
+        
+        <!-- VITRINA EDITORIAL DE PERFILES OFICIALES (INDEXADA) -->
+        <section class="social-showcase" aria-labelledby="titulo-canales-oficiales">
+            <div class="social-showcase-header">
+                <h3 id="titulo-canales-oficiales">Canales Oficiales: @dehistoriasyguerras</h3>
+                <span>Archivo Audiovisual &amp; Redes</span>
+            </div>
+
+            <div class="social-grid">
+                <article class="social-capture-card">
+                    <div class="social-capture-frame">
+                        <img src="tiktok-perfil.jpg" alt="Perfil oficial de TikTok Dehistoria (@dehistoriasyguerras) con vídeos anclados sobre el Maquis, Marinaleda y la acampada en Sol" loading="lazy">
+                    </div>
+                    <div class="social-capture-meta">
+                        <span class="social-capture-tag">TikTok Oficial</span>
+                        <h4 class="social-capture-title">Dehistoria (@dehistoriasyguerras)</h4>
+                        <p class="social-capture-desc">Crónicas de memoria democrática, reportajes a pie de calle y divulgación histórica en formato breve.</p>
+                        <a href="https://www.tiktok.com/@dehistoriasyguerras" class="editorial-link" target="_blank" rel="noopener noreferrer">ABRIR TIKTOK →</a>
+                    </div>
+                </article>
+
+                <article class="social-capture-card">
+                    <div class="social-capture-frame">
+                        <img src="instagram-perfil.jpg" alt="Perfil oficial de Instagram Dehistoria (@dehistoriasyguerras) de divulgación histórica" loading="lazy">
+                    </div>
+                    <div class="social-capture-meta">
+                        <span class="social-capture-tag">Instagram Oficial</span>
+                        <h4 class="social-capture-title">Dehistoria (@dehistoriasyguerras)</h4>
+                        <p class="social-capture-desc">Reels históricos, archivo fotográfico, análisis y seguimiento diario de cada investigación.</p>
+                        <a href="https://www.instagram.com/dehistoriasyguerras/" class="editorial-link" target="_blank" rel="noopener noreferrer">ABRIR INSTAGRAM →</a>
+                    </div>
+                </article>
+
+                <article class="social-capture-card">
+                    <div class="social-capture-frame">
+                        <img src="tiktok-qr.jpg" alt="Tarjeta con código QR oficial de TikTok @dehistoriasyguerras" loading="lazy">
+                    </div>
+                    <div class="social-capture-meta">
+                        <span class="social-capture-tag">Acceso Directo</span>
+                        <h4 class="social-capture-title">Código QR Oficial</h4>
+                        <p class="social-capture-desc">Escanea o pulsa para acceder directamente al canal de vídeos de De Historias y Guerras.</p>
+                        <a href="https://www.tiktok.com/@dehistoriasyguerras?_r=1&_t=ZN-93tnzmQ6CBC" class="editorial-link" target="_blank" rel="noopener noreferrer">SEGUIR CANAL →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <div class="video-card">
             <h3>Míster Jägger y la acampada por la vivienda en Sol — Juan de Codina (HuffPost)</h3>
             <p class="caption-note">
@@ -1440,12 +1626,12 @@ function convertirDEnSimboloPlay() {
     }
 }
 
-// --- PESTAÑAS CON MEMORIA ---
+// --- PESTAÑAS CON MEMORIA (MIS VÍDEOS POR DEFECTO) ---
 let geopoliticaVisitada = false;
 
 function openTab(tabName) {
     const targetTab = document.getElementById(tabName);
-    if (!targetTab) tabName = 'bio';
+    if (!targetTab) tabName = 'mis-videos';
 
     const tabcontent = document.getElementsByClassName("tab-content");
     for (let i = 0; i < tabcontent.length; i++) {
@@ -1467,7 +1653,7 @@ function openTab(tabName) {
     
     localStorage.setItem('pestanaActiva', tabName);
     
-    // Animación cita Geopolítica
+    // Animación cita Geopolítica (si se añade en el futuro)
     if (tabName === 'geopolitica' && !geopoliticaVisitada) {
         geopoliticaVisitada = true; 
         
