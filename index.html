@@ -111,19 +111,7 @@
           "educationalLevel": "2.º Bachillerato / EvAU",
           "author": {
             "@id": "https://www.dehistoriasyguerras.com/#person"
-          },
-          "hasPart": [
-            {
-              "@type": "PresentationDigitalDocument",
-              "name": "Presentación Historia de España 2.º Bachillerato (EvAU)",
-              "url": "https://www.dehistoriasyguerras.com/presentacion-evau.html"
-            },
-            {
-              "@type": "Quiz",
-              "name": "Cuestionario Interactivo Historia de España (100 preguntas EvAU)",
-              "url": "https://www.dehistoriasyguerras.com/cuestionario-evau.html"
-            }
-          ]
+          }
         }
       ]
     }
@@ -494,7 +482,7 @@
             flex-shrink: 0;
         }
 
-        /* VISOR LIGERO PARA RECURSOS EVAU (CARGA BAJO DEMANDA) */
+        /* VISOR INTEGRADO SIN ARCHIVOS EXTERNOS (CERO ERRORES 404 Y CONSUMO MÍNIMO) */
         .evau-embed-shell {
             background: #faf9f6;
             border: 1px solid var(--border-color);
@@ -1624,7 +1612,7 @@
         </section>
     </div>
 
-    <!-- NUEVA SECCIÓN: HISTORIA PARA LA EVAU (CARGA BAJO DEMANDA PARA NO CONSUMIR ALMACENAMIENTO NI MEMORIA) -->
+    <!-- NUEVA SECCIÓN: HISTORIA PARA LA EVAU (AUTOCONTENIDA, SIN ARCHIVOS EXTERNOS NI 404) -->
     <div id="historia-evau" class="tab-content">
         <div class="video-card" style="margin-bottom: 26px;">
             <h3>Historia para la EvAU — 2.º de Bachillerato</h3>
@@ -1634,7 +1622,7 @@
         </div>
 
         <!-- 1. PRESENTACIÓN MAGISTRAL -->
-        <div class="video-card accordion-trigger" onclick="toggleEvauResource('evau-presentacion-box', 'iframe-evau-presentacion', 'presentacion-evau.html', this)" style="border-left: 5px solid var(--news-red); background-color: #faf9f6; margin-bottom: 18px;">
+        <div class="video-card accordion-trigger" onclick="toggleEvauTemplate('evau-presentacion-box', 'iframe-evau-presentacion', 'tpl-evau-presentacion', this)" style="border-left: 5px solid var(--news-red); background-color: #faf9f6; margin-bottom: 18px;">
             <h3 style="margin:0; display:flex; justify-content:space-between; align-items:center; font-size: 1.45rem;">
                 <span>1. Presentación Académica: Historia de España (Temas 1 al 12)</span>
                 <span class="accordion-icon" style="font-size: 1.5rem; color: var(--news-red);">+</span>
@@ -1649,16 +1637,16 @@
                     <button type="button" class="btn-evau-sec" onclick="ampliarIframeEvau('iframe-evau-presentacion')">
                         <i class="fas fa-expand" aria-hidden="true"></i> Pantalla completa
                     </button>
-                    <a href="presentacion-evau.html" class="editorial-link" target="_blank" rel="noopener noreferrer" style="margin-top:0;">
-                        ABRIR EN PESTAÑA NUEVA →
-                    </a>
+                    <button type="button" class="btn-evau-sec" onclick="abrirPestanaNuevaEvau('tpl-evau-presentacion')">
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i> Pestaña nueva
+                    </button>
                 </div>
             </div>
-            <iframe id="iframe-evau-presentacion" class="evau-frame" title="Presentación Historia de España 2.º Bachillerato EvAU" loading="lazy" allowfullscreen></iframe>
+            <iframe id="iframe-evau-presentacion" class="evau-frame" title="Presentación Historia de España 2.º Bachillerato EvAU" allowfullscreen></iframe>
         </div>
 
         <!-- 2. CUESTIONARIO DE AUTOEVALUACIÓN (100 PREGUNTAS) -->
-        <div class="video-card accordion-trigger" onclick="toggleEvauResource('evau-cuestionario-box', 'iframe-evau-cuestionario', 'cuestionario-evau.html', this)" style="border-left: 5px solid var(--ink-black); background-color: #faf9f6; margin-bottom: 18px;">
+        <div class="video-card accordion-trigger" onclick="toggleEvauTemplate('evau-cuestionario-box', 'iframe-evau-cuestionario', 'tpl-evau-cuestionario', this)" style="border-left: 5px solid var(--ink-black); background-color: #faf9f6; margin-bottom: 18px;">
             <h3 style="margin:0; display:flex; justify-content:space-between; align-items:center; font-size: 1.45rem;">
                 <span>2. Cuestionario Interactivo de Repaso (100 Preguntas Tipo Test y V/F)</span>
                 <span class="accordion-icon" style="font-size: 1.5rem; color: var(--ink-black);">+</span>
@@ -1673,15 +1661,315 @@
                     <button type="button" class="btn-evau-sec" onclick="ampliarIframeEvau('iframe-evau-cuestionario')">
                         <i class="fas fa-expand" aria-hidden="true"></i> Pantalla completa
                     </button>
-                    <a href="cuestionario-evau.html" class="editorial-link" target="_blank" rel="noopener noreferrer" style="margin-top:0;">
-                        ABRIR EN PESTAÑA NUEVA →
-                    </a>
+                    <button type="button" class="btn-evau-sec" onclick="abrirPestanaNuevaEvau('tpl-evau-cuestionario')">
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i> Pestaña nueva
+                    </button>
                 </div>
             </div>
-            <iframe id="iframe-evau-cuestionario" class="evau-frame evau-frame-quiz" title="Cuestionario Interactivo Historia de España EvAU" loading="lazy" allowfullscreen></iframe>
+            <iframe id="iframe-evau-cuestionario" class="evau-frame evau-frame-quiz" title="Cuestionario Interactivo Historia de España EvAU" allowfullscreen></iframe>
         </div>
     </div>
 </main>
+
+<!-- PLANTILLA INERTE 1: PRESENTACIÓN EVAU (NO CONSUME MEMORIA HASTA ABRIRSE) -->
+<template id="tpl-evau-presentacion">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentación Historia de España — 2.º Bachillerato (EvAU)</title>
+<style>
+  :root{--red:#B80000;--ink:#141414;--paper:#fdfcfa;--muted:#555;--border:#dcd9d0;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,'Times New Roman',serif;background:#1a1a1a;color:var(--ink);display:flex;flex-direction:column;height:100vh;overflow:hidden}
+  .topbar{background:#111;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--red);font-family:system-ui,sans-serif;font-size:.82rem;gap:10px}
+  .topbar select{background:#222;color:#fff;border:1px solid #444;padding:5px 8px;border-radius:3px;max-width:62vw;font-size:.8rem}
+  .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden}
+  .slide{background:var(--paper);width:100%;max-width:960px;height:100%;max-height:580px;border-radius:4px;box-shadow:0 12px 35px rgba(0,0,0,.45);padding:28px 34px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;border-top:6px solid var(--red)}
+  .slide-kicker{font-family:system-ui,sans-serif;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--red);margin-bottom:6px}
+  .slide h1{font-size:clamp(1.3rem,2.6vw,2rem);line-height:1.2;margin-bottom:14px;color:var(--ink);border-bottom:1px solid var(--border);padding-bottom:10px}
+  .slide-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+  .card{background:#f5f3ee;border-left:3px solid var(--red);padding:12px 14px;font-family:system-ui,sans-serif;font-size:.88rem;line-height:1.5}
+  .card h3{font-family:Georgia,serif;font-size:1rem;margin-bottom:6px;color:var(--ink)}
+  .card ul{padding-left:18px}
+  .card li{margin-bottom:4px}
+  .exam-tip{margin-top:14px;background:#fbf6e6;border:1px solid #e5d7a8;border-left:4px solid #b58900;padding:10px 14px;font-family:system-ui,sans-serif;font-size:.84rem;color:#333}
+  .controls{background:#111;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-family:system-ui,sans-serif;font-size:.85rem}
+  .btn{background:var(--red);color:#fff;border:none;padding:8px 16px;border-radius:3px;font-weight:700;cursor:pointer;font-size:.82rem}
+  .btn:disabled{background:#444;cursor:not-allowed}
+  @media(max-width:680px){.slide{padding:18px 16px}.slide-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span><strong>HISTORIA DE ESPAÑA · EvAU</strong></span>
+  <select id="slideSelect" aria-label="Seleccionar diapositiva"></select>
+</div>
+<div class="stage"><article class="slide" id="slideBox"></article></div>
+<div class="controls">
+  <button class="btn" id="prevBtn">← Anterior</button>
+  <span id="counter"></span>
+  <button class="btn" id="nextBtn">Siguiente →</button>
+</div>
+<script>
+const SLIDES = [
+  {k:"Portada · Temario LOMLOE",t:"Historia de España (2.º Bachillerato — EvAU)",c1:{h:"Estructura del Curso (12 Temas)",l:["Bloque I: De la Prehistoria a la crisis del Antiguo Régimen (Temas 1–4)","Bloque II: Construcción del Estado liberal y Restauración (Temas 5–8)","Bloque III: Siglo XX, República, Guerra Civil, Franquismo y Democracia (Temas 9–12)"]},c2:{h:"Claves para el Examen",l:["Contextualización cronológica precisa (fechas y reinados/regímenes)","Causalidad múltiple: factores políticos, socioeconómicos e ideológicos","Uso riguroso de conceptos históricos y fuentes primarias"]},tip:"Usa las flechas del teclado (← →) o el desplegable superior para saltar a cualquier tema."},
+  {k:"Tema 1 · Prehistoria y Edad Antigua",t:"Pueblos Prerromanos, Romanización y Reino Visigodo",c1:{h:"Pueblos Prerromanos y Colonizaciones",l:["Tartessos (suroeste, riqueza minera) e Íberos (Levante/Sur, urbanismo y moneda)","Celtas y Celtíberos (Meseta y Norte, castros y metalurgia del hierro)","Colonizadores mediterráneos: Fenicios (Gadir), Griegos (Emporion) y Cartagineses"]},c2:{h:"Hispania Romana y Visigodos",l:["Conquista (218–19 a. C.) y Romanización: latín, derecho, red viaria y cristianismo","Crisis del s. III y penetración germánica (409)","Reino Visigodo de Toledo: unificación territorial (Leovigildo), religiosa (Recaredo, 589) y jurídica (Liber Iudiciorum, 654)"]},tip:"Diferencia siempre entre conquista militar romana y romanización (asimilación cultural)."},
+  {k:"Tema 2 · Edad Media (Al-Ándalus)",t:"Al-Ándalus: Evolución Política, Economía y Legado",c1:{h:"Etapas Políticas (711–1492)",l:["Emirato dependiente (711–756) y Emirato independiente (Abderramán I, 756)","Califato de Córdoba (Abderramán III, 929): máximo esplendor político y cultural","Reinos de Taifas (1031), imperios norteafricanos (Almorávides y Almohades) y Reino Nazarí de Granada (1238–1492)"]},c2:{h:"Sociedad, Economía y Cultura",l:["Economía urbana y agrícola de regadío (acequias, norias, nuevos cultivos)","Sociedad plural: árabes, bereberes, muladíes, mozárabes y judíos","Esplendor intelectual (Averroes, Maimónides) y arte hispanomusulmán (Córdoba, Alhambra)"]},tip:"Explica cómo la fragmentación en Taifas permitió el avance cristiano mediante el cobro de parias."},
+  {k:"Tema 2 · Edad Media (Reinos Cristianos)",t:"Reconquista, Repoblación y Régimen Señorial",c1:{h:"Expansión Territorial",l:["Núcleos de resistencia cantábricos y pirenaicos (s. VIII–X)","Avance hasta el Tajo (Toledo, 1085) y valle del Ebro (Zaragoza, 1118)","Las Navas de Tolosa (1212): apertura del valle del Guadalquivir y Levante"]},c2:{h:"Modelos de Repoblación",l:["Presura o aprisio (s. VIII–X): campesinos libres en el valle del Duero","Concejil (s. XI–XII): fueros y cartas pueblas entre Duero y Tajo","Órdenes Militares (La Mancha/Extremadura) y Repartimientos (Andalucía/Murcia): origen del latifundismo"]},tip:"Relaciona cada modelo de repoblación con la estructura de la propiedad agraria posterior."},
+  {k:"Tema 3 · Edad Moderna (Reyes Católicos y Austrias)",t:"La Monarquía Hispánica: Reyes Católicos y Austrias Mayores",c1:{h:"Reyes Católicos (1474–1516)",l:["Unión dinástica (no institucional) de Castilla y Aragón; conquista de Granada (1492)","Fortalecimiento real: Consejos, Corregidores, Santa Hermandad e Inquisición (1478)","Proyección exterior: Italia, norte de África y descubrimiento de América (1492)"]},c2:{h:"Carlos I y Felipe II (Siglo XVI)",l:["Carlos I (1516–1556): Comunidades, Germanías e idea de Imperio universal","Felipe II (1556–1598): Monarquía Católica, Lepanto (1571), unión con Portugal (1580) y crisis de Flandes","Economía: llegada de plata americana, revolución de los precios y bancarrotas"]},tip:"Subraya que bajo los Austrias la Monarquía era polisinodial (Consejos) y respetaba los fueros de cada reino."},
+  {k:"Tema 3 · Edad Moderna (Crisis del XVII y Borbones)",t:"Crisis del Siglo XVII y Reformismo Borbónico (Siglo XVIII)",c1:{h:"Austrias Menores y Crisis del XVII",l:["Validos: Duque de Lerma (expulsión moriscos, 1609) y Conde-Duque de Olivares","Unión de Armas y crisis de 1640 (rebelión de Cataluña e independencia de Portugal)","Paz de Westfalia (1648) y Pirineos (1659): pérdida de la hegemonía europea"]},c2:{h:"Siglo XVIII: Guerra de Sucesión y Borbones",l:["Guerra de Sucesión (1701–1714) y Tratado de Utrecht (1713): pérdida de posesiones europeas","Decretos de Nueva Planta (1707–1716): abolición de fueros de la Corona de Aragón y centralismo","Despotismo Ilustrado de Carlos III (1759–1788): reformas agrarias, educativas y regalismo"]},tip:"Contrasta el modelo pactista de los Austrias con el centralismo uniformizador de los Decretos de Nueva Planta."},
+  {k:"Tema 4 · Crisis del Antiguo Régimen (1808–1833)",t:"Guerra de la Independencia, Cortes de Cádiz y Fernando VII",c1:{h:"1808–1814: Guerra y Revolución Liberal",l:["Abdicaciones de Bayona, levantamiento del 2 de mayo y Juntas Provinciales","Cortes de Cádiz y Constitución de 1812 ('La Pepa'): soberanía nacional, división de poderes y sufragio universal masculino indirecto","Abolición del régimen señorial, gremios e Inquisición"]},c2:{h:"Reinado de Fernando VII (1814–1833)",l:["Sexenio Absolutista (1814–1820): Manifiesto de los Persas y retorno al Antiguo Régimen","Trienio Liberal (1820–1823): pronunciamiento de Riego y Cien Mil Hijos de San Luis","Década Ominosa (1823–1833), emancipación americana y cuestión sucesoria (Pragmática Sanción)"]},tip:"Destaca la doble naturaleza de 1808–1814: guerra de liberación nacional y primera revolución liberal española."},
+  {k:"Tema 5 · Construcción del Estado Liberal (1833–1868)",t:"Reinado de Isabel II: Carlismo, Constituciones y Desamortizaciones",c1:{h:"Guerras Carlistas y Constituciones",l:["Primera Guerra Carlista (1833–1840): absolutismo foral frente a liberalismo isabelino","Estatuto Real (1834), Constitución progresista de 1837 y moderada de 1845","Bipartidismo oligárquico: Moderados (Narváez) frente a Progresistas (Espartero) y Unión Liberal (O'Donnell)"]},c2:{h:"Transformaciones Económicas",l:["Desamortización eclesiástica de Mendizábal (1836) y civil de Madoz (1855)","Objetivo fiscal y de apoyo al trono; consolidación del latifundismo y perjuicio al campesinado","Ley General de Ferrocarriles (1855) e inicio lento de la industrialización"]},tip:"Explica cómo las desamortizaciones crearon una burguesía agraria terrateniente aliada del régimen moderado."},
+  {k:"Tema 6 · Sexenio Democrático (1868–1874)",t:"La Gloriosa, Monarquía de Amadeo I y Primera República",c1:{h:"Revolución de 1868 y Amadeo I",l:["Revolución 'La Gloriosa' (septiembre de 1868) y exilio de Isabel II","Constitución democrática de 1869: sufragio universal masculino y amplia declaración de derechos","Reinado de Amadeo I de Saboya (1871–1873): asesinato de Prim, guerra de Cuba, guerra carlista y abdicación"]},c2:{h:"Primera República (1873–1874)",l:["Proclamación el 11 de febrero de 1873; cuatro presidentes (Figueras, Pi i Margall, Salmerón, Castelar)","Proyecto de Constitución Federal de 1873 e insurrección cantonal (Cartagena)","Golpe de Pavía (enero 1874) y pronunciamiento de Martínez Campos en Sagunto (diciembre 1874)"]},tip:"Resalta que el Sexenio fue el primer ensayo democrático de la historia contemporánea española."},
+  {k:"Tema 7 · La Restauración Borbónica (1874–1902)",t:"El Sistema Canovista, Turno Pacífico y Crisis del 98",c1:{h:"Arquitectura del Sistema",l:["Cánovas del Castillo: Constitución doctrinaria de 1876 (soberanía compartida Rey-Cortes)","Turno pacífico entre Partido Conservador (Cánovas) y Partido Liberal (Sagasta)","Base fraudulenta: caciquismo, encasillado y pucherazo electoral"]},c2:{h:"Oposición y Desastre del 98",l:["Crecimiento del movimiento obrero (PSOE, UGT, anarquismo) y nacionalismos periféricos (Cataluña, País Vasco)","Guerra de independencia cubana (1895) e intervención de EE. UU. (1898)","Tratado de París (1898): pérdida de Cuba, Puerto Rico y Filipinas; Regeneracionismo (Joaquín Costa)"]},tip:"Diferencia la estabilidad formal del turno pacífico de su exclusión real de las clases populares."},
+  {k:"Tema 8 · Transformaciones Económicas y Sociales (s. XIX)",t:"Industrialización Limitada, Agrarismo y Movimiento Obrero",c1:{h:"Atraso Relativo e Industrialización",l:["Predominio de una agricultura de baja productividad y escasa demanda interna","Focos industriales localizados: textil catalán (proteccionismo) y siderurgia vasca (altos hornos)","Dependencia de capital y tecnología extranjeros en minería y ferrocarriles"]},c2:{h:"Sociedad de Clases y Obrerismo",l:["Nueva élite burguesa-terrateniente y condiciones precarias del proletariado industrial y jornalero","Llegada de la AIT (Fanelli, 1868): escisión entre marxistas (PSOE, 1879; UGT, 1888) y anarquistas","Alternancia anarquista entre sindicalismo de masas y 'propaganda por el hecho'"]},tip:"Vincula el fracaso de la revolución agraria con la debilidad del mercado interior para la industria."},
+  {k:"Tema 9 · Crisis de la Restauración y Dictadura (1902–1931)",t:"Reinado de Alfonso XIII, Crisis de 1917 y Dictadura de Primo de Rivera",c1:{h:"Descomposición del Turno (1902–1923)",l:["Regeneracionismo desde arriba (Maura y Canalejas) y Semana Trágica de Barcelona (1909)","Triple crisis de 1917: militar (Juntas de Defensa), política (Asamblea de Parlamentarios) y social (huelga general)","Desastre de Annual (1921) y Expediente Picasso"]},c2:{h:"Dictadura de Primo de Rivera (1923–1930)",l:["Golpe de Estado (septiembre de 1923) con consentimiento de Alfonso XIII","Directorio Militar (1923–1925): pacificación de Marruecos (desembarco de Alhucemas, 1925)","Directorio Civil (1925–1930): obras públicas, monopolios (CAMPSA, Telefónica), crisis de 1929 y Pacto de San Sebastián (1930)"]},tip:"Explica cómo el apoyo del rey a la dictadura arrastró a la propia monarquía en abril de 1931."},
+  {k:"Tema 10 · La Segunda República (1931–1936)",t:"Segunda República: Reformas, Bienio Conservador y Frente Popular",c1:{h:"Bienio Reformista (1931–1933)",l:["Elecciones del 12 de abril de 1931 y Constitución democrática de 1931 (sufragio femenino, Estado laico y autonomías)","Reformas de Azaña: militar, religiosa, educativa (Misiones Pedagógicas), laboral (Largo Caballero) y Agraria (1932)","Estatuto de Cataluña (1932); oposición de la derecha (Sanjurjada) y conflictividad social (Casas Viejas)"]},c2:{h:"Bienio Conservador y Frente Popular (1933–1936)",l:["Victoria del centro-derecha (1933): paralización de reformas y Revolución de Octubre de 1934 (Asturias y Cataluña)","Triunfo del Frente Popular (febrero de 1936): amnistía, reanudación de reformas y polarización extrema","Conspiración cívico-militar dirigida por Mola y sublevación del 17–18 de julio de 1936"]},tip:"Analiza la República como un ambicioso proyecto modernizador cercado por la crisis de los años 30 y la resistencia de los grupos privilegiados."},
+  {k:"Tema 11 · La Guerra Civil Española (1936–1939)",t:"Guerra Civil: Dimensión Internacional, Evolución y Dos Españas",c1:{h:"Desarrollo Bélico e Internacionalización",l:["Fracaso parcial del golpe: división en dos zonas y transformación en guerra larga","Comité de No Intervención: apoyo decisivo de Alemania e Italia a Franco frente a la ayuda soviética y Brigadas Internacionales a la República","Fases: avance sobre Madrid (1936), Frente Norte (1937), batalla del Ebro (1938) y caída de Cataluña y Madrid (1939)"]},c2:{h:"Evolución Política en Ambas Zonas",l:["Zona republicana: revolución social inicial, gobiernos de Largo Caballero y Negrín (resistencia y Trece Puntos)","Zona sublevada: concentración de todo el poder en Franco (Generalísimo y Decreto de Unificación de FET y de las JONS, 1937)","Consecuencias demográficas, económicas, exilio republicano y represión sistemática"]},tip:"Subraya el desequilibrio internacional provocado por la No Intervención de las democracias occidentales."},
+  {k:"Tema 12 · Dictadura Franquista (1939–1975)",t:"El Franquismo: Fundamentos Ideológicos, Autarquía y Desarrollismo",c1:{h:"Naturaleza del Régimen y Primer Franquismo",l:["Dictadura personal, autoritaria y antidemocrática apoyada en Ejército, Falange e Iglesia (Nacionalcatolicismo)","Leyes Fundamentales (Fuero del Trabajo, Cortes, Fuero de los Españoles, Sucesión, Principios del Movimiento, Orgánica del Estado)","Aislamiento internacional (1945–1950) y autarquía económica: cartillas de racionamiento y estraperlo"]},c2:{h:"Apertura Exterior y Desarrollismo (1953–1975)",l:["Pactos con EE. UU. y Concordato con la Santa Sede (1953); ingreso en la ONU (1955)","Plan de Estabilización de 1959 y Planes de Desarrollo (tecnócratas del Opus Dei): turismo, remesas e inversión extranjera","Modernización social frente al inmovilismo político; crecimiento de la oposición (CC. OO., estudiantes, PCE, PSOE) y crisis final (1973–1975)"]},tip:"Destaca la contradicción entre el rápido cambio económico-social de los años 60 y la rigidez dictatorial del régimen."},
+  {k:"Tema 12 · Transición y Democracia (1975–Actualidad)",t:"La Transición Democrática y la Constitución de 1978",c1:{h:"Del Reformismo al Consenso (1975–1978)",l:["Muerte de Franco (20-N de 1975), proclamación de Juan Carlos I y fracaso del inmovilismo de Arias Navarro","Adolfo Suárez y la Ley para la Reforma Política (1976): 'de la ley a la ley'","Legalización de partidos (PCE en abril de 1977), elecciones de junio de 1977 y Pactos de la Moncloa"]},c2:{h:"Constitución de 1978 y Consolidación",l:["Constitución aprobada en referéndum el 6 de diciembre de 1978: Estado social y democrático de Derecho y Estado de las Autonomías","Involución frenada: golpe del 23-F de 1981 y terrorismo de ETA","Alternancia democrática (UCD, PSOE, PP) e ingreso en la Comunidad Económica Europea (1986)"]},tip:"Define la Transición como un proceso pactado impulsado tanto por el reformismo institucional como por la presión social y sindical."}
+];
+let idx = 0;
+const sel = document.getElementById('slideSelect'), box = document.getElementById('slideBox'), cnt = document.getElementById('counter');
+SLIDES.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${s.t}`;sel.appendChild(o);});
+function render(i){
+  idx = Math.max(0, Math.min(SLIDES.length-1, i));
+  const s = SLIDES[idx];
+  sel.value = idx;
+  cnt.textContent = `Diapositiva ${idx+1} de ${SLIDES.length}`;
+  document.getElementById('prevBtn').disabled = idx===0;
+  document.getElementById('nextBtn').disabled = idx===SLIDES.length-1;
+  box.innerHTML = `<div><div class="slide-kicker">${s.k}</div><h1>${s.t}</h1><div class="slide-grid"><div class="card"><h3>${s.c1.h}</h3><ul>${s.c1.l.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="card"><h3>${s.c2.h}</h3><ul>${s.c2.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div><div class="exam-tip"><strong>Clave EvAU:</strong> ${s.tip}</div>`;
+}
+sel.onchange = e => render(+e.target.value);
+document.getElementById('prevBtn').onclick = () => render(idx-1);
+document.getElementById('nextBtn').onclick = () => render(idx+1);
+document.addEventListener('keydown', e => { if(e.key==='ArrowRight') render(idx+1); if(e.key==='ArrowLeft') render(idx-1); });
+render(0);
+</script>
+</body>
+</html>
+</template>
+
+<!-- PLANTILLA INERTE 2: CUESTIONARIO 100 PREGUNTAS EVAU (AUTOCORREGIBLE Y LIGERO) -->
+<template id="tpl-evau-cuestionario">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario Historia de España — 100 Preguntas EvAU</title>
+<style>
+  :root{--red:#B80000;--ink:#141414;--bg:#f6f5f2;--card:#fff;--border:#dcd9d0;--ok:#1b6e32;--bad:#a80000}
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:16px;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto}
+  .hdr{background:var(--card);border-top:5px solid var(--red);border:1px solid var(--border);padding:18px 20px;border-radius:4px;margin-bottom:16px}
+  .hdr h1{font-family:Georgia,serif;font-size:1.45rem;margin:0 0 6px 0}
+  .stats{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#161616;color:#fff;padding:12px 16px;border-radius:4px;position:sticky;top:0;z-index:20;margin-bottom:16px;font-size:.86rem}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .filters select,.filters button{padding:7px 11px;border:1px solid #bbb;border-radius:3px;background:#fff;font-size:.82rem;cursor:pointer;font-weight:600}
+  .filters button.primary{background:var(--red);color:#fff;border-color:var(--red)}
+  .q-card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:16px 18px;margin-bottom:14px}
+  .q-meta{font-size:.74rem;font-weight:700;text-transform:uppercase;color:var(--red);letter-spacing:.5px;margin-bottom:4px}
+  .q-text{font-weight:700;font-size:.98rem;margin-bottom:10px}
+  .opts{display:flex;flex-direction:column;gap:7px}
+  .opt{text-align:left;padding:9px 12px;border:1px solid #d4d1c9;background:#faf9f6;border-radius:3px;cursor:pointer;font-size:.9rem;transition:background .15s}
+  .opt:hover:not(:disabled){background:#efede7}
+  .opt.correct{background:#e6f4ea;border-color:var(--ok);color:#0f471e;font-weight:700}
+  .opt.wrong{background:#fce8e6;border-color:var(--bad);color:#7a0000}
+  .exp{display:none;margin-top:10px;padding:10px 12px;background:#f4f3ef;border-left:3px solid var(--ink);font-size:.86rem;color:#2b2b2b}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <h1>Banco de Autoevaluación EvAU — Historia de España (100 Preguntas)</h1>
+    <p style="margin:0;color:#555;font-size:.9rem">Combina preguntas tipo test (A, B, C, D) y Verdadero / Falso de los 12 temas LOMLOE con corrección inmediata.</p>
+  </div>
+  <div class="stats">
+    <span id="scoreText">Respondidas: 0 / 100 · Aciertos: 0</span>
+    <span id="gradeText">Nota: — / 10</span>
+  </div>
+  <div class="filters">
+    <select id="blockFilter">
+      <option value="all">Todos los bloques (100 preguntas)</option>
+      <option value="B1">Bloque I: Prehistoria a Antiguo Régimen (1–25)</option>
+      <option value="B2">Bloque II: Liberalismo y Restauración (26–55)</option>
+      <option value="B3">Bloque III: Siglo XX, República, Guerra y Democracia (56–100)</option>
+    </select>
+    <select id="typeFilter">
+      <option value="all">Tipo Test + Verdadero/Falso</option>
+      <option value="MC">Solo Tipo Test (A, B, C, D)</option>
+      <option value="TF">Solo Verdadero / Falso</option>
+    </select>
+    <button id="wrongOnlyBtn">Repasar falladas (0)</button>
+    <button id="shuffleBtn">Mezclar</button>
+    <button id="resetBtn" class="primary">Reiniciar</button>
+  </div>
+  <div id="quizList"></div>
+</div>
+<script>
+const Q = [
+  {b:"B1",t:"MC",q:"1. ¿Qué cultura prerromana destacó en el suroeste peninsular por su riqueza minera y desarrollo urbano antes del siglo V a. C.?",o:["Tartessos","Los castros galaicos","Los vascones","Los celtíberos"],a:0,e:"Tartessos floreció en el bajo Guadalquivir gracias al comercio de metales con fenicios y griegos."},
+  {b:"B1",t:"TF",q:"2. La romanización fue un proceso exclusivamente militar que concluyó en el año 218 a. C. con el desembarco de Escipión en Ampurias.",o:["Verdadero","Falso"],a:1,e:"Falso. En 218 a. C. comenzó la conquista militar, que terminó en 19 a. C.; la romanización fue la asimilación cultural, lingüística y jurídica posterior."},
+  {b:"B1",t:"MC",q:"3. ¿Qué monarca visigodo logró la unificación religiosa al convertirse al catolicismo en el III Concilio de Toledo (589)?",o:["Leovigildo","Recaredo","Recesvinto","Don Rodrigo"],a:1,e:"Recaredo abandonó el arrianismo en 589, consolidando la cohesión con la población hispanorromana."},
+  {b:"B1",t:"MC",q:"4. ¿Qué código legal promulgado por Recesvinto en 654 unificó la legislación para visigodos e hispanorromanos?",o:["El Edicto de Milán","El Liber Iudiciorum (Fuero Juzgo)","Las Siete Partidas","El Ordenamiento de Alcalá"],a:1,e:"El Liber Iudiciorum estableció una ley territorial común para toda la población del reino visigodo."},
+  {b:"B1",t:"MC",q:"5. ¿En qué año proclamó Abderramán III el Califato independiente de Córdoba?",o:["711","756","929","1031"],a:2,e:"Abderramán III se proclamó califa en 929, asumiendo la máxima autoridad política y religiosa en Al-Ándalus."},
+  {b:"B1",t:"TF",q:"6. Los muladíes eran los cristianos que vivían en territorio musulmán manteniendo su religión a cambio de pagar un impuesto.",o:["Verdadero","Falso"],a:1,e:"Falso. Esos eran los mozárabes; los muladíes eran los hispanogodos convertidos al Islam."},
+  {b:"B1",t:"MC",q:"7. ¿Qué batalla de 1212 abrió el valle del Guadalquivir a la expansión de los reinos cristianos?",o:["Covadonga","Las Navas de Tolosa","Guadalete","Alarcos"],a:1,e:"La victoria cristiana en Las Navas de Tolosa (1212) quebró el poder almohade en la Península."},
+  {b:"B1",t:"MC",q:"8. ¿Qué modelo de repoblación predominó en Castilla-La Mancha, Extremadura y el Maestrazgo durante los siglos XII y XIII?",o:["La presura","El repartimiento individual","Las Órdenes Militares (encomiendas)","Las cartas pueblas concejiles"],a:2,e:"Las Órdenes Militares (Calatrava, Santiago, Alcántara, Montesa) recibieron extensos territorios entre el Tajo y Sierra Morena."},
+  {b:"B1",t:"MC",q:"9. ¿Cuál era la principal institución económica que regulaba la trashumancia ganadera en la Corona de Castilla?",o:["El Consulado del Mar","El Honrado Concejo de la Mesta","La Casa de Contratación","El Banco de San Carlos"],a:1,e:"Creada por Alfonso X en 1273, la Mesta protegía los privilegios de los ganaderos trashumantes frente a los agricultores."},
+  {b:"B1",t:"TF",q:"10. El Compromiso de Caspe (1412) supuso la llegada de la dinastía castellana de los Trastámara al trono de la Corona de Aragón.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Fernando de Antequera fue elegido rey de Aragón tras morir Martín el Humano sin descendencia."},
+  {b:"B1",t:"MC",q:"11. ¿Qué carácter tuvo el matrimonio de Isabel de Castilla y Fernando de Aragón (1469) tras acceder ambos al trono?",o:["Fusión jurídica e institucional en un Estado unitario","Unión dinástica en la que cada corona conservó sus leyes e instituciones","Anexión de Aragón al reino de Castilla","Creación de una república federal"],a:1,e:"Fue una unión dinástica: compartían monarcas y política exterior, pero mantuvieron aduanas, Cortes y leyes propias."},
+  {b:"B1",t:"MC",q:"12. ¿Qué institución creada en 1478 tuvo jurisdicción en toda la Monarquía Hispánica por encima de los fueros territoriales?",o:["La Santa Hermandad","El Tribunal del Santo Oficio (Inquisición)","La Audiencia de Valladolid","El Consejo de Indias"],a:1,e:"La Inquisición española fue el único tribunal común a Castilla y Aragón bajo control directo de la Corona."},
+  {b:"B1",t:"MC",q:"13. ¿Qué tratado de 1494 repartió las áreas de expansión atlántica entre Castilla y Portugal?",o:["Tratado de Alcaçovas","Tratado de Tordesillas","Tratado de Utrecht","Paz de Cateau-Cambrésis"],a:1,e:"El Tratado de Tordesillas fijó un meridiano a 370 leguas al oeste de Cabo Verde."},
+  {b:"B1",t:"TF",q:"14. Las Leyes de Burgos (1512) y las Leyes Nuevas (1542) reconocieron jurídicamente la condición de súbditos libres de los indígenas americanos.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Aunque en la práctica persistieron abusos, la legislación indiana prohibió su esclavitud legal."},
+  {b:"B1",t:"MC",q:"15. ¿Qué revuelta estalló en Castilla entre 1520 y 1521 contra la política fiscal y los consejeros flamencos de Carlos I?",o:["Las Germanías","Las Comunidades de Castilla","La Guerra de los Segadores","El Motín de Esquilache"],a:1,e:"Los comuneros (Padilla, Bravo y Maldonado) fueron derrotados en la batalla de Villalar (abril de 1521)."},
+  {b:"B1",t:"MC",q:"16. ¿Qué victoria naval de la Liga Santa en 1571 frenó la expansión otomana en el Mediterráneo occidental?",o:["Trafalgar","Lepanto","San Quintín","Dunas"],a:1,e:"La flota encabezada por Juan de Austria derrotó a los turcos en el golfo de Lepanto en octubre de 1571."},
+  {b:"B1",t:"MC",q:"17. ¿En qué año incorporó Felipe II el reino de Portugal tras las Cortes de Tomar?",o:["1556","1571","1580","1640"],a:2,e:"En 1580 Felipe II hizo valer sus derechos sucesorios en Portugal, logrando la unidad ibérica hasta 1640."},
+  {b:"B1",t:"MC",q:"18. ¿Qué proyecto del Conde-Duque de Olivares pretendía repartir el coste militar entre todos los reinos de la Monarquía y provocó la crisis de 1640?",o:["La Unión de Armas","El Catastro de Ensenada","La Pragmática Sanción","Los Decretos de Nueva Planta"],a:0,e:"La Unión de Armas desencadenó las sublevaciones de Cataluña y Portugal en 1640."},
+  {b:"B1",t:"TF",q:"19. La expulsión de los moriscos decretada por Felipe III en 1609 afectó gravemente a la agricultura de regadío de Valencia y Aragón.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Salieron cerca de 300.000 personas, provocando un fuerte vacío demográfico y agrario en Levante."},
+  {b:"B1",t:"MC",q:"20. ¿Qué tratado puso fin a la Guerra de los Treinta Años en 1648 y reconoció la independencia de las Provincias Unidas (Holanda)?",o:["Paz de Westfalia","Paz de los Pirineos","Tratado de Utrecht","Paz de Basilea"],a:0,e:"Westfalia certificó el fin de la hegemonía de los Habsburgo en Europa."},
+  {b:"B1",t:"MC",q:"21. ¿Qué dinastía accedió al trono español tras la Guerra de Sucesión (1701–1714)?",o:["Los Habsburgo","Los Borbones (Felipe V)","Los Saboya","Los Bonaparte"],a:1,e:"Felipe V de Borbón consolidó su trono tras los tratados de Utrecht (1713) y Rastatt (1714)."},
+  {b:"B1",t:"MC",q:"22. ¿Qué supusieron los Decretos de Nueva Planta promulgados por Felipe V entre 1707 y 1716?",o:["La ampliación de los fueros catalanes y aragoneses","La abolición de los fueros e instituciones propias de la Corona de Aragón","La creación de un Parlamento bicameral","La independencia de Gibraltar"],a:1,e:"Impusieron las leyes e instituciones de Castilla en Valencia, Aragón, Mallorca y Cataluña."},
+  {b:"B1",t:"TF",q:"23. Por el Tratado de Utrecht (1713), España cedió Gibraltar y Menorca a Gran Bretaña, además de los Países Bajos e Italia a Austria.",o:["Verdadero","Falso"],a:0,e:"Verdadero. También concedió a Gran Bretaña el navío de permiso y el asiento de negros."},
+  {b:"B1",t:"MC",q:"24. ¿Qué monarca español representa por excelencia el Despotismo Ilustrado del siglo XVIII?",o:["Felipe V","Fernando VI","Carlos III","Carlos IV"],a:2,e:"Carlos III (1759–1788) impulsó reformas económicas, educativas y urbanísticas rodeado de ministros ilustrados."},
+  {b:"B1",t:"MC",q:"25. ¿Qué revuelta popular estalló en Madrid en 1766 contra las reformas de un ministro italiano de Carlos III?",o:["El Motín de Aranjuez","El Motín de Esquilache","El levantamiento del 2 de mayo","La Sanjurjada"],a:1,e:"El Motín de Esquilache fue aprovechado por sectores privilegiados para frenar reformas y derivó en la expulsión de los jesuitas (1767)."},
+  {b:"B2",t:"MC",q:"26. ¿Qué acontecimiento de marzo de 1808 provocó la caída de Godoy y la abdicación de Carlos IV en su hijo Fernando VII?",o:["Las Abdicaciones de Bayona","El Motín de Aranjuez","La batalla de Bailén","El pronunciamiento de Riego"],a:1,e:"El Motín de Aranjuez forzó la destitución de Godoy y el ascenso de Fernando VII antes de viajar a Bayona."},
+  {b:"B2",t:"MC",q:"27. ¿Qué batalla de julio de 1808 supuso la primera derrota en campo abierto de un ejército napoleónico en Europa?",o:["Somosierra","Bailén","Arapiles","Vitoria"],a:1,e:"Las tropas del general Castaños derrotaron al ejército francés de Dupont en Bailén."},
+  {b:"B2",t:"TF",q:"28. La Constitución de Cádiz de 1812 estableció la soberanía compartida entre el Rey y las Cortes y el sufragio censitario.",o:["Verdadero","Falso"],a:1,e:"Falso. La Constitución de 1812 proclamó la soberanía nacional y el sufragio universal masculino indirecto."},
+  {b:"B2",t:"MC",q:"29. ¿Cómo se llamó el documento mediante el cual diputados absolutistas pidieron a Fernando VII en 1814 la abolición de la obra de Cádiz?",o:["El Manifiesto de los Persas","El Pacto del Pardo","La Pragmática Sanción","El Manifiesto de Manzanares"],a:0,e:"El Manifiesto de los Persas sirvió de respaldo al Decreto de Valencia de mayo de 1814."},
+  {b:"B2",t:"MC",q:"30. ¿Qué militar encabezó el pronunciamiento liberal en Las Cabezas de San Juan en enero de 1820?",o:["Baldomero Espartero","Rafael del Riego","Juan Prim","Ramón María Narváez"],a:1,e:"Riego proclamó la Constitución de 1812, iniciando el Trienio Liberal (1820–1823)."},
+  {b:"B2",t:"MC",q:"31. ¿Qué fuerza militar enviada por la Santa Alianza puso fin al Trienio Liberal en 1823?",o:["La Legión Cóndor","Los Cien Mil Hijos de San Luis","Los Cien Mil Voluntarios Realistas","La División Azul"],a:1,e:"El ejército francés al mando del duque de Angulema restauró el absolutismo de Fernando VII."},
+  {b:"B2",t:"TF",q:"32. La Pragmática Sanción de 1830 derogó la Ley Sálica para permitir que Isabel, hija de Fernando VII, pudiera reinar.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Esta medida excluyó del trono al infante Carlos María Isidro y originó el pleito carlista."},
+  {b:"B2",t:"MC",q:"33. ¿Con qué convenio concluyó en 1839 la Primera Guerra Carlista en el frente norte?",o:["El Pacto de Ostende","El Convenio o Abrazo de Vergara","El Tratado de Zanjón","El Pacto de San Sebastián"],a:1,e:"Espartero y el general carlista Maroto firmaron el Convenio de Vergara en agosto de 1839."},
+  {b:"B2",t:"MC",q:"34. ¿Qué texto constitucional del reinado de Isabel II consagró la soberanía compartida Rey-Cortes y el bicameralismo moderado?",o:["La Constitución de 1812","La Constitución de 1845","La Constitución de 1869","La Constitución de 1931"],a:1,e:"La Constitución de 1845 reflejó el ideario del Partido Moderado de Narváez."},
+  {b:"B2",t:"MC",q:"35. ¿Cuál fue el objetivo principal de la desamortización eclesiástica decretada por Mendizábal en 1836?",o:["Repartir tierras gratuitamente entre los jornaleros","Obtener recursos para financiar la guerra carlista y crear propietarios adictos al liberalismo","Fomentar la ganadería trashumante","Industrializar el campo andaluz"],a:1,e:"Al subastarse en grandes lotes, las tierras fueron adquiridas por la burguesía adinerada y antiguos nobles."},
+  {b:"B2",t:"TF",q:"36. La desamortización general de Pascual Madoz (1855) afectó principalmente a los bienes comunales y de propios de los ayuntamientos.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Además de bienes restantes del clero, privatizó tierras municipales esenciales para el campesinado humilde."},
+  {b:"B2",t:"MC",q:"37. ¿Qué partido centrista liderado por Leopoldo O'Donnell gobernó entre 1858 y 1863 durante una etapa de expansión económica y exterior?",o:["La Unión Liberal","El Partido Demócrata","El Partido Republicano Federal","La CEDA"],a:0,e:"La Unión Liberal integró a sectores templados de moderados y progresistas."},
+  {b:"B2",t:"MC",q:"38. ¿Qué pacto firmaron en 1866 progresistas y demócratas para derrocar a Isabel II?",o:["El Pacto del Pardo","El Pacto de Ostende","El Pacto de la Moncloa","El Pacto de San Sebastián"],a:1,e:"Al Pacto de Ostende se sumaron posteriormente los unionistas tras la muerte de O'Donnell."},
+  {b:"B2",t:"MC",q:"39. ¿Qué batalla de septiembre de 1868 decidió el triunfo de la revolución 'La Gloriosa'?",o:["Alcolea","Bailén","Portmán","Luchana"],a:0,e:"Las tropas sublevadas del general Serrano vencieron a las leales a Isabel II en el puente de Alcolea."},
+  {b:"B2",t:"TF",q:"40. La Constitución de 1869 estableció por primera vez en España el sufragio universal masculino directo y la libertad de cultos.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Es considerada la primera constitución plenamente democrática de la historia de España."},
+  {b:"B2",t:"MC",q:"41. ¿Qué acontecimiento debilitó decisivamente al reinado de Amadeo I justo antes de su llegada a Madrid en diciembre de 1870?",o:["La sublevación cantonal","El asesinato de su principal valedor, el general Juan Prim","El golpe de Pavía","El desastre de Annual"],a:1,e:"Prim murió tras un atentado en la calle del Turco, dejando al monarca italiano sin su principal apoyo político."},
+  {b:"B2",t:"MC",q:"42. ¿Quién fue el principal teórico del federalismo durante la Primera República española (1873)?",o:["Emilio Castelar","Francisco Pi i Margall","Antonio Cánovas del Castillo","Práxedes Mateo Sagasta"],a:1,e:"Pi i Margall presidió la República en junio-julio de 1873 y defendió una federación pactada desde abajo."},
+  {b:"B2",t:"MC",q:"43. ¿Qué foco insurreccional resistió seis meses de asedio durante la rebelión cantonal de 1873–1874?",o:["Cádiz","Cartagena","Valencia","Sevilla"],a:1,e:"El Cantón de Cartagena mantuvo una prolongada resistencia hasta enero de 1874."},
+  {b:"B2",t:"TF",q:"44. La Restauración borbónica en la persona de Alfonso XII comenzó tras el pronunciamiento de Martínez Campos en Sagunto (diciembre de 1874).",o:["Verdadero","Falso"],a:0,e:"Verdadero. El pronunciamiento adelantó los planes políticos de Cánovas del Castillo."},
+  {b:"B2",t:"MC",q:"45. ¿Cuáles eran los dos partidos dinásticos que se alternaban en el poder durante la Restauración?",o:["Moderado y Progresista","Conservador (Cánovas) y Liberal (Sagasta)","PSOE y CEDA","Radical y Republicano Federal"],a:1,e:"Ambos aceptaban la monarquía, la Constitución de 1876 y la propiedad privada."},
+  {b:"B2",t:"MC",q:"46. ¿Cómo se denominaba el acuerdo previo por el que el Ministerio de la Gobernación asignaba los escaños antes de celebrarse las elecciones?",o:["El encasillado","La Ley de Jurisdicciones","El turno libre","El sufragio orgánico"],a:0,e:"El encasillado se ejecutaba mediante el gobernador civil y los caciques locales ('pucherazo')."},
+  {b:"B2",t:"MC",q:"47. ¿En qué año fundó Pablo Iglesias el Partido Socialista Obrero Español (PSOE)?",o:["1868","1879","1888","1910"],a:1,e:"El PSOE nació clandestinamente en Madrid en 1879 y la UGT se fundó en Barcelona en 1888."},
+  {b:"B2",t:"TF",q:"48. En la España del siglo XIX, la industria textil se concentró principalmente en Cataluña y la siderurgia en el País Vasco.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Cataluña importaba algodón y Vizcaya aprovechó el mineral de hierro y el carbón británico."},
+  {b:"B2",t:"MC",q:"49. ¿Qué intelectual dirigió el partido nacionalista vasco PNV tras fundarlo en 1895?",o:["Enric Prat de la Riba","Sabino Arana","Francesc Cambó","Valentí Almirall"],a:1,e:"Sabino Arana formuló el primer nacionalismo vasco en torno al lema 'Jaungoikoa eta Lege-Zarra'."},
+  {b:"B2",t:"MC",q:"50. ¿Qué documento catalanista de 1892 reclamaba un amplio autogobierno para Cataluña?",o:["Las Bases de Manresa","El Estatuto de Núria","El Pacto de San Sebastián","El Manifiesto de los Persas"],a:0,e:"Las Bases de Manresa fueron aprobadas por la Unió Catalanista en 1892."},
+  {b:"B2",t:"MC",q:"51. ¿Qué detonante utilizó Estados Unidos para declarar la guerra a España en abril de 1898?",o:["El Grito de Baire","La explosión del acorazado Maine en el puerto de La Habana","El desastre de Annual","La invasión de Filipinas"],a:1,e:"La prensa estadounidense culpó a España del hundimiento del Maine, pese a no existir pruebas."},
+  {b:"B2",t:"TF",q:"52. Por el Tratado de París (diciembre de 1898), España perdió Cuba, Puerto Rico y Filipinas.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Un año después vendió a Alemania las islas Marianas, Carolinas y Palaos."},
+  {b:"B2",t:"MC",q:"53. ¿Qué movimiento intelectual y político denunció los males del caciquismo y el atraso tras 1898 bajo el lema 'escuela y despensa'?",o:["El Regeneracionismo (Joaquín Costa)","El Carlismo","El Krausismo","El Anarcosindicalismo"],a:0,e:"Joaquín Costa criticó duramente la 'oligarquía y caciquismo' como forma de gobierno."},
+  {b:"B2",t:"MC",q:"54. ¿Qué acuerdo de 1885 garantizó la continuidad del turno pacífico tras la muerte prematura de Alfonso XII?",o:["El Pacto del Pardo","El Pacto de Ostende","El Pacto de San Sebastián","Los Pactos de la Moncloa"],a:0,e:"Cánovas y Sagasta acordaron sostener la regencia de María Cristina de Habsburgo."},
+  {b:"B2",t:"TF",q:"55. El sufragio universal masculino fue restablecido durante la Restauración por el gobierno liberal de Sagasta en 1890.",o:["Verdadero","Falso"],a:0,e:"Verdadero, aunque el fraude caciquil continuó desvirtuando el resultado electoral."},
+  {b:"B3",t:"MC",q:"56. ¿Qué provocó la Semana Trágica de Barcelona en julio de 1909?",o:["El golpe de Primo de Rivera","El embarque de reservistas hacia la guerra de Marruecos","La proclamación de la República","La revolución de Asturias"],a:1,e:"La protesta antibelicista derivó en una insurrección urbana duramente reprimida por el gobierno de Maura."},
+  {b:"B3",t:"MC",q:"57. ¿Qué tres frentes coincidieron en la grave crisis española de 1917?",o:["Militar (Juntas de Defensa), político (Asamblea de Parlamentarios) y social (huelga general)","Carlista, cantonal y colonial","Agrario, religioso y autonómico","Republicano, fascista y anarquista"],a:0,e:"El gobierno de Eduardo Dato logró desactivar los tres frentes por separado gracias al apoyo del Ejército."},
+  {b:"B3",t:"TF",q:"58. Durante la Primera Guerra Mundial (1914–1918), España se mantuvo neutral, lo que provocó un fuerte crecimiento de las exportaciones pero también una intensa inflación interna.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Los beneficios empresariales contrastaron con la pérdida de poder adquisitivo de los trabajadores."},
+  {b:"B3",t:"MC",q:"59. ¿Qué derrota militar en el Protectorado de Marruecos en 1921 causó miles de bajas y una grave crisis política?",o:["Alhucemas","El Desastre de Annual","Tetuán","Castillejos"],a:1,e:"La derrota de las tropas del general Silvestre ante Abd el-Krim dio lugar al Expediente Picasso."},
+  {b:"B3",t:"MC",q:"60. ¿En qué fecha dio el general Miguel Primo de Rivera el golpe de Estado que instauró una dictadura con el beneplácito de Alfonso XIII?",o:["13 de septiembre de 1923","14 de abril de 1931","18 de julio de 1936","23 de febrero de 1981"],a:0,e:"Primo de Rivera suspendió la Constitución de 1876 y disolvió las Cortes."},
+  {b:"B3",t:"MC",q:"61. ¿Qué operación militar conjunta franco-española en 1925 permitió pacificar el Protectorado de Marruecos?",o:["El desembarco de Alhucemas","La batalla del Ebro","La toma de Melilla","El sitio de Toledo"],a:0,e:"El desembarco de Alhucemas forzó la rendición de Abd el-Krim en 1926."},
+  {b:"B3",t:"TF",q:"62. En el Pacto de San Sebastián (agosto de 1930), republicanos, socialistas y nacionalistas catalanes acordaron derrocar la monarquía.",o:["Verdadero","Falso"],a:0,e:"Verdadero. De allí surgió el Comité Revolucionario que formó el Gobierno Provisional en abril de 1931."},
+  {b:"B3",t:"MC",q:"63. ¿Qué tipo de elecciones celebradas el 12 de abril de 1931 desembocaron en la proclamación de la Segunda República?",o:["Elecciones municipales","Elecciones generales a Cortes","Referéndum constitucional","Elecciones autonómicas"],a:0,e:"La victoria de las candidaturas republicano-socialistas en las grandes ciudades provocó la salida de Alfonso XIII."},
+  {b:"B3",t:"MC",q:"64. ¿Qué reconoció por primera vez en la historia de España la Constitución republicana de 1931?",o:["La confesionalidad católica del Estado","El derecho al voto de las mujeres (sufragio femenino)","La monarquía parlamentaria","El sufragio censitario"],a:1,e:"Defendido por Clara Campoamor en las Cortes, el voto femenino se ejerció por primera vez en noviembre de 1933."},
+  {b:"B3",t:"MC",q:"65. ¿Qué institución creada en 1932 debía ejecutar la Reforma Agraria del Bienio Reformista?",o:["El Instituto de Reforma Agraria (IRA)","El Instituto Nacional de Industria (INI)","La CAMPSA","El Tribunal de Orden Público"],a:0,e:"El IRA aplicó la Ley de Reforma Agraria de septiembre de 1932 con lentitud por falta de presupuesto."},
+  {b:"B3",t:"TF",q:"66. Durante el Bienio Reformista (1931–1933) se aprobó el Estatuto de Autonomía de Cataluña en septiembre de 1932.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Francesc Macià fue elegido primer presidente de la Generalitat restaurada."},
+  {b:"B3",t:"MC",q:"67. ¿Qué partido de derechas liderado por José María Gil-Robles ganó las elecciones de noviembre de 1933?",o:["La CEDA (Confederación Española de Derechas Autónomas)","Falange Española","Renovación Española","El Partido Radical"],a:0,e:"La CEDA ganó en escaños, aunque inicialmente gobernó el Partido Radical de Alejandro Lerroux con su apoyo."},
+  {b:"B3",t:"MC",q:"68. ¿Qué desencadenó la Revolución de Octubre de 1934 en Asturias y Cataluña?",o:["La entrada de tres ministros de la CEDA en el gobierno","La aprobación del divorcio","La firma de los Pactos de la Moncloa","La legalización del PCE"],a:0,e:"La izquierda interpretó la entrada de la CEDA como el inicio del fascismo en España."},
+  {b:"B3",t:"MC",q:"69. ¿Qué coalición electoral ganó las elecciones generales del 16 de febrero de 1936?",o:["El Frente Popular","El Bloque Nacional","La Unión de Centro Democrático","La CEDA"],a:0,e:"El Frente Popular agrupó a republicanos de izquierda, PSOE, PCE, POUM y otros partidos."},
+  {b:"B3",t:"TF",q:"70. En la conspiración militar de 1936, el general Emilio Mola actuó como 'Director' del alzamiento desde Pamplona.",o:["Verdadero","Falso"],a:0,e:"Verdadero. El golpe comenzó en Melilla la tarde del 17 de julio y se extendió a la Península el 18."},
+  {b:"B3",t:"MC",q:"71. ¿Qué postura adoptaron Francia y Gran Bretaña ante la Guerra Civil española en agosto de 1936?",o:["Intervinieron militarmente a favor de la República","Impulsaron el Comité de No Intervención, perjudicando en la práctica al gobierno republicano","Apoyaron abiertamente a Franco","Enviaron las Brigadas Internacionales"],a:1,e:"Mientras las democracias bloqueaban armas a la República, Alemania e Italia incumplieron el pacto ayudando a Franco."},
+  {b:"B3",t:"MC",q:"72. ¿Qué ciudad vizcaína fue bombardeada el 26 de abril de 1937 por la Legión Cóndor alemana y la aviación italiana?",o:["Guernica (Gernika)","Bilbao","Durango","San Sebastián"],a:0,e:"El ataque inspiró el célebre cuadro de Pablo Picasso expuesto en París en 1937."},
+  {b:"B3",t:"MC",q:"73. ¿Qué disposición dictada por Franco en abril de 1937 creó el partido único del régimen franquista?",o:["El Decreto de Unificación (FET y de las JONS)","El Fuero de los Españoles","La Ley de Sucesión","El Decreto de Nueva Planta"],a:0,e:"Fusionó a Falange Española y a los tradicionalistas (requetés) bajo la jefatura única de Franco."},
+  {b:"B3",t:"TF",q:"74. La batalla del Ebro (julio–noviembre de 1938) fue la mayor ofensiva de la Guerra Civil y su derrota dejó agotado al Ejército Popular de la República.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Tras el Ebro cayó Cataluña a comienzos de 1939 y la guerra terminó el 1 de abril de 1939."},
+  {b:"B3",t:"MC",q:"75. ¿Qué presidente del Gobierno republicano defendió la política de resistencia y formuló los 'Trece Puntos' en 1938?",o:["Juan Negrín","Manuel Azaña","Francisco Largo Caballero","Diego Martínez Barrio"],a:0,e:"Negrín presidió el Gobierno de la República desde mayo de 1937 hasta el final de la contienda."},
+  {b:"B3",t:"MC",q:"76. ¿Qué rasgo define políticamente al régimen franquista (1939–1975)?",o:["Una dictadura personal, autoritaria, antidemocrática y sin Constitución","Una monarquía parlamentaria multipartidista","Una república presidencialista","Un sistema bipartidista de turno"],a:0,e:"Franco concentró la Jefatura del Estado, del Gobierno, el mando supremo militar y la jefatura del partido único."},
+  {b:"B3",t:"MC",q:"77. ¿Qué tres pilares institucionales ('familias') sostuvieron la dictadura franquista?",o:["Ejército, Falange (Movimiento Nacional) e Iglesia Católica","PSOE, UGT y CNT","Monárquicos liberales, republicanos y comunistas","Juntas de Defensa, Cortes y Diputaciones"],a:0,e:"El nacionalcatolicismo otorgó a la Iglesia el control de la educación y la moral pública."},
+  {b:"B3",t:"TF",q:"78. Durante los años cuarenta, la política económica de autarquía logró un rápido crecimiento industrial y eliminó el racionamiento.",o:["Verdadero","Falso"],a:1,e:"Falso. La autarquía provocó estancamiento, escasez, cartillas de racionamiento hasta 1952 y mercado negro (estraperlo)."},
+  {b:"B3",t:"MC",q:"79. ¿Qué organismo estatal se creó en 1941 para impulsar la industria pesada y estratégica durante la autarquía?",o:["El Instituto Nacional de Industria (INI)","El Instituto de Reforma Agraria (IRA)","El Banco de España","El Tribunal Constitucional"],a:0,e:"Dirigido inicialmente por Juan Antonio Suanzes, siguió el modelo intervencionista italiano."},
+  {b:"B3",t:"MC",q:"80. ¿Qué dos acuerdos internacionales de 1953 rompieron el aislamiento exterior del franquismo?",o:["Los Pactos de Madrid con Estados Unidos y el Concordato con la Santa Sede","El Tratado de Roma y la OTAN","La Paz de París y el Pacto de Varsovia","El ingreso en la CEE y la ONU"],a:0,e:"En el contexto de la Guerra Fría, EE. UU. obtuvo bases militares en España a cambio de ayuda económica y militar."},
+  {b:"B3",t:"MC",q:"81. ¿Qué medida económica de 1959 liberalizó la economía española y dio paso al 'desarrollismo' de los años sesenta?",o:["El Plan de Estabilización de 1959","La desamortización de Madoz","Los Pactos de la Moncloa","La Ley de Reforma Agraria"],a:0,e:"Diseñado por los tecnócratas vinculados al Opus Dei, abrió España al comercio exterior, las divisas turísticas y las remesas de emigrantes."},
+  {b:"B3",t:"TF",q:"82. La Ley Orgánica del Estado (1967) mantuvo intacta la concentración de poderes en Franco y confirmó el carácter vitalicio de su magistratura.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Dos años después, en 1969, Franco designó a Juan Carlos de Borbón como sucesor a título de rey."},
+  {b:"B3",t:"MC",q:"83. ¿Qué sindicato clandestino surgió en los años sesenta infiltrándose en el Sindicato Vertical franquista?",o:["Comisiones Obreras (CC. OO.)","La Mesta","La CEDA","La Unión Patriótica"],a:0,e:"CC. OO. combinó reivindicaciones laborales con movilización antifranquista en fábricas y minas."},
+  {b:"B3",t:"MC",q:"84. ¿Qué atentado de ETA en diciembre de 1973 golpeó al núcleo duro del franquismo?",o:["El asesinato del presidente del Gobierno, almirante Luis Carrero Blanco","El atentado de Hipercor","El golpe del 23-F","La matanza de Atocha"],a:0,e:"La muerte de Carrero Blanco privó al régimen de su principal garante continuista."},
+  {b:"B3",t:"TF",q:"85. La Marcha Verde organizada por Marruecos en noviembre de 1975 coincidió con la agonía de Franco y desembocó en el abandono español del Sáhara Occidental.",o:["Verdadero","Falso"],a:0,e:"Verdadero. España firmó los Acuerdos Tripartitos de Madrid el 14 de noviembre de 1975."},
+  {b:"B3",t:"MC",q:"86. ¿En qué fecha falleció Francisco Franco y fue proclamado rey Juan Carlos I dos días después?",o:["20 de noviembre de 1975","6 de diciembre de 1978","14 de abril de 1931","15 de junio de 1977"],a:0,e:"Franco murió el 20-N de 1975 y Juan Carlos I juró como rey el 22 de noviembre."},
+  {b:"B3",t:"MC",q:"87. ¿Qué instrumento jurídico impulsado por Adolfo Suárez en 1976 permitió desmontar las instituciones franquistas 'de la ley a la ley'?",o:["La Ley para la Reforma Política","El Fuero del Trabajo","La Ley de Principios del Movimiento","La Ley de Jurisdicciones"],a:0,e:"Aprobada por las Cortes franquistas y ratificada en referéndum el 15 de diciembre de 1976, convocó elecciones libres."},
+  {b:"B3",t:"MC",q:"88. ¿Qué acontecimiento clave de abril de 1977 garantizó la credibilidad democrática de las primeras elecciones generales?",o:["La legalización del Partido Comunista de España (PCE)","La entrada en el euro","La aprobación de la LOMLOE","El referéndum de la OTAN"],a:0,e:"Suárez legalizó el PCE el Sábado Santo (9 de abril de 1977) pese a la oposición de sectores militares."},
+  {b:"B3",t:"TF",q:"89. La Unión de Centro Democrático (UCD), liderada por Adolfo Suárez, ganó las primeras elecciones democráticas del 15 de junio de 1977.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Obtuvo mayoría simple seguida del PSOE de Felipe González."},
+  {b:"B3",t:"MC",q:"90. ¿Qué objetivo tuvieron los Pactos de la Moncloa firmados en octubre de 1977 por Gobierno, partidos y agentes sociales?",o:["Sanear la economía ante la crisis del petróleo y consolidar la estabilidad democrática","Declarar el estado de excepción","Aprobar los Estatutos de Autonomía","Sustituir la peseta por el euro"],a:0,e:"Redujeron la inflación y establecieron un marco de concertación social y reforma fiscal."},
+  {b:"B3",t:"MC",q:"91. ¿En qué fecha fue aprobada en referéndum por el pueblo español la actual Constitución?",o:["6 de diciembre de 1978","20 de noviembre de 1975","23 de febrero de 1981","1 de enero de 1986"],a:0,e:"Fue sancionada por el Rey el 27 de diciembre y publicada el 29 de diciembre de 1978."},
+  {b:"B3",t:"MC",q:"92. ¿Cómo define el artículo 1.1 de la Constitución de 1978 a España?",o:["Un Estado social y democrático de Derecho","Una monarquía absoluta confessional","Una república federal laica","Un Estado unitario centralista"],a:0,e:"Sus valores superiores son la libertad, la justicia, la igualdad y el pluralismo político."},
+  {b:"B3",t:"TF",q:"93. El Título VIII de la Constitución de 1978 estableció el Estado de las Autonomías reconociendo el derecho a la autonomía de nacionalidades y regiones.",o:["Verdadero","Falso"],a:0,e:"Verdadero, garantizando al mismo tiempo la indisoluble unidad de la Nación española y la solidaridad interterritorial."},
+  {b:"B3",t:"MC",q:"94. ¿Qué intento de golpe de Estado fracasó el 23 de febrero de 1981 durante la investidura de Leopoldo Calvo-Sotelo?",o:["El 23-F (asalto al Congreso por Tejero y sublevación de Milans del Bosch)","La Sanjurjada","La sublevación de Jaca","El pronunciamiento de Sagunto"],a:0,e:"El mensaje televisado del Rey desautorizando a los golpistas desactivó la asonada."},
+  {b:"B3",t:"MC",q:"95. ¿Qué partido obtuvo mayoría absoluta en octubre de 1982, culminando la alternancia pacífica de la Transición?",o:["El PSOE liderado por Felipe González","La UCD","Alianza Popular","El PCE"],a:0,e:"El PSOE gobernó entre 1982 y 1996, impulsando la modernización educativa, sanitaria y económica."},
+  {b:"B3",t:"MC",q:"96. ¿En qué fecha se hizo efectivo el ingreso de España en la Comunidad Económica Europea (actual Unión Europea)?",o:["1 de enero de 1986","6 de diciembre de 1978","1 de enero de 2002","23 de febrero de 1981"],a:0,e:"El Tratado de Adhesión se había firmado en Madrid el 12 de junio de 1985."},
+  {b:"B3",t:"TF",q:"97. En el referéndum de marzo de 1986, la ciudadanía española aprobó la permanencia de España en la OTAN bajo determinadas condiciones.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Entre las condiciones figuraba la no incorporación a la estructura militar integrada en aquel momento y la desnuclearización."},
+  {b:"B3",t:"MC",q:"98. ¿Qué tratado de 1992 transformó la Comunidad Económica Europea en la Unión Europea y sentó las bases de la moneda única?",o:["El Tratado de Maastricht","El Tratado de Utrecht","El Tratado de París","El Tratado de Tordesillas"],a:0,e:"España adoptó el euro como moneda física el 1 de enero de 2002."},
+  {b:"B3",t:"MC",q:"99. ¿Qué partido liderado por José María Aznar ganó las elecciones generales de 1996, inaugurando una nueva alternancia en el gobierno?",o:["El Partido Popular (PP)","La UCD","El CDS","Izquierda Unida"],a:0,e:"El PP gobernó entre 1996 y 2004, logrando mayoría absoluta en el año 2000."},
+  {b:"B3",t:"TF",q:"100. La Constitución de 1978 sitúa la soberanía nacional en el pueblo español, del que emanan los poderes del Estado.",o:["Verdadero","Falso"],a:0,e:"Verdadero. Así lo recoge expresamente el artículo 1.2 de la Constitución Española de 1978."}
+];
+
+let order = Q.map((_,i)=>i);
+let answers = {};
+const listEl = document.getElementById('quizList'), scoreEl = document.getElementById('scoreText'), gradeEl = document.getElementById('gradeText'), wrongBtn = document.getElementById('wrongOnlyBtn');
+let onlyWrong = false;
+
+function updateStats(){
+  const keys = Object.keys(answers);
+  const hits = keys.filter(k => answers[k] === Q[k].a).length;
+  const fails = keys.length - hits;
+  scoreEl.textContent = `Respondidas: ${keys.length} / ${Q.length} · Aciertos: ${hits}`;
+  gradeEl.textContent = keys.length ? `Nota: ${((hits / keys.length) * 10).toFixed(2)} / 10` : 'Nota: — / 10';
+  wrongBtn.textContent = `Repasar falladas (${fails})`;
+}
+
+function render(){
+  const bf = document.getElementById('blockFilter').value;
+  const tf = document.getElementById('typeFilter').value;
+  listEl.innerHTML = '';
+  order.forEach(idx => {
+    const item = Q[idx];
+    if(bf !== 'all' && item.b !== bf) return;
+    if(tf !== 'all' && item.t !== tf) return;
+    if(onlyWrong && (answers[idx] === undefined || answers[idx] === item.a)) return;
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    const userAns = answers[idx];
+    const answered = userAns !== undefined;
+    card.innerHTML = `<div class="q-meta">${item.b==='B1'?'Bloque I':item.b==='B2'?'Bloque II':'Bloque III'} · ${item.t==='MC'?'Tipo Test':'Verdadero / Falso'}</div><div class="q-text">${item.q}</div><div class="opts">${item.o.map((opt,oi)=>{
+      let cls='opt';
+      if(answered){ if(oi===item.a) cls+=' correct'; else if(oi===userAns) cls+=' wrong'; }
+      return `<button type="button" class="${cls}" ${answered?'disabled':''} data-i="${idx}" data-o="${oi}">${item.t==='MC'?String.fromCharCode(65+oi)+'. ':''}${opt}</button>`;
+    }).join('')}</div><div class="exp" style="display:${answered?'block':'none'}">${item.e}</div>`;
+    listEl.appendChild(card);
+  });
+  listEl.querySelectorAll('.opt').forEach(btn=>{
+    btn.onclick = () => {
+      const i = +btn.dataset.i, o = +btn.dataset.o;
+      answers[i] = o;
+      updateStats();
+      render();
+    };
+  });
+}
+
+document.getElementById('blockFilter').onchange = render;
+document.getElementById('typeFilter').onchange = render;
+wrongBtn.onclick = () => { onlyWrong = !onlyWrong; wrongBtn.classList.toggle('primary', onlyWrong); render(); };
+document.getElementById('shuffleBtn').onclick = () => { order.sort(()=>Math.random()-0.5); render(); };
+document.getElementById('resetBtn').onclick = () => { answers = {}; onlyWrong = false; wrongBtn.classList.remove('primary'); order = Q.map((_,i)=>i); updateStats(); render(); };
+updateStats();
+render();
+</script>
+</body>
+</html>
+</template>
 
 <footer>
     &copy; 2026 dehistoriasyguerras.com | Fundado para la Memoria y la Historia
@@ -1827,16 +2115,18 @@ function cargarVideoBeso() {
     }
 }
 
-// --- CARGA BAJO DEMANDA DE RECURSOS EVAU (PRESENTACIÓN Y CUESTIONARIO) ---
-function toggleEvauResource(boxId, iframeId, srcUrl, triggerEl) {
+// --- CARGA AUTOCONTENIDA DE RECURSOS EVAU (CERO 404 Y SIN ARCHIVOS EXTRA) ---
+function toggleEvauTemplate(boxId, iframeId, templateId, triggerEl) {
     const box = document.getElementById(boxId);
     const iframe = document.getElementById(iframeId);
+    const tpl = document.getElementById(templateId);
     if (!box) return;
 
     const estaCerrado = (box.style.display === 'none' || box.style.display === '');
     if (estaCerrado) {
-        if (iframe && !iframe.getAttribute('src')) {
-            iframe.setAttribute('src', srcUrl);
+        if (iframe && tpl && !iframe.dataset.loaded) {
+            iframe.srcdoc = tpl.innerHTML;
+            iframe.dataset.loaded = '1';
         }
         box.style.display = 'block';
         actualizarIconoAcordeon(triggerEl, true);
@@ -1851,11 +2141,18 @@ function ampliarIframeEvau(iframeId) {
     if (!iframe) return;
     const reqFs = iframe.requestFullscreen || iframe.webkitRequestFullscreen || iframe.mozRequestFullScreen || iframe.msRequestFullscreen;
     if (reqFs) {
-        reqFs.call(iframe).catch(() => {
-            window.open(iframe.src, '_blank', 'noopener,noreferrer');
-        });
-    } else {
-        window.open(iframe.src, '_blank', 'noopener,noreferrer');
+        reqFs.call(iframe).catch(() => {});
+    }
+}
+
+function abrirPestanaNuevaEvau(templateId) {
+    const tpl = document.getElementById(templateId);
+    if (!tpl) return;
+    const win = window.open('', '_blank');
+    if (win) {
+        win.document.open();
+        win.document.write(tpl.innerHTML);
+        win.document.close();
     }
 }
 
