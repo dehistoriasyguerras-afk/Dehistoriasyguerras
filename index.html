@@ -261,6 +261,22 @@
             display: block;
         }
 
+        .yt-embed-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            margin-top: 10px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .yt-embed-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
         /* ESTILOS CITA GEOPOLÍTICA */
         #cita-twain {
             font-family: 'Georgia', serif;
@@ -666,7 +682,7 @@
                         <p style="margin: 6px 0 0 0; color: #666; font-size: 0.92rem; text-align: left;">Fortín de hormigón armado (1938-1939), Bien de Interés Cultural en la Sierra Oeste madrileña.</p>
                     </div>
 
-                    <div id="blockhaus13-content" style="display: none; padding: 20px; border: 1px solid #e2e2e2; background: white;">
+                    <div id="blockhaus13-content" style="display: none; padding: 20px; border: 1px solid #e2e2e2; background: white; margin-bottom: 20px;">
                         <h4 style="margin-top: 0; font-family: 'Georgia', serif;">Blockhaus-13 en Colmenar del Arroyo</h4>
                         <p>Situado a unos dos kilómetros al noreste del casco urbano de <strong>Colmenar del Arroyo</strong> (cerca del kilómetro 33,670 de la M-510, hacia Navalagamella), el <strong>Blockhaus-13</strong> se levantó en un sector retaguardista y de control de comunicaciones tras la ocupación de la zona a finales de 1936 y la estabilización del frente tras la batalla de Brunete.</p>
                         <p>Construido entre finales de 1938 y comienzos de 1939 por la <strong>2.ª Compañía del Batallón de Zapadores n.º 7</strong> (División 71), formaba parte de un plan proyectado de cerca de una veintena de fortines de hormigón armado inspirados en modelos de la Primera Guerra Mundial, del que fue el único concluido antes del final de la contienda. Su planta circular con cuatro nidos semiesféricos conectados por un ambulatorio interior abovedado con fusileras, patio central con escalinatas y posición superior está declarada <strong>Bien de Interés Cultural</strong> (Zona de Interés Arqueológico, Decreto 309/2019).</p>
@@ -697,6 +713,39 @@
                             <video controls playsinline poster="poster_blockhaus13.jpg" preload="none" style="width:100%; height:auto; margin-top:10px;">
                                 <source src="video_4.mp4" type="video/mp4">
                             </video>
+                        </div>
+                    </div>
+
+                    <div class="video-card" onclick="toggleSection('quijorna-content')" style="cursor: pointer; border-left: 3px solid #333; background-color: #f4f4f4; margin-bottom: 20px; padding: 15px 18px;">
+                        <h4 style="margin:0; display:flex; justify-content:space-between; align-items:center; font-size: 1.15rem; border: none; padding: 0;">
+                            Fortificaciones de Quijorna
+                            <span style="font-size: 1.2rem; color: #333;">+</span>
+                        </h4>
+                        <p style="margin: 6px 0 0 0; color: #666; font-size: 0.92rem; text-align: left;">Búnkeres y nidos de ametralladora en el sector de Quijorna (Guerra Civil).</p>
+                    </div>
+
+                    <div id="quijorna-content" style="display: none; padding: 20px; border: 1px solid #e2e2e2; background: white;">
+                        <h4 style="margin-top: 0; font-family: 'Georgia', serif;">Fortificaciones de Quijorna</h4>
+                        <p>En los alrededores de <strong>Quijorna</strong>, en el sector occidental madrileño vinculado a los combates de la batalla de Brunete (julio de 1937) y a la consolidación de líneas defensivas en la zona, se conservan restos de fortificaciones de hormigón, nidos de ametralladora y posiciones de vigilancia integradas en el relieve.</p>
+
+                        <div class="video-card" style="border:none; padding:0; margin-bottom: 30px;">
+                            <h4 style="margin-top:0; font-family:'Georgia', serif;">Fortificaciones de Quijorna (1)</h4>
+                            <div class="yt-embed-box">
+                                <iframe src="https://www.youtube.com/embed/zXdTaMrSnos?rel=0" title="Fortificaciones de Quijorna (1)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            <p style="font-size: 0.95rem; color: #444; margin-top: 10px; font-style: italic; background: #f9f9f9; padding: 15px; border-left: 4px solid var(--news-red);">
+                                Toma aérea con dron en zona de monte bajo y encinar que aproxima el plano a una fortificación de hormigón de perfil redondeado/abovedado situada en ladera junto a un sendero, concebida como búnker o casamata de protección y control del terreno.
+                            </p>
+                        </div>
+
+                        <div class="video-card" style="border:none; padding:0; margin-bottom: 0;">
+                            <h4 style="margin-top:0; font-family:'Georgia', serif;">Fortificaciones Quijorna (2)</h4>
+                            <div class="yt-embed-box">
+                                <iframe src="https://www.youtube.com/embed/h_zh4YIWCjc?rel=0" title="Fortificaciones Quijorna (2)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                            <p style="font-size: 0.95rem; color: #444; margin-top: 10px; font-style: italic; background: #f9f9f9; padding: 15px; border-left: 4px solid var(--news-red);">
+                                Plano aéreo en ladera despejada con matorral sobre una posición fortificada de hormigón con dominio visual sobre el entorno, propia de un búnker o nido de ametralladora/observatorio defensivo del sector de Quijorna.
+                            </p>
                         </div>
                     </div>
                 </div>
