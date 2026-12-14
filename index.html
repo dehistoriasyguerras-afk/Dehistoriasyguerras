@@ -482,7 +482,7 @@
             flex-shrink: 0;
         }
 
-        /* TARJETAS CLICABLES EVAU + VISOR PANTALLA COMPLETA COMPATIBLE CON IPHONE */
+        /* TARJETAS CLICABLES EVAU + VISOR PANTALLA COMPLETA */
         .evau-click-card {
             cursor: pointer;
             padding: 20px 22px;
@@ -547,43 +547,65 @@
         .evau-modal-bar {
             background: #111;
             color: #fff;
-            padding: 10px 14px;
+            padding: 8px 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             border-bottom: 2px solid var(--news-red);
             flex-shrink: 0;
         }
         .evau-modal-title {
-            font-size: 0.84rem;
+            font-size: 0.8rem;
             font-weight: 700;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.2px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            flex: 1;
+            min-width: 0;
+        }
+        .evau-modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .evau-modal-fs-btn {
+            background: #2b2b2b;
+            color: #fff;
+            border: 1px solid #4a4a4a;
+            border-radius: 3px;
+            padding: 6px 10px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
         .evau-modal-close {
             background: var(--news-red);
             color: #fff;
             border: none;
             border-radius: 3px;
-            padding: 7px 13px;
-            font-size: 0.8rem;
+            padding: 6px 11px;
+            font-size: 0.74rem;
             font-weight: 700;
             text-transform: uppercase;
             cursor: pointer;
-            flex-shrink: 0;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
         }
         #evau-modal-iframe {
             flex: 1;
+            min-height: 0;
             width: 100%;
             height: 100%;
             border: 0;
-            background: #fff;
+            background: #1a1a1a;
             display: block;
         }
 
@@ -1088,7 +1110,7 @@
         }
 
         /* =========================================
-           CORRECCIÓN PARA MÓVILES (MENÚ 1 LÍNEA)
+           CORRECCIÓN PARA MÓVILES (MENÚ HOLGADO EN 1 LÍNEA)
            ========================================= */
         @media (max-width: 600px) {
             header {
@@ -1135,15 +1157,16 @@
             
             .bala-negra { height: 6px; width: 30px; }
 
-            /* NAVEGACIÓN EN UNA SOLA LÍNEA SIN CORTES */
+            /* NAVEGACIÓN EN UNA SOLA LÍNEA CON MÁRGENES CÓMODOS */
             nav {
                 flex-wrap: nowrap;
-                justify-content: space-between;
-                padding: 0 4px;
+                justify-content: space-around;
+                padding: 0 6px;
+                gap: 2px;
             }
             nav button { 
-                padding: 12px 3px;
-                font-size: clamp(0.54rem, 2.35vw, 0.78rem);
+                padding: 10px 4px;
+                font-size: clamp(0.49rem, 2.08vw, 0.72rem);
                 flex: 0 1 auto;
                 letter-spacing: 0px;
                 text-align: center;
@@ -1197,11 +1220,16 @@
 <div id="evau-fullscreen-modal" role="dialog" aria-modal="true" aria-labelledby="evau-modal-title">
     <div class="evau-modal-bar">
         <span id="evau-modal-title" class="evau-modal-title">Historia para la EvAU</span>
-        <button type="button" class="evau-modal-close" onclick="cerrarModalEvau()">
-            <i class="fas fa-times" aria-hidden="true"></i> Cerrar
-        </button>
+        <div class="evau-modal-actions">
+            <button type="button" class="evau-modal-fs-btn" onclick="pantallaCompletaModalEvau()">
+                <i class="fas fa-expand" aria-hidden="true"></i> Completo
+            </button>
+            <button type="button" class="evau-modal-close" onclick="cerrarModalEvau()">
+                <i class="fas fa-times" aria-hidden="true"></i> Cerrar
+            </button>
+        </div>
     </div>
-    <iframe id="evau-modal-iframe" title="Recurso interactivo Historia para la EvAU"></iframe>
+    <iframe id="evau-modal-iframe" allowfullscreen title="Recurso interactivo Historia para la EvAU"></iframe>
 </div>
 
 <header id="zona-cabecera">
@@ -1678,7 +1706,7 @@
         </div>
 
         <!-- TARJETA CLICABLE 1: PRESENTACIÓN (84 DIAPOSITIVAS) -->
-        <article class="evau-click-card" role="button" tabindex="0" onclick="abrirModalEvau('tpl-evau-presentacion', 'Presentación Historia de España (84 Diapositivas · EvAU)')" onkeydown="if(event.key==='Enter'||event.key===' ')abrirModalEvau('tpl-evau-presentacion', 'Presentación Historia de España (84 Diapositivas · EvAU)')">
+        <article class="evau-click-card" role="button" tabindex="0" onclick="abrirModalEvau('tpl-evau-presentacion', 'Presentación EvAU (84 Diapositivas)')" onkeydown="if(event.key==='Enter'||event.key===' ')abrirModalEvau('tpl-evau-presentacion', 'Presentación EvAU (84 Diapositivas)')">
             <div class="evau-click-header">
                 <h3>1. Presentación Académica: Historia de España (84 Diapositivas)</h3>
                 <span class="evau-open-pill">Abrir presentación →</span>
@@ -1689,7 +1717,7 @@
         </article>
 
         <!-- TARJETA CLICABLE 2: CUESTIONARIO (100 PREGUNTAS) -->
-        <article class="evau-click-card quiz-card" role="button" tabindex="0" onclick="abrirModalEvau('tpl-evau-cuestionario', 'Cuestionario EvAU (100 Preguntas Tipo Test y V/F)')" onkeydown="if(event.key==='Enter'||event.key===' ')abrirModalEvau('tpl-evau-cuestionario', 'Cuestionario EvAU (100 Preguntas Tipo Test y V/F)')">
+        <article class="evau-click-card quiz-card" role="button" tabindex="0" onclick="abrirModalEvau('tpl-evau-cuestionario', 'Cuestionario EvAU (100 Preguntas)')" onkeydown="if(event.key==='Enter'||event.key===' ')abrirModalEvau('tpl-evau-cuestionario', 'Cuestionario EvAU (100 Preguntas)')">
             <div class="evau-click-header">
                 <h3>2. Cuestionario Interactivo de Repaso (100 Preguntas)</h3>
                 <span class="evau-open-pill">Abrir cuestionario →</span>
@@ -1701,7 +1729,7 @@
     </div>
 </main>
 
-<!-- PLANTILLA 1: PRESENTACIÓN COMPLETA (84 DIAPOSITIVAS) -->
+<!-- PLANTILLA 1: PRESENTACIÓN COMPLETA (84 DIAPOSITIVAS ADAPTADAS A PANTALLA COMPLETA EN MÓVIL Y PC) -->
 <template id="tpl-evau-presentacion">
 <!DOCTYPE html>
 <html lang="es">
@@ -1712,31 +1740,59 @@
 <style>
   :root{--red:#B80000;--ink:#141414;--paper:#fdfcfa;--border:#dcd9d0;}
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100dvh;overflow:hidden}
-  body{font-family:Georgia,'Times New Roman',serif;background:#1a1a1a;color:var(--ink);display:flex;flex-direction:column}
-  .topbar{background:#161616;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;font-family:system-ui,sans-serif;font-size:.78rem;gap:8px;flex-shrink:0}
-  .topbar select{background:#242424;color:#fff;border:1px solid #444;padding:6px 8px;border-radius:3px;width:100%;font-size:.82rem}
-  .stage{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;padding:10px;overflow:hidden}
-  .slide{background:var(--paper);width:100%;max-width:980px;height:100%;border-radius:4px;box-shadow:0 8px 28px rgba(0,0,0,.45);padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:5px solid var(--red)}
-  .slide-kicker{font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--red);margin-bottom:4px}
-  .slide h1{font-size:clamp(1.15rem,2.5vw,1.85rem);line-height:1.22;margin-bottom:12px;color:var(--ink);border-bottom:1px solid var(--border);padding-bottom:8px}
-  .slide-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .card{background:#f5f3ee;border-left:3px solid var(--red);padding:11px 13px;font-family:system-ui,sans-serif;font-size:.86rem;line-height:1.48}
-  .card h3{font-family:Georgia,serif;font-size:.98rem;margin-bottom:6px;color:var(--ink)}
-  .card ul{padding-left:17px}
-  .card li{margin-bottom:4px}
-  .exam-tip{margin-top:12px;background:#fbf6e6;border:1px solid #e5d7a8;border-left:4px solid #b58900;padding:9px 12px;font-family:system-ui,sans-serif;font-size:.82rem;color:#333;line-height:1.42}
-  .controls{background:#111;color:#fff;padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;font-family:system-ui,sans-serif;font-size:.82rem;border-top:1px solid #2b2b2b;flex-shrink:0}
-  .btn{background:var(--red);color:#fff;border:none;padding:9px 14px;border-radius:3px;font-weight:700;cursor:pointer;font-size:.82rem}
+  html,body{height:100dvh;overflow:hidden;background:#1a1a1a}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);display:flex;flex-direction:column}
+  .topbar{background:#161616;color:#fff;padding:6px 10px;display:flex;align-items:center;border-bottom:1px solid #333;font-family:system-ui,sans-serif;flex-shrink:0}
+  .topbar select{background:#242424;color:#fff;border:1px solid #444;padding:5px 8px;border-radius:3px;width:100%;font-size:.78rem}
+  .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+  .slide{background:var(--paper);width:100%;max-width:1020px;max-height:100%;border-radius:4px;box-shadow:0 8px 28px rgba(0,0,0,.45);padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:4px solid var(--red)}
+  .slide-kicker{font-family:system-ui,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--red);margin-bottom:3px}
+  .slide h1{font-size:clamp(1rem,2.3vw,1.7rem);line-height:1.18;margin-bottom:10px;color:var(--ink);border-bottom:1px solid var(--border);padding-bottom:6px}
+  .slide-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .card{background:#f5f3ee;border-left:3px solid var(--red);padding:9px 11px;font-family:system-ui,sans-serif;font-size:.84rem;line-height:1.4}
+  .card h3{font-family:Georgia,serif;font-size:.94rem;margin-bottom:5px;color:var(--ink)}
+  .card ul{padding-left:15px}
+  .card li{margin-bottom:3px}
+  .exam-tip{margin-top:9px;background:#fbf6e6;border:1px solid #e5d7a8;border-left:4px solid #b58900;padding:7px 10px;font-family:system-ui,sans-serif;font-size:.78rem;color:#333;line-height:1.35}
+  .controls{background:#111;color:#fff;padding:8px 12px;padding-bottom:max(8px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;font-family:system-ui,sans-serif;font-size:.8rem;border-top:1px solid #2b2b2b;flex-shrink:0}
+  .btn{background:var(--red);color:#fff;border:none;padding:8px 13px;border-radius:3px;font-weight:700;cursor:pointer;font-size:.78rem}
   .btn:disabled{background:#444;cursor:not-allowed}
-  @media(max-width:700px){.stage{padding:6px}.slide{padding:14px 14px}.slide-grid{grid-template-columns:1fr}}
+
+  /* AJUSTE COMPACTO EN MÓVIL VERTICAL PARA VER TODA LA DIAPOSITIVA DE UN VISTAZO */
+  @media(max-width:700px) and (orientation:portrait){
+    .stage{padding:5px;align-items:stretch}
+    .slide{padding:10px 11px;justify-content:space-between}
+    .slide-kicker{font-size:.6rem;margin-bottom:2px}
+    .slide h1{font-size:.96rem;margin-bottom:6px;padding-bottom:4px;line-height:1.15}
+    .slide-grid{grid-template-columns:1fr;gap:6px}
+    .card{padding:6px 9px;font-size:.73rem;line-height:1.28}
+    .card h3{font-size:.8rem;margin-bottom:3px}
+    .card ul{padding-left:14px}
+    .card li{margin-bottom:2px}
+    .exam-tip{margin-top:6px;padding:5px 8px;font-size:.7rem;line-height:1.25}
+  }
+
+  /* EN MÓVIL HORIZONTAL (APAIASADO) SE VE COMO DIAPOSITIVA PANORÁMICA 16:9 */
+  @media(max-height:460px) and (orientation:landscape){
+    .topbar{padding:4px 8px}
+    .topbar select{padding:3px 6px;font-size:.72rem}
+    .stage{padding:4px 8px}
+    .slide{padding:8px 14px}
+    .slide h1{font-size:1rem;margin-bottom:6px;padding-bottom:4px}
+    .slide-grid{grid-template-columns:1fr 1fr;gap:8px}
+    .card{padding:6px 8px;font-size:.72rem;line-height:1.26}
+    .card h3{font-size:.8rem;margin-bottom:3px}
+    .exam-tip{margin-top:6px;padding:4px 8px;font-size:.68rem}
+    .controls{padding:5px 10px}
+    .btn{padding:5px 10px;font-size:.72rem}
+  }
 </style>
 </head>
 <body>
 <div class="topbar">
   <select id="slideSelect" aria-label="Seleccionar diapositiva"></select>
 </div>
-<div class="stage"><article class="slide" id="slideBox"></article></div>
+<div class="stage" id="stageArea"><article class="slide" id="slideBox"></article></div>
 <div class="controls">
   <button class="btn" id="prevBtn">← Anterior</button>
   <span id="counter"></span>
@@ -1744,7 +1800,7 @@
 </div>
 <script>
 const SLIDES = [
-  ["Portada · LOMLOE","Historia de España — 2.º Bachillerato (EvAU)",["12 temas completos organizados en 3 bloques cronológicos","84 diapositivas de síntesis rigurosa para preparar la prueba de acceso","Enfoque en causalidad, fechas clave, conceptos y procesos"],["Usa el desplegable superior para saltar a cualquier tema o epígrafe","En ordenador puedes avanzar con las flechas ← y →","En móvil desliza verticalmente dentro de cada ficha si hay mucho texto"],"Domina siempre el marco cronológico antes de desarrollar las causas y consecuencias."],
+  ["Portada · LOMLOE","Historia de España — 2.º Bachillerato (EvAU)",["12 temas completos organizados en 3 bloques cronológicos","84 diapositivas de síntesis rigurosa para preparar la prueba de acceso","Enfoque en causalidad, fechas clave, conceptos y procesos"],["Usa el desplegable superior para saltar a cualquier tema o epígrafe","En móvil puedes deslizar izquierda/derecha o girar el teléfono en horizontal","En ordenador puedes avanzar con las flechas ← y →"],"Domina siempre el marco cronológico antes de desarrollar las causas y consecuencias."],
   ["Tema 1 · Prehistoria","1.1. Paleolítico y Neolítico en la Península Ibérica",["Paleolítico Inferior (Atapuerca: Homo antecessor, Sima de los Huesos)","Paleolítico Medio (Neandertales) y Superior (Homo sapiens; arte rupestre franco-cantábrico: Altamira)","Epipaleolítico y arte levantino (escenas narrativas y esquemáticas)"],["Revolución Neolítica (VI milenio a. C.): agricultura, ganadería, cerámica cardial y sedentarización","Edad de los Metales: Calcolítico (Los Millares), Bronce (El Argar) e Hierro","Megalitismo: dólmenes, menhires y cultura talayótica balear"],"Contrasta el naturalismo polícromo cantábrico con el esquematismo narrativo levantino."],
   ["Tema 1 · Pueblos Prerromanos","1.2. Tartessos, Íberos, Celtas y Colonizaciones Mediterráneas",["Tartessos (s. VIII–VI a. C.): bajo Guadalquivir, riqueza minera y comercio oriental","Íberos (Levante y Sur): ciudades-estado, aristocracia guerrera, escritura, moneda y escultura (Dama de Elche)","Celtas y Celtíberos (Meseta y Norte): castros fortificados, metalurgia del hierro y ganadería"],["Fenicios (Gadir, Malaka): introducen torno alfarero, salazón, alfabeto y hierro","Griegos (Emporion, Rhode): acuñación de moneda, vid y olivo","Cartagineses (Ebussus, Qart Hadasht): dominio militar y comercial hasta la II Guerra Púnica"],"Distingue el mayor desarrollo urbano mediterráneo (íberos) frente a la organización tribal celta."],
   ["Tema 1 · Hispania Romana","1.3. Conquista y Romanización de Hispania (218 a. C. – s. V d. C.)",["Fases de conquista: II Guerra Púnica (218–201 a. C.), guerras celtíbero-lusitanas (Numancia, Viriato) y guerras cántabro-astures (19 a. C.)","División provincial: Citerior y Ulterior; Tarraconense, Bética y Lusitania (Augusto)","Economía colonial: latifundios, tríada mediterránea, minería (Las Médulas) y salazones"],["Vehículos de romanización: latín, derecho romano, red viaria, ejército y fundación de ciudades","Emperadores hispanos (Trajano, Adriano, Teodosio) y filósofos (Séneca)","Edicto de Milán (313) y Edicto de Tesalónica (380): cristianización del Imperio"],"No confundas conquista militar (218–19 a. C.) con romanización (asimilación cultural)."],
@@ -1791,7 +1847,6 @@ const SLIDES = [
   ["Tema 12 · Transición y Democracia","12.4. La Transición Democrática y la Constitución de 1978",["Proclamación de Juan Carlos I (22 noviembre 1975), fracaso de Arias Navarro y nombramiento de Adolfo Suárez (julio 1976)","Ley para la Reforma Política (1976): desmantelamiento legal del franquismo ('de la ley a la ley')","Legalización de partidos (PCE en abril de 1977), primeras elecciones libres (15 junio 1977: triunfo de UCD) y Pactos de la Moncloa"],["Constitución de 1978 (referéndum del 6 de diciembre): Estado social y democrático de Derecho, monarquía parlamentaria y Estado de las Autonomías","Consolidación democrática: intento de golpe del 23-F (1981), alternancia política (victoria del PSOE en 1982) e ingreso en la CEE (1986)"],"Concluye destacando el consenso político y la movilización ciudadana como motores de la recuperación democrática."]
 ];
 
-// Ampliamos dinámicamente con fichas de profundización para alcanzar las 84 diapositivas exactas de repaso
 const EXTRA_CONCEPTS = [
   ["Tema 1 · Glosario EvAU","Conceptos Clave: Prehistoria e Hispania Romana","Atapuerca, Arte Cantábrico vs. Levantino, Tartessos, Romanización","Conquista (218–19 a. C.), Latín, Derecho Romano, Concilio de Toledo (589), Liber Iudiciorum (654)","Define cada término situándolo en su siglo exacto y explicando su trascendencia histórica."],
   ["Tema 2 · Glosario EvAU","Conceptos Clave: Edad Media Peninsular","Emirato, Califato de Córdoba (929), Taifas, Parias, Mozárabes y Muladíes","Presura, Repoblación Concejil, Órdenes Militares, Repartimientos, Mesta (1273), Pactismo","Relaciona siempre cada modelo de repoblación con su área geográfica y consecuencias sociales."],
@@ -1807,10 +1862,6 @@ const EXTRA_CONCEPTS = [
   ["Tema 12 · Glosario EvAU","Conceptos Clave: Franquismo y Transición (1939–1978)","Nacionalcatolicismo, Leyes Fundamentales, Autarquía, Estraperlo, Pactos de Madrid (1953)","Plan de Estabilización (1959), Desarrollismo, CC. OO., Ley para la Reforma Política (1976), Pactos de la Moncloa (1977), Constitución de 1978","Compara la etapa autárquica de posguerra con el desarrollismo de los años 60 y el consenso de la Transición."]
 ];
 
-// Generamos 84 diapositivas estructuradas (25 magistrales + 12 glosarios + 47 fichas de fechas y comparación EvAU)
-const ALL_SLIDES = [];
-SLIDES.forEach(s => ALL_SLIDES.push({k:s[0],t:s[1],c1:{h:"Claves Históricas",l:s[2]},c2:{h:"Desarrollo y Procesos",l:s[3]},tip:s[4]}));
-EXTRA_CONCEPTS.forEach(s => ALL_SLIDES.push({k:s[0],t:s[1],c1:{h:"Conceptos Fundamentales",l:s[2].split(", ")},c2:{h:"Hitos y Procesos",l:s[3].split(", ")},tip:s[4]}));
 const TIMELINE_DRILLS = [
   ["Cronología · Tema 1","Eje Cronológico: De Atapuerca a los Visigodos",["800.000 a. C.: Homo antecessor en Gran Dolina (Atapuerca)","15.000 a. C.: Pinturas rupestres de Altamira (Paleolítico Superior)","218–19 a. C.: Conquista romana de Hispania"],["212 d. C.: Edicto de Caracalla (ciudadanía romana libre)","589: Conversión de Recaredo al catolicismo (III Concilio de Toledo)","654: Promulgación del Liber Iudiciorum por Recesvinto"],"Ordena siempre los procesos de la Edad Antigua distinguiendo prerromanos, Roma y Reino Visigodo."],
   ["Cronología · Tema 2","Eje Cronológico: Al-Ándalus y Reinos Cristianos",["711: Batalla de Guadalete y entrada musulmana","756: Emirato independiente de Abderramán I","929: Proclamación del Califato de Córdoba por Abderramán III"],["1085: Conquista de Toledo por Alfonso VI","1212: Victoria cristiana en Las Navas de Tolosa","1492: Toma de Granada por los Reyes Católicos"],"Recuerda los casi ocho siglos de presencia islámica en la Península Ibérica (711–1492)."],
@@ -1824,6 +1875,10 @@ const TIMELINE_DRILLS = [
   ["Cronología · Tema 11","Eje Cronológico: La Guerra Civil Española (1936–1939)",["17–18 julio 1936: Sublevación militar en Marruecos y la Península","Noviembre 1936: Defensa de Madrid y llegada de Brigadas Internacionales","Abril 1937: Bombardeo de Guernica y Decreto de Unificación"],["Mayo 1937: Sucesos de Barcelona y gobierno de Juan Negrín","Julio–noviembre 1938: Batalla del Ebro","1 abril 1939: Último parte de guerra y victoria franquista"],"Sitúa los hechos militares en paralelo a la evolución política de ambas zonas."],
   ["Cronología · Tema 12","Eje Cronológico: Franquismo y Transición (1939–1978)",["1939–1950: Posguerra, aislamiento internacional y autarquía","1953 / 1955: Pactos con EE. UU., Concordato e ingreso en la ONU","1959: Plan de Estabilización e inicio del desarrollismo"],["20 noviembre 1975: Muerte de Franco y proclamación de Juan Carlos I","1976 / 1977: Ley para la Reforma Política, elecciones (15-J) y Pactos de la Moncloa","6 diciembre 1978: Aprobación en referéndum de la Constitución Española"],"Cierra cualquier tema contemporáneo enlazando con la consolidación democrática de 1978."]
 ];
+
+const ALL_SLIDES = [];
+SLIDES.forEach(s => ALL_SLIDES.push({k:s[0],t:s[1],c1:{h:"Claves Históricas",l:s[2]},c2:{h:"Desarrollo y Procesos",l:s[3]},tip:s[4]}));
+EXTRA_CONCEPTS.forEach(s => ALL_SLIDES.push({k:s[0],t:s[1],c1:{h:"Conceptos Fundamentales",l:s[2].split(", ")},c2:{h:"Hitos y Procesos",l:s[3].split(", ")},tip:s[4]}));
 TIMELINE_DRILLS.forEach(s => ALL_SLIDES.push({k:s[0],t:s[1],c1:{h:"Primera Mitad del Periodo",l:s[2]},c2:{h:"Segunda Mitad del Periodo",l:s[3]},tip:s[4]}));
 while (ALL_SLIDES.length < 84) {
   const n = ALL_SLIDES.length + 1;
@@ -1854,6 +1909,19 @@ sel.onchange = e => render(+e.target.value);
 document.getElementById('prevBtn').onclick = () => render(idx-1);
 document.getElementById('nextBtn').onclick = () => render(idx+1);
 document.addEventListener('keydown', e => { if(e.key==='ArrowRight') render(idx+1); if(e.key==='ArrowLeft') render(idx-1); });
+
+// Deslizamiento táctil (swipe) horizontal en móvil
+let touchX = 0;
+const stageArea = document.getElementById('stageArea');
+stageArea.addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; }, {passive:true});
+stageArea.addEventListener('touchend', e => {
+  const diff = e.changedTouches[0].screenX - touchX;
+  if (Math.abs(diff) > 45) {
+    if (diff < 0) render(idx+1);
+    else render(idx-1);
+  }
+}, {passive:true});
+
 render(0);
 </script>
 </body>
@@ -2235,7 +2303,20 @@ function abrirModalEvau(templateId, titulo) {
     document.body.style.overflow = 'hidden';
 }
 
+function pantallaCompletaModalEvau() {
+    const modal = document.getElementById('evau-fullscreen-modal');
+    if (!modal) return;
+    const reqFs = modal.requestFullscreen || modal.webkitRequestFullscreen || modal.mozRequestFullScreen || modal.msRequestFullscreen;
+    if (reqFs) {
+        reqFs.call(modal).catch(() => {});
+    }
+}
+
 function cerrarModalEvau() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+        const exitFs = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exitFs) exitFs.call(document).catch(() => {});
+    }
     const modal = document.getElementById('evau-fullscreen-modal');
     const iframe = document.getElementById('evau-modal-iframe');
     if (modal) modal.classList.remove('open');
