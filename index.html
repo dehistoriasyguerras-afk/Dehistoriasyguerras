@@ -395,34 +395,30 @@
             flex-shrink: 0;
         }
 
-        /* VITRINA DE REDES SOCIALES (ELEGANTE Y EDITORIAL) */
+        /* VITRINA DE REDES SOCIALES (LIMPIA, SIN RECORTAR CAPTURAS) */
         .social-showcase {
-            background: #faf9f6;
-            border: 1px solid var(--border-color);
-            border-top: 3px solid var(--news-red);
-            padding: 26px 24px;
-            margin-bottom: 40px;
+            margin-top: 38px;
+            padding-top: 26px;
+            border-top: 2px solid var(--ink-black);
         }
         .social-showcase-header {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
             flex-wrap: wrap;
-            gap: 10px;
-            border-bottom: 1px solid #dfddd7;
-            padding-bottom: 12px;
+            gap: 8px;
             margin-bottom: 22px;
         }
         .social-showcase-header h3 {
             font-family: 'Georgia', 'Times New Roman', serif;
-            font-size: 1.55rem;
+            font-size: 1.45rem;
             margin: 0;
             color: var(--ink-black);
         }
         .social-showcase-header span {
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.9px;
             color: var(--news-red);
             font-weight: 700;
         }
@@ -430,48 +426,38 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 20px;
-            align-items: stretch;
+            align-items: start;
         }
         .social-capture-card {
-            background: var(--paper-white);
+            background: #faf9f6;
             border: 1px solid #dcd9d2;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            border-radius: 4px;
             overflow: hidden;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
         .social-capture-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
         }
         .social-capture-frame {
             width: 100%;
-            aspect-ratio: 9 / 16;
-            background: #111;
-            overflow: hidden;
+            background: #141414;
             border-bottom: 1px solid #e4e2dd;
         }
         .social-capture-frame img {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
+            height: auto;
             display: block;
             cursor: zoom-in;
-            transition: transform 0.35s ease;
-        }
-        .social-capture-card:hover .social-capture-frame img {
-            transform: scale(1.02);
         }
         .social-capture-meta {
-            padding: 14px 15px 16px 15px;
+            padding: 12px 14px 14px 14px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 4px;
         }
         .social-capture-tag {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.8px;
@@ -479,17 +465,11 @@
         }
         .social-capture-title {
             font-family: 'Georgia', 'Times New Roman', serif;
-            font-size: 1rem;
+            font-size: 0.96rem;
             font-weight: 700;
             color: var(--ink-black);
             margin: 0;
             line-height: 1.3;
-        }
-        .social-capture-desc {
-            font-size: 0.84rem;
-            color: var(--muted-grey);
-            margin: 0 0 6px 0;
-            line-height: 1.45;
         }
 
         /* FACHADA DE REPRODUCCIÓN CON PORTADA Y BOTÓN DE PLAY */
@@ -934,15 +914,11 @@
                 padding: 26px 16px;
             }
 
-            .social-showcase {
-                padding: 18px 14px;
-            }
             .social-grid {
                 grid-template-columns: 1fr;
-                gap: 18px;
-            }
-            .social-capture-frame {
-                aspect-ratio: 4 / 5;
+                gap: 20px;
+                max-width: 340px;
+                margin: 0 auto;
             }
 
             .bio-card { flex-wrap: wrap; align-items: flex-start; gap: 15px; }
@@ -1345,53 +1321,7 @@
     </div>
 
     <div id="mis-videos" class="tab-content">
-        
-        <!-- VITRINA EDITORIAL DE PERFILES OFICIALES (INDEXADA) -->
-        <section class="social-showcase" aria-labelledby="titulo-canales-oficiales">
-            <div class="social-showcase-header">
-                <h3 id="titulo-canales-oficiales">Canales Oficiales: @dehistoriasyguerras</h3>
-                <span>Archivo Audiovisual &amp; Redes</span>
-            </div>
-
-            <div class="social-grid">
-                <article class="social-capture-card">
-                    <div class="social-capture-frame">
-                        <img src="tiktok-perfil.jpg" alt="Perfil oficial de TikTok Dehistoria (@dehistoriasyguerras) con vídeos anclados sobre el Maquis, Marinaleda y la acampada en Sol" loading="lazy">
-                    </div>
-                    <div class="social-capture-meta">
-                        <span class="social-capture-tag">TikTok Oficial</span>
-                        <h4 class="social-capture-title">Dehistoria (@dehistoriasyguerras)</h4>
-                        <p class="social-capture-desc">Crónicas de memoria democrática, reportajes a pie de calle y divulgación histórica en formato breve.</p>
-                        <a href="https://www.tiktok.com/@dehistoriasyguerras" class="editorial-link" target="_blank" rel="noopener noreferrer">ABRIR TIKTOK →</a>
-                    </div>
-                </article>
-
-                <article class="social-capture-card">
-                    <div class="social-capture-frame">
-                        <img src="instagram-perfil.jpg" alt="Perfil oficial de Instagram Dehistoria (@dehistoriasyguerras) de divulgación histórica" loading="lazy">
-                    </div>
-                    <div class="social-capture-meta">
-                        <span class="social-capture-tag">Instagram Oficial</span>
-                        <h4 class="social-capture-title">Dehistoria (@dehistoriasyguerras)</h4>
-                        <p class="social-capture-desc">Reels históricos, archivo fotográfico, análisis y seguimiento diario de cada investigación.</p>
-                        <a href="https://www.instagram.com/dehistoriasyguerras/" class="editorial-link" target="_blank" rel="noopener noreferrer">ABRIR INSTAGRAM →</a>
-                    </div>
-                </article>
-
-                <article class="social-capture-card">
-                    <div class="social-capture-frame">
-                        <img src="tiktok-qr.jpg" alt="Tarjeta con código QR oficial de TikTok @dehistoriasyguerras" loading="lazy">
-                    </div>
-                    <div class="social-capture-meta">
-                        <span class="social-capture-tag">Acceso Directo</span>
-                        <h4 class="social-capture-title">Código QR Oficial</h4>
-                        <p class="social-capture-desc">Escanea o pulsa para acceder directamente al canal de vídeos de De Historias y Guerras.</p>
-                        <a href="https://www.tiktok.com/@dehistoriasyguerras?_r=1&_t=ZN-93tnzmQ6CBC" class="editorial-link" target="_blank" rel="noopener noreferrer">SEGUIR CANAL →</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
+        <!-- 1. CITA DE HUFFPOST ARRIBA DEL TODO -->
         <div class="video-card">
             <h3>Míster Jägger y la acampada por la vivienda en Sol — Juan de Codina (HuffPost)</h3>
             <p class="caption-note">
@@ -1411,6 +1341,49 @@
             <h3>Archivo: Último vídeo</h3>
             <a href="https://vm.tiktok.com/ZNRf69pcr/" class="editorial-link" target="_blank" rel="noopener noreferrer">ACCEDER A TIKTOK →</a>
         </div>
+
+        <!-- 2. PERFILES OFICIALES DEBAJO (SIN RECORTAR) -->
+        <section class="social-showcase" aria-labelledby="titulo-canales-oficiales">
+            <div class="social-showcase-header">
+                <h3 id="titulo-canales-oficiales">Canales Oficiales: @dehistoriasyguerras</h3>
+                <span>TikTok &amp; Instagram</span>
+            </div>
+
+            <div class="social-grid">
+                <article class="social-capture-card">
+                    <div class="social-capture-frame">
+                        <img src="tiktok-perfil.jpg" alt="Perfil oficial de TikTok Dehistoria (@dehistoriasyguerras) con vídeos anclados sobre el Maquis, Marinaleda y la acampada en Sol" loading="lazy">
+                    </div>
+                    <div class="social-capture-meta">
+                        <span class="social-capture-tag">TikTok Oficial</span>
+                        <h4 class="social-capture-title">Dehistoria (@dehistoriasyguerras)</h4>
+                        <a href="https://www.tiktok.com/@dehistoriasyguerras" class="editorial-link" target="_blank" rel="noopener noreferrer">ABRIR TIKTOK →</a>
+                    </div>
+                </article>
+
+                <article class="social-capture-card">
+                    <div class="social-capture-frame">
+                        <img src="instagram-perfil.jpg" alt="Perfil oficial de Instagram Dehistoria (@dehistoriasyguerras) de divulgación histórica" loading="lazy">
+                    </div>
+                    <div class="social-capture-meta">
+                        <span class="social-capture-tag">Instagram Oficial</span>
+                        <h4 class="social-capture-title">Dehistoria (@dehistoriasyguerras)</h4>
+                        <a href="https://www.instagram.com/dehistoriasyguerras/" class="editorial-link" target="_blank" rel="noopener noreferrer">ABRIR INSTAGRAM →</a>
+                    </div>
+                </article>
+
+                <article class="social-capture-card">
+                    <div class="social-capture-frame">
+                        <img src="tiktok-qr.jpg" alt="Tarjeta con código QR oficial de TikTok @dehistoriasyguerras" loading="lazy">
+                    </div>
+                    <div class="social-capture-meta">
+                        <span class="social-capture-tag">Acceso Directo</span>
+                        <h4 class="social-capture-title">Código QR Oficial</h4>
+                        <a href="https://www.tiktok.com/@dehistoriasyguerras?_r=1&_t=ZN-93tnzmQ6CBC" class="editorial-link" target="_blank" rel="noopener noreferrer">SEGUIR CANAL →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
     </div>
 </main>
 
