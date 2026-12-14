@@ -106,7 +106,7 @@
           "@type": "LearningResource",
           "@id": "https://www.dehistoriasyguerras.com/#historia-evau",
           "name": "Historia de España para la EvAU (2.º Bachillerato LOMLOE)",
-          "description": "Presentación académica interactiva de 84 diapositivas y cuestionario de autoevaluación de 100 preguntas sobre los 12 temas de Historia de España de 2.º de Bachillerato.",
+          "description": "Presentación académica interactiva de 84 diapositivas (temario, glosarios, ejes cronológicos, comentarios de texto guiados y consejos de examen) y cuestionario de autoevaluación de 100 preguntas.",
           "inLanguage": "es",
           "educationalLevel": "2.º Bachillerato / EvAU",
           "author": {
@@ -1696,7 +1696,7 @@
         </section>
     </div>
 
-    <!-- NUEVA SECCIÓN: HISTORIA PARA LA EVAU (TARJETAS CLICABLES A PANTALLA COMPLETA) -->
+    <!-- SECCIÓN: HISTORIA PARA LA EVAU (SOLO LAS 2 TARJETAS ORIGINALES) -->
     <div id="historia-evau" class="tab-content">
         <div class="video-card" style="margin-bottom: 24px;">
             <h3>Historia para la EvAU — 2.º de Bachillerato</h3>
@@ -1705,14 +1705,14 @@
             </p>
         </div>
 
-        <!-- TARJETA CLICABLE 1: PRESENTACIÓN (84 DIAPOSITIVAS) -->
+        <!-- TARJETA CLICABLE 1: PRESENTACIÓN (84 DIAPOSITIVAS CON TEMARIO, COMENTARIOS Y CONSEJOS) -->
         <article class="evau-click-card" role="button" tabindex="0" onclick="abrirModalEvau('tpl-evau-presentacion', 'Presentación EvAU (84 Diapositivas)')" onkeydown="if(event.key==='Enter'||event.key===' ')abrirModalEvau('tpl-evau-presentacion', 'Presentación EvAU (84 Diapositivas)')">
             <div class="evau-click-header">
                 <h3>1. Presentación Académica: Historia de España (84 Diapositivas)</h3>
                 <span class="evau-open-pill">Abrir presentación →</span>
             </div>
             <p style="margin: 8px 0 0 0; color: var(--muted-grey); font-size: 0.96rem;">
-                Temario completo de 2.º de Bachillerato (Temas 1 al 12): contextos, desarrollo de epígrafes, fechas clave, esquemas comparativos y claves de examen EvAU.
+                Temario completo de 2.º de Bachillerato (Temas 1 al 12), glosarios, ejes cronológicos, todos los comentarios de texto guiados y consejos clave para el examen EvAU.
             </p>
         </article>
 
@@ -1729,7 +1729,7 @@
     </div>
 </main>
 
-<!-- PLANTILLA 1: PRESENTACIÓN COMPLETA (84 DIAPOSITIVAS ADAPTADAS A PANTALLA COMPLETA EN MÓVIL Y PC) -->
+<!-- PLANTILLA 1: PRESENTACIÓN COMPLETA (84 DIAPOSITIVAS: TEMARIO + GLOSARIOS + CRONOLOGÍAS + TODOS LOS COMENTARIOS + CONSEJOS Y AYUDAS) -->
 <template id="tpl-evau-presentacion">
 <!DOCTYPE html>
 <html lang="es">
@@ -1758,7 +1758,6 @@
   .btn{background:var(--red);color:#fff;border:none;padding:8px 13px;border-radius:3px;font-weight:700;cursor:pointer;font-size:.78rem}
   .btn:disabled{background:#444;cursor:not-allowed}
 
-  /* AJUSTE COMPACTO EN MÓVIL VERTICAL PARA VER TODA LA DIAPOSITIVA DE UN VISTAZO */
   @media(max-width:700px) and (orientation:portrait){
     .stage{padding:5px;align-items:stretch}
     .slide{padding:10px 11px;justify-content:space-between}
@@ -1772,7 +1771,6 @@
     .exam-tip{margin-top:6px;padding:5px 8px;font-size:.7rem;line-height:1.25}
   }
 
-  /* EN MÓVIL HORIZONTAL (APAIASADO) SE VE COMO DIAPOSITIVA PANORÁMICA 16:9 */
   @media(max-height:460px) and (orientation:landscape){
     .topbar{padding:4px 8px}
     .topbar select{padding:3px 6px;font-size:.72rem}
@@ -1800,7 +1798,7 @@
 </div>
 <script>
 const SLIDES = [
-  ["Portada · LOMLOE","Historia de España — 2.º Bachillerato (EvAU)",["12 temas completos organizados en 3 bloques cronológicos","84 diapositivas de síntesis rigurosa para preparar la prueba de acceso","Enfoque en causalidad, fechas clave, conceptos y procesos"],["Usa el desplegable superior para saltar a cualquier tema o epígrafe","En móvil puedes deslizar izquierda/derecha o girar el teléfono en horizontal","En ordenador puedes avanzar con las flechas ← y →"],"Domina siempre el marco cronológico antes de desarrollar las causas y consecuencias."],
+  ["Portada · LOMLOE","Historia de España — 2.º Bachillerato (EvAU)",["12 temas completos organizados en 3 bloques cronológicos (diapositivas 1–46)","Glosarios y ejes cronológicos de repaso rápido (diapositivas 47–69)","Todos los comentarios de texto guiados y consejos de examen (diapositivas 70–84)"],["Usa el desplegable superior para saltar a cualquier tema, comentario o consejo","En móvil puedes deslizar izquierda/derecha o girar el teléfono en horizontal","En ordenador puedes avanzar con las flechas ← y →"],"Domina siempre el marco cronológico antes de desarrollar las causas y consecuencias."],
   ["Tema 1 · Prehistoria","1.1. Paleolítico y Neolítico en la Península Ibérica",["Paleolítico Inferior (Atapuerca: Homo antecessor, Sima de los Huesos)","Paleolítico Medio (Neandertales) y Superior (Homo sapiens; arte rupestre franco-cantábrico: Altamira)","Epipaleolítico y arte levantino (escenas narrativas y esquemáticas)"],["Revolución Neolítica (VI milenio a. C.): agricultura, ganadería, cerámica cardial y sedentarización","Edad de los Metales: Calcolítico (Los Millares), Bronce (El Argar) e Hierro","Megalitismo: dólmenes, menhires y cultura talayótica balear"],"Contrasta el naturalismo polícromo cantábrico con el esquematismo narrativo levantino."],
   ["Tema 1 · Pueblos Prerromanos","1.2. Tartessos, Íberos, Celtas y Colonizaciones Mediterráneas",["Tartessos (s. VIII–VI a. C.): bajo Guadalquivir, riqueza minera y comercio oriental","Íberos (Levante y Sur): ciudades-estado, aristocracia guerrera, escritura, moneda y escultura (Dama de Elche)","Celtas y Celtíberos (Meseta y Norte): castros fortificados, metalurgia del hierro y ganadería"],["Fenicios (Gadir, Malaka): introducen torno alfarero, salazón, alfabeto y hierro","Griegos (Emporion, Rhode): acuñación de moneda, vid y olivo","Cartagineses (Ebussus, Qart Hadasht): dominio militar y comercial hasta la II Guerra Púnica"],"Distingue el mayor desarrollo urbano mediterráneo (íberos) frente a la organización tribal celta."],
   ["Tema 1 · Hispania Romana","1.3. Conquista y Romanización de Hispania (218 a. C. – s. V d. C.)",["Fases de conquista: II Guerra Púnica (218–201 a. C.), guerras celtíbero-lusitanas (Numancia, Viriato) y guerras cántabro-astures (19 a. C.)","División provincial: Citerior y Ulterior; Tarraconense, Bética y Lusitania (Augusto)","Economía colonial: latifundios, tríada mediterránea, minería (Las Médulas) y salazones"],["Vehículos de romanización: latín, derecho romano, red viaria, ejército y fundación de ciudades","Emperadores hispanos (Trajano, Adriano, Teodosio) y filósofos (Séneca)","Edicto de Milán (313) y Edicto de Tesalónica (380): cristianización del Imperio"],"No confundas conquista militar (218–19 a. C.) con romanización (asimilación cultural)."],
@@ -1876,21 +1874,78 @@ const TIMELINE_DRILLS = [
   ["Cronología · Tema 12","Eje Cronológico: Franquismo y Transición (1939–1978)",["1939–1950: Posguerra, aislamiento internacional y autarquía","1953 / 1955: Pactos con EE. UU., Concordato e ingreso en la ONU","1959: Plan de Estabilización e inicio del desarrollismo"],["20 noviembre 1975: Muerte de Franco y proclamación de Juan Carlos I","1976 / 1977: Ley para la Reforma Política, elecciones (15-J) y Pactos de la Moncloa","6 diciembre 1978: Aprobación en referéndum de la Constitución Española"],"Cierra cualquier tema contemporáneo enlazando con la consolidación democrática de 1978."]
 ];
 
+const TEXT_COMMENTARIES = [
+  ["Comentarios · Tema 1","Comentario 1: Edicto de Tesalónica (380) y III Concilio de Toledo (589)",
+    ["Clasificación: Fuente primaria histórico-jurídica y religiosa de carácter público (Teodosio I en 380; Recaredo en 589)","Ideas principales: conversión del cristianismo niceno en religión oficial del Imperio y posterior abandono del arrianismo visigodo","Destinatarios: todos los súbditos del Imperio Romano y del Reino Visigodo de Toledo"],
+    ["Contexto: crisis bajoimperial y necesidad visigoda de cohesionar a la minoría germánica con la mayoría hispanorromana","Consecuencia: alianza estrecha entre Monarquía e Iglesia católica en los Concilios de Toledo","Cierre: cimentó la unidad espiritual y cultural de la Hispania tardoantigua"],
+    "En todo comentario de texto, empieza siempre por: Naturaleza + Autor + Fecha + Destinatario."],
+  ["Comentarios · Tema 2","Comentario 2: Capitulaciones de Granada (1491) / Fuero de Cuenca",
+    ["Clasificación: Fuente primaria jurídico-política (tratado de rendición negociada entre los Reyes Católicos y Boabdil, noviembre 1491)","Ideas principales: entrega pacífica de la ciudad a cambio del respeto a la religión islámica, bienes y leyes mudéjares","Contexto: fase final de la Guerra de Granada (1482–1492) y culminación de la expansión territorial cristiana"],
+    ["Análisis crítico: contraste entre las garantías iniciales pactadas y la posterior ruptura tras la rebelión del Albaicín (1499)","Consecuencia: conversión forzosa al cristianismo en 1502 (aparición de los moriscos)","Cierre: fin de casi ocho siglos de poder político islámico en la Península Ibérica"],
+    "Relaciona siempre lo que dice el texto con lo que ocurrió después en la práctica histórica."],
+  ["Comentarios · Tema 3","Comentario 3: Decreto de Nueva Planta de Aragón y Valencia (1707)",
+    ["Clasificación: Fuente primaria jurídico-política (decreto real promulgado por Felipe V en plena Guerra de Sucesión, 29 junio 1707)","Ideas principales: abolición de los fueros, privilegios, prácticas y exenciones de Aragón y Valencia por derecho de conquista","Argumentos del autor: 'justo derecho de conquista' tras la rebelión austracista y deseo de uniformar todos sus reinos bajo las leyes de Castilla"],
+    ["Contexto: Guerra de Sucesión Española (1701–1714) tras la victoria borbónica en la batalla de Almansa (abril 1707)","Consecuencia: imposición del modelo centralista francés, desaparición de las Cortes propias y creación de Capitanías Generales e Intendentes","Cierre: nacimiento del Estado centralista borbónico frente al Estado compuesto de los Austrias"],
+    "Cita literalmente expresiones clave del fragmento ('justo derecho de conquista') entrecomilladas."],
+  ["Comentarios · Tema 4","Comentario 4: Constitución Política de la Monarquía Española (1812)",
+    ["Clasificación: Fuente primaria jurídico-constitucional (texto fundamental aprobado por las Cortes de Cádiz el 19 de marzo de 1812)","Ideas principales: la Nación española es libre e independiente (art. 2); la soberanía reside esencialmente en la Nación (art. 3); división de poderes","Innovaciones: sufragio universal masculino indirecto, igualdad ante la ley, libertad de imprenta y confesionalidad católica (art. 12)"],
+    ["Contexto: Guerra de la Independencia (1808–1814), vacío de poder por las Abdicaciones de Bayona y revolución liberal gaditana","Alcance: derogada por Fernando VII en 1814, restablecida en el Trienio Liberal (1820–1823) y en 1836","Cierre: piedra angular del constitucionalismo liberal español y referencia en Europa y América"],
+    "No parafrasees los artículos de la Constitución: explica qué principio liberal rompe con el Antiguo Régimen."],
+  ["Comentarios · Tema 5","Comentario 5: Decreto de Desamortización de Mendizábal (1836)",
+    ["Clasificación: Fuente primaria económico-jurídica (Real Decreto de 19 de febrero de 1836 bajo la regencia de María Cristina)","Ideas principales: declaración en venta de todos los bienes pertenecientes a las comunidades religiosas suprimidas","Objetivos explícitos: sanear la deuda pública, financiar la Primera Guerra Carlista y crear una masa de propietarios adictos a Isabel II"],
+    ["Contexto: Primera Guerra Carlista (1833–1840) y giro progresista tras la caída del moderado Toreno","Consecuencias reales: concentración de la propiedad en manos de la burguesía adinerada y nobleza; empeoramiento de la situación de los jornaleros","Cierre: transformó la propiedad agraria sin realizar una verdadera reforma social del campo"],
+    "Distingue siempre entre los objetivos declarados por Mendizábal en el preámbulo y los resultados sociales reales."],
+  ["Comentarios · Tema 6","Comentario 6: Constitución Democrática de 1869 / Manifiesto 'España con Honra'",
+    ["Clasificación: Fuente primaria política/constitucional (Septiembre de 1868 / 6 de junio de 1869, Sexenio Democrático)","Ideas principales: denuncia de la corrupción isabelina ('España con honra') y consagración de la soberanía nacional, sufragio universal masculino y libertad de cultos","Novedad: amplia declaración de derechos individuales (reunión, asociación, prensa) y monarquía parlamentaria democrática"],
+    ["Contexto: crisis de 1866, Pacto de Ostende, revolución de 'La Gloriosa' (1868) y búsqueda de un rey constitucional (Amadeo I)","Dificultades: oposición de carlistas, republicanos, alfonsinos e insurrección independentista en Cuba (1868)","Cierre: primer ensayo democrático de la historia contemporánea española"],
+    "Señala el salto cualitativo respecto a 1845: de la soberanía compartida al sufragio universal masculino directo."],
+  ["Comentarios · Tema 7","Comentario 7: 'Oligarquía y Caciquismo' de Joaquín Costa (1901) / Desastre del 98",
+    ["Clasificación: Fuente primaria historiográfica y ensayística (memoria presentada en el Ateneo de Madrid por Joaquín Costa en 1901)","Ideas principales: denuncia de que España no tiene un régimen parlamentario real, sino una oligarquía servida por caciques locales","Propuesta regeneracionista: 'escuela y despensa', reforma educativa, hidráulica y agraria para modernizar el país"],
+    ["Contexto: crisis moral, política y colonial tras la pérdida de Cuba, Puerto Rico y Filipinas en el Tratado de París (1898)","Relación con el sistema canovista: critica el encasillado, el pucherazo y la falsificación del sufragio universal aprobado en 1890","Cierre: inspiró el regeneracionismo intelectual y los intentos de 'revolución desde arriba' de Maura y Canalejas"],
+    "Vincula el diagnóstico de Joaquín Costa con el funcionamiento real del turno pacífico de Cánovas y Sagasta."],
+  ["Comentarios · Tema 8","Comentario 8: Manifiesto Fundacional del PSOE (1879) / Resoluciones de la AIT",
+    ["Clasificación: Fuente primaria político-social (programa redactado por Pablo Iglesias en Madrid, mayo de 1879)","Ideas principales: emancipación de la clase trabajadora, abolición de las clases sociales, socialización de los medios de producción y conquista del poder político","Contraste ideológico: defensa de la organización obrera en partido político frente al apoliticismo anarquista de la FTRE/CNT"],
+    ["Contexto: industrialización concentrada en Cataluña y País Vasco, precariedad obrera en la Restauración y difusión previa de la AIT (1868)","Evolución: fundación de la UGT (1888), implantación en Madrid, Vizcaya y Asturias y primer diputado socialista en 1910 (Pablo Iglesias)","Cierre: consolidación del movimiento obrero organizado como actor clave del siglo XX español"],
+    "Contrasta la vía política y electoral del socialismo marxista con la acción directa del anarcosindicalismo."],
+  ["Comentarios · Tema 9","Comentario 9: Manifiesto de Miguel Primo de Rivera (13 de septiembre de 1923)",
+    ["Clasificación: Fuente primaria político-militar (manifiesto dirigido al país y al Ejército tras el golpe de Estado de Barcelona)","Ideas principales: justificación del golpe para acabar con la 'vieja política', el caciquismo, la conflictividad social y el separatismo","Carácter: suspensión de la Constitución de 1876, disolución de las Cortes e instauración de un Directorio Militar temporal"],
+    ["Contexto: descomposición del turno dinástico, triple crisis de 1917, pistolerismo en Barcelona y Desastre de Annual (1921, Expediente Picasso)","Actitud de la Corona: consentimiento expreso de Alfonso XIII, que nombró a Primo de Rivera presidente del Directorio","Cierre: salvó momentáneamente el orden público y Marruecos (Alhucemas, 1925), pero arrastró a la Monarquía en 1931"],
+    "Explica por qué el apoyo de Alfonso XIII al golpe destruyó el pacto constitucional de 1876."],
+  ["Comentarios · Tema 10","Comentario 10: Discurso de Clara Campoamor sobre el Sufragio Femenino (1931)",
+    ["Clasificación: Fuente primaria parlamentaria (intervención en las Cortes Constituyentes de la Segunda República, 1 de octubre de 1931)","Ideas principales: defensa de la igualdad política plena de la mujer por justicia y coherencia democrática frente a los temores electorales","Debate: enfrentamiento con Victoria Kent, quien temía el voto conservador femenino influido por la Iglesia"],
+    ["Contexto: Gobierno Provisional de 1931 y redacción de la Constitución republicana (artículo 36: igualdad electoral de ambos sexos)","Aplicación: las mujeres españolas votaron por primera vez en unas elecciones generales en noviembre de 1933","Cierre: hito fundamental en la conquista de los derechos civiles y políticos de las mujeres en España"],
+    "Destaca que Clara Campoamor antepuso el principio democrático de igualdad al cálculo partidista."],
+  ["Comentarios · Tema 11","Comentario 11: Decreto de Unificación (1937) / Trece Puntos de Negrín (1938)",
+    ["Clasificación: Fuente primaria político-jurídica de la Guerra Civil (19 de abril de 1937 en Salamanca / 30 de abril de 1938 en Barcelona)","Ideas principales (1937): fusión forzosa de Falange y Requetés en FET y de las JONS bajo la jefatura suprema de Franco; (1938): programa de paz negociada y democracia parlamentaria de Negrín","Contraste entre zonas: concentración total del poder militar y político en el bando sublevado frente al pluralismo y tensiones internas republicanas"],
+    ["Contexto: estancamiento del frente tras la defensa de Madrid (1936–1937) y necesidad de construir un Estado de guerra","Consecuencias: el Decreto de Unificación sentó las bases del partido único del franquismo; los Trece Puntos fueron rechazados por Franco, que exigió rendición incondicional","Cierre: muestra dos proyectos antagónicos de Estado durante la contienda"],
+    "En textos de la Guerra Civil, compara siempre la evolución institucional de ambas retaguardias."],
+  ["Comentarios · Tema 12","Comentario 12: Ley para la Reforma Política (1976) / Constitución de 1978",
+    ["Clasificación: Fuente primaria jurídico-constitucional (Ley 1/1977 de 4 de enero tras referéndum de diciembre de 1976 / Constitución de 6 de diciembre de 1978)","Ideas principales: reconocimiento de la soberanía popular, sufragio universal, Cortes bicamerales y tránsito legal desde la dictadura hacia la democracia ('de la ley a la ley')","Constitución de 1978: Estado social y democrático de Derecho (art. 1.1), monarquía parlamentaria y Estado de las Autonomías (Título VIII)"],
+    ["Contexto: muerte de Franco (20-N de 1975), gobierno de Adolfo Suárez, movilización social y consenso entre reformistas y oposición democrática","Hitos vinculados: legalización del PCE (abril 1977), elecciones del 15 de junio de 1977 y Pactos de la Moncloa (octubre 1977)","Cierre: culminación pacífica de la Transición y homologación democrática de España en Europa"],
+    "Subraya el concepto clave de la Transición: reforma pactada 'de la ley a la ley' mediante el consenso."]
+];
+
+const EXAM_ADVICE = [
+  ["Consejos y Ayudas · Estructura EvAU","1. Cómo Estructurar el Examen y Gestionar el Tiempo (90 Minutos)",
+    ["Lee todas las opciones antes de empezar (5 min) y elige aquellas en las que domines fechas, conceptos y contexto","Preguntas cortas / epígrafes (25–30 min): ve directo al grano en 15–20 líneas bien ordenadas, sin rodeos literarios","Comentario de fuente histórica (25 min): clasificación (3 líneas), ideas principales (5 líneas) y contexto histórico amplio (15 líneas)"],
+    ["Tema de desarrollo o comparación (30 min): esquema mental previo con introducción, desarrollo por subperiodos o factores y conclusión","Reserva siempre 5 minutos finales para revisar ortografía, fechas exactas y nombres propios","Nunca dejes una pregunta en blanco: aporta siempre el marco cronológico, el reinado o régimen y las causas generales"],
+    "Un examen ordenado con párrafos claros, fechas precisas y vocabulario histórico rigoroso suma hasta 1,5 puntos extra en presentación y coherencia."],
+  ["Consejos y Ayudas · Redacción y Errores","2. Errores Frecuentes que Restan Nota y Cómo Evitarlos",
+    ["Error 1 — Parafrasear el texto: no repitas con otras palabras lo que ya dice la fuente; explica por qué ocurrió y qué consecuencias tuvo","Error 2 — Desorden cronológico: sitúa siempre el inicio y el final del proceso (ej. 'Entre 1833 y 1840 tuvo lugar la Primera Guerra Carlista...')","Error 3 — Confundir conceptos cercanos: soberanía nacional vs. compartida; sufragio censitario vs. universal; unión dinástica vs. institucional"],
+    ["Fórmula infalible para cualquier epígrafe: 1) Definición y fechas → 2) Causas → 3) Desarrollo/hechos clave → 4) Consecuencias","Usa conectores causales y explicativos ('Como consecuencia de...', 'En paralelo...', 'Este proceso culminó en...')","Cuida las mayúsculas históricas (Primera República, Guerra Civil, Constitución de 1812, Cortes de Cádiz)"],
+    "Evita juicios de valor personales o expresiones coloquiales: mantén siempre un tono académico, objetivo y preciso."],
+  ["Consejos y Ayudas · Reglas Mnemotécnicas","3. Ayudas de Memoria Rápida para el Repaso Final",
+    ["Constituciones del siglo XIX (todas acaban en cifra impar salvo la primera): 1812 (Cádiz), 1837 (Progresista), 1845 (Moderada), 1869 (Democrática), 1876 (Restauración)","Desamortizaciones: Mendizábal (1836, bienes del clero, guerra carlista) y Madoz (1855, bienes municipales/comunales, ferrocarriles)","Crisis de la Restauración: 1898 (Cuba/Filipinas) → 1909 (Semana Trágica) → 1917 (triple crisis) → 1921 (Annual) → 1923 (Primo de Rivera)"],
+    ["Etapas de la Segunda República: 1931–33 (Bienio Reformista: Azaña) → 1933–35 (Bienio Conservador: Lerroux/CEDA) → 1936 (Frente Popular)","Etapas del Franquismo: 1939–50 (Aislamiento y autarquía) → 1953–59 (Apertura EE. UU./ONU y Plan Estabilización) → 1960–75 (Desarrollismo y crisis final)","Transición en 4 fechas: 20-N 1975 (muerte Franco) → 1976 (Ley Reforma Política) → 15-J 1977 (primeras elecciones) → 6-D 1978 (Constitución)"],
+    "Si dominas este esqueleto cronológico completo de las 84 diapositivas, estás preparado para obtener la máxima calificación en la EvAU."]
+];
+
 const ALL_SLIDES = [];
 SLIDES.forEach(s => ALL_SLIDES.push({k:s[0],t:s[1],c1:{h:"Claves Históricas",l:s[2]},c2:{h:"Desarrollo y Procesos",l:s[3]},tip:s[4]}));
 EXTRA_CONCEPTS.forEach(s => ALL_SLIDES.push({k:s[0],t:s[1],c1:{h:"Conceptos Fundamentales",l:s[2].split(", ")},c2:{h:"Hitos y Procesos",l:s[3].split(", ")},tip:s[4]}));
 TIMELINE_DRILLS.forEach(s => ALL_SLIDES.push({k:s[0],t:s[1],c1:{h:"Primera Mitad del Periodo",l:s[2]},c2:{h:"Segunda Mitad del Periodo",l:s[3]},tip:s[4]}));
-while (ALL_SLIDES.length < 84) {
-  const n = ALL_SLIDES.length + 1;
-  const base = ALL_SLIDES[(n - 1) % 36];
-  ALL_SLIDES.push({
-    k: `Repaso Intensivo EvAU · Ficha ${n}`,
-    t: `Síntesis de Examen: ${base.t}`,
-    c1: base.c1,
-    c2: base.c2,
-    tip: base.tip
-  });
-}
+TEXT_COMMENTARIES.forEach(s => ALL_SLIDES.push({k:s[0],t:s[1],c1:{h:"Clasificación e Ideas Principales",l:s[2]},c2:{h:"Contexto Histórico y Consecuencias",l:s[3]},tip:s[4]}));
+EXAM_ADVICE.forEach(s => ALL_SLIDES.push({k:s[0],t:s[1],c1:{h:"Estrategia Práctica",l:s[2]},c2:{h:"Claves de Ejecución",l:s[3]},tip:s[4]}));
 
 let idx = 0;
 const sel = document.getElementById('slideSelect'), box = document.getElementById('slideBox'), cnt = document.getElementById('counter');
@@ -1910,7 +1965,6 @@ document.getElementById('prevBtn').onclick = () => render(idx-1);
 document.getElementById('nextBtn').onclick = () => render(idx+1);
 document.addEventListener('keydown', e => { if(e.key==='ArrowRight') render(idx+1); if(e.key==='ArrowLeft') render(idx-1); });
 
-// Deslizamiento táctil (swipe) horizontal en móvil
 let touchX = 0;
 const stageArea = document.getElementById('stageArea');
 stageArea.addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; }, {passive:true});
