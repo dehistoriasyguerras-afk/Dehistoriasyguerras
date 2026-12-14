@@ -119,8 +119,8 @@
             --border-color: #e4e2dd;
             --bullet-start: 140px;
             --bullet-distance: 1000px;
-            --plane-start-x: 1100px;
-            --plane-end-x: 120px;
+            --plane-start-x: 140px;
+            --plane-end-x: 1100px;
         }
         
         *, *::before, *::after {
@@ -254,7 +254,7 @@
             opacity: 1;
         }
 
-        /* CAZA REPUBLICANO EN VUELO RECTO DE DERECHA A IZQUIERDA */
+        /* CAZA REPUBLICANO EN VUELO REALISTA DE IZQUIERDA A DERECHA */
         .caza-vuelo {
             position: absolute;
             top: 22%;
@@ -265,31 +265,41 @@
             z-index: 7;
             pointer-events: none;
             will-change: transform, opacity;
-            transform: translate3d(var(--plane-start-x), -50%, 0);
+            transform: translate3d(var(--plane-start-x), -50%, 0) scaleX(-1);
         }
 
         .caza-vuelo.volando {
-            animation: vuelo-recto-derecha-izquierda 2.8s linear forwards;
+            animation: vuelo-realista-izquierda-derecha 5.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
         }
 
-        @keyframes vuelo-recto-derecha-izquierda {
+        @keyframes vuelo-realista-izquierda-derecha {
             0% {
                 opacity: 0;
-                transform: translate3d(var(--plane-start-x), -50%, 0);
+                transform: translate3d(var(--plane-start-x), -46%, 0) scaleX(-1) rotate(-1.5deg);
             }
             10% {
                 opacity: 1;
+                transform: translate3d(calc(var(--plane-start-x) + ((var(--plane-end-x) - var(--plane-start-x)) * 0.1)), -51%, 0) scaleX(-1) rotate(0.8deg);
+            }
+            35% {
+                opacity: 1;
+                transform: translate3d(calc(var(--plane-start-x) + ((var(--plane-end-x) - var(--plane-start-x)) * 0.35)), -47%, 0) scaleX(-1) rotate(-1deg);
+            }
+            65% {
+                opacity: 1;
+                transform: translate3d(calc(var(--plane-start-x) + ((var(--plane-end-x) - var(--plane-start-x)) * 0.65)), -52%, 0) scaleX(-1) rotate(1.2deg);
             }
             88% {
                 opacity: 1;
+                transform: translate3d(calc(var(--plane-start-x) + ((var(--plane-end-x) - var(--plane-start-x)) * 0.88)), -49%, 0) scaleX(-1) rotate(-0.5deg);
             }
             100% {
                 opacity: 0;
-                transform: translate3d(var(--plane-end-x), -50%, 0);
+                transform: translate3d(var(--plane-end-x), -50%, 0) scaleX(-1) rotate(0deg);
             }
         }
 
-        /* FIRMA PEQUEÑA ABAJO A LA DERECHA */
+        /* FIRMA PEQUEÑA ABAJO A LA DERECHA (VISIBLE 30 SEGUNDOS) */
         #firma-autor-cabecera {
             position: absolute;
             right: 18px;
@@ -302,11 +312,11 @@
             opacity: 0;
             z-index: 8;
             pointer-events: none;
-            transition: opacity 0.65s ease;
+            transition: opacity 0.8s ease;
         }
 
         #firma-autor-cabecera.visible {
-            opacity: 0.92;
+            opacity: 0.94;
         }
 
         /* BALA OPTIMIZADA CON ACELERACIÓN GPU (translate3d) */
@@ -1924,8 +1934,8 @@ window.addEventListener("load", function() {
 
         cabecera.style.setProperty('--bullet-start', `${startPos}px`);
         cabecera.style.setProperty('--bullet-distance', `${recorridoTotal}px`);
-        cabecera.style.setProperty('--plane-start-x', `${endPos}px`);
-        cabecera.style.setProperty('--plane-end-x', `${startPos - 140}px`);
+        cabecera.style.setProperty('--plane-start-x', `${startPos - 10}px`);
+        cabecera.style.setProperty('--plane-end-x', `${endPos}px`);
 
         const bala = document.createElement('div');
         bala.className = 'bala-negra disparando';
@@ -1951,7 +1961,7 @@ window.addEventListener("load", function() {
             }, tiempoImpacto);
         });
         
-        // 1. Aparece lema + vuelo recto del caza de derecha a izquierda
+        // 1. Aparece lema + vuelo realista y lento del caza de izquierda a derecha
         setTimeout(() => {
             if (lema) lema.classList.add('visible');
             if (caza) {
@@ -1961,7 +1971,7 @@ window.addEventListener("load", function() {
             }
         }, 4200);
 
-        // 2. Se desvanece el lema y vuelven las letras + botón play + firma unos segundos abajo a la derecha
+        // 2. Se desvanece el lema y vuelven las letras + botón play + firma 30 segundos abajo a la derecha
         setTimeout(() => {
             if (lema) lema.classList.remove('visible');
             spans.forEach(span => {
@@ -1975,7 +1985,7 @@ window.addEventListener("load", function() {
                 firma.classList.add('visible');
                 setTimeout(() => {
                     firma.classList.remove('visible');
-                }, 4000);
+                }, 30000);
             }
         }, 7000);
         
