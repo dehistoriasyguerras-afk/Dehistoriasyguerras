@@ -252,6 +252,62 @@
             opacity: 1;
         }
 
+        /* CAZA REPUBLICANO EN VUELO RECTO Y ASCENSO */
+        .caza-vuelo {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: clamp(68px, 9.5vw, 118px);
+            height: auto;
+            opacity: 0;
+            z-index: 7;
+            pointer-events: none;
+            will-change: transform, opacity;
+            transform: translate3d(-130px, -50%, 0);
+        }
+
+        .caza-vuelo.volando {
+            animation: vuelo-recto-y-ascenso 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes vuelo-recto-y-ascenso {
+            0% {
+                opacity: 0;
+                transform: translate3d(-130px, -50%, 0) rotate(0deg);
+            }
+            12% {
+                opacity: 1;
+            }
+            58% {
+                opacity: 1;
+                transform: translate3d(56vw, -50%, 0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(84vw, -165px, 0) rotate(-24deg);
+            }
+        }
+
+        /* FIRMA PEQUEÑA ABAJO A LA DERECHA */
+        #firma-autor-cabecera {
+            position: absolute;
+            right: 18px;
+            bottom: 8px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 0.78rem;
+            font-style: italic;
+            letter-spacing: 0.4px;
+            color: var(--muted-grey);
+            opacity: 0;
+            z-index: 8;
+            pointer-events: none;
+            transition: opacity 0.65s ease;
+        }
+
+        #firma-autor-cabecera.visible {
+            opacity: 0.92;
+        }
+
         /* BALA OPTIMIZADA CON ACELERACIÓN GPU (translate3d) */
         .bala-negra {
             position: absolute;
@@ -948,6 +1004,16 @@
                 line-height: 1.15;
             }
             #lema-emergente.visible { transform: translateY(-50%); }
+
+            .caza-vuelo {
+                width: 48px;
+            }
+
+            #firma-autor-cabecera {
+                right: 10px;
+                bottom: 4px;
+                font-size: 0.62rem;
+            }
             
             .bala-negra { height: 6px; width: 30px; }
 
@@ -1013,6 +1079,8 @@
         <h1 id="titulo-principal">De Historias y Guerras</h1>
         <h2 id="lema-emergente">Geopolítica, Historia, Actualidad</h2>
     </div>
+    <img id="caza-republicano" src="caza-republicano.png" alt="" aria-hidden="true" class="caza-vuelo">
+    <span id="firma-autor-cabecera">José María Jover Rubio</span>
 </header>
 
 <nav aria-label="Navegación principal">
@@ -1821,7 +1889,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 });
 
-// --- BALA DE CABECERA Y LEMA (ACELERADO POR GPU) ---
+// --- BALA DE CABECERA, CAZA REPUBLICANO, LEMA Y FIRMA ---
 window.addEventListener("load", function() {
     const pestanaGuardada = localStorage.getItem('pestanaActiva');
     if (pestanaGuardada) {
@@ -1864,6 +1932,8 @@ window.addEventListener("load", function() {
         
         const spans = document.querySelectorAll('#titulo-principal span');
         const lema = document.getElementById('lema-emergente');
+        const caza = document.getElementById('caza-republicano');
+        const firma = document.getElementById('firma-autor-cabecera');
 
         spans.forEach(span => {
             const spanRect = span.getBoundingClientRect();
@@ -1877,17 +1947,33 @@ window.addEventListener("load", function() {
             }, tiempoImpacto);
         });
         
-        setTimeout(() => { if (lema) lema.classList.add('visible'); }, 4200); 
-        setTimeout(() => { if (lema) lema.classList.remove('visible'); }, 7000); 
-
+        // 1. Aparece lema + vuelo recto y ascenso del caza
         setTimeout(() => {
+            if (lema) lema.classList.add('visible');
+            if (caza) {
+                caza.classList.remove('volando');
+                void caza.offsetWidth;
+                caza.classList.add('volando');
+            }
+        }, 4200);
+
+        // 2. Se desvanece el lema y vuelven las letras + botón play + firma unos segundos abajo a la derecha
+        setTimeout(() => {
+            if (lema) lema.classList.remove('visible');
             spans.forEach(span => {
                 span.style.transform = 'rotateX(0deg) skewX(0deg)';
                 span.style.opacity = '1';
             });
             if (bala.parentNode) bala.remove();
             convertirDEnSimboloPlay();
-        }, 7600); 
+
+            if (firma) {
+                firma.classList.add('visible');
+                setTimeout(() => {
+                    firma.classList.remove('visible');
+                }, 4000);
+            }
+        }, 7000);
         
     }, 800);
 });
