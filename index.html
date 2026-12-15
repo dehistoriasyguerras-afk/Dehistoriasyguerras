@@ -482,79 +482,186 @@
             flex-shrink: 0;
         }
 
-        /* ESTILO EDITORIAL DE ARTÍCULOS (TIPO EL PAÍS / BBC) */
-        .editorial-section-header {
+        /* =========================================================
+           ESTILO PERIÓDICO (PORTADA CLICABLE + ARTÍCULO COMPLETO)
+           ========================================================= */
+        .newspaper-section-header {
             border-top: 3px solid var(--ink-black);
-            border-bottom: 1px solid var(--border-color);
-            padding: 18px 0 20px 0;
-            margin-bottom: 36px;
+            border-bottom: 1px solid #cfccc4;
+            padding: 14px 0 16px 0;
+            margin-bottom: 26px;
         }
-        .editorial-section-kicker {
-            display: inline-block;
-            font-size: 0.74rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1.4px;
-            color: var(--news-red);
-            margin-bottom: 6px;
-        }
-        .editorial-section-header h2 {
+        .newspaper-section-header h2 {
             font-family: 'Georgia', 'Times New Roman', serif;
-            font-size: clamp(1.85rem, 3.6vw, 2.55rem);
-            margin: 0 0 10px 0;
+            font-size: clamp(1.8rem, 3.6vw, 2.45rem);
+            margin: 0;
             color: var(--ink-black);
             line-height: 1.12;
             letter-spacing: -0.4px;
         }
-        .editorial-section-lead {
-            font-size: 1.04rem;
-            color: var(--muted-grey);
-            margin: 0;
-            line-height: 1.55;
+
+        /* TARJETA DE PORTADA CLICABLE TIPO EL PAÍS */
+        .news-feed {
+            display: flex;
+            flex-direction: column;
+        }
+        .news-card {
+            padding: 24px 0;
+            border-bottom: 1px solid #d5d2cc;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        .news-card:first-child {
+            padding-top: 6px;
+        }
+        .news-card:hover .news-card-title {
+            color: #444444;
+        }
+        .news-card-topic {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--news-red);
+            margin-bottom: 6px;
+        }
+        .news-card-title {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: clamp(1.42rem, 2.8vw, 1.92rem);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--ink-black);
+            margin: 0 0 14px 0;
+            letter-spacing: -0.25px;
+            transition: color 0.18s ease;
+        }
+        .news-card-media {
+            width: 100%;
+            margin: 0 0 12px 0;
+            background: #141414;
+            overflow: hidden;
+        }
+        .news-card-media img {
+            width: 100%;
+            max-height: 390px;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .news-card:hover .news-card-media img {
+            transform: scale(1.015);
+        }
+        .news-card-byline {
+            font-size: 0.74rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #6b6b6b;
+            margin-bottom: 8px;
+        }
+        .news-card-summary {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1.03rem;
+            line-height: 1.54;
+            color: #383838;
+            margin: 0 0 10px 0;
+        }
+        .news-card-readmore {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--ink-black);
+            letter-spacing: 0.2px;
+        }
+        .news-card-readmore span.dash {
+            display: inline-block;
+            width: 16px;
+            height: 1.5px;
+            background: var(--news-red);
         }
 
-        .press-article {
-            margin-bottom: 46px;
-            padding-bottom: 38px;
+        /* VISTA DE ARTÍCULO COMPLETO AL HACER CLIC */
+        .news-reader {
+            display: none;
+            animation: fadeIn 0.24s ease-out;
+        }
+        .news-reader.open {
+            display: block;
+        }
+        .news-back-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 14px;
+            margin-bottom: 22px;
             border-bottom: 1px solid #d5d2cc;
         }
-        .press-article:last-of-type {
-            border-bottom: none;
+        .news-back-btn {
+            background: var(--ink-black);
+            color: #ffffff;
+            border: none;
+            padding: 9px 15px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 2px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: background-color 0.2s ease;
+        }
+        .news-back-btn:hover {
+            background: var(--news-red);
+        }
+        .news-reader-counter {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--muted-grey);
         }
         .press-kicker {
             font-size: 0.75rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1.1px;
+            letter-spacing: 1px;
             color: var(--news-red);
             margin-bottom: 8px;
             display: block;
         }
         .press-headline {
             font-family: 'Georgia', 'Times New Roman', serif;
-            font-size: clamp(1.55rem, 3vw, 2.15rem);
+            font-size: clamp(1.6rem, 3.2vw, 2.25rem);
             font-weight: 700;
-            line-height: 1.18;
+            line-height: 1.16;
             color: var(--ink-black);
-            margin: 0 0 12px 0;
-            letter-spacing: -0.3px;
+            margin: 0 0 14px 0;
+            letter-spacing: -0.35px;
         }
         .press-standfirst {
             font-family: 'Georgia', 'Times New Roman', serif;
             font-size: 1.14rem;
-            line-height: 1.52;
+            line-height: 1.54;
             color: #3a3a3a;
-            margin: 0 0 16px 0;
+            margin: 0 0 18px 0;
         }
         .press-byline {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--muted-grey);
             text-transform: uppercase;
             letter-spacing: 0.5px;
             padding: 10px 0;
             border-top: 1px solid var(--border-color);
             border-bottom: 1px solid var(--border-color);
-            margin-bottom: 22px;
+            margin-bottom: 24px;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
@@ -564,13 +671,13 @@
             color: var(--ink-black);
         }
         .press-figure {
-            margin: 0 0 24px 0;
+            margin: 0 0 26px 0;
             background: #faf9f6;
             border: 1px solid #e2e0da;
         }
         .press-figure img {
             width: 100%;
-            max-height: 480px;
+            max-height: 490px;
             object-fit: contain;
             background: #141414;
             display: block;
@@ -584,18 +691,18 @@
             border-top: 1px solid #e2e0da;
         }
         .press-body p {
-            font-size: 1.05rem;
-            line-height: 1.76;
+            font-size: 1.06rem;
+            line-height: 1.78;
             color: #202020;
-            margin: 0 0 17px 0;
+            margin: 0 0 18px 0;
             text-align: justify;
             hyphens: auto;
         }
         .press-body h4 {
             font-family: 'Georgia', 'Times New Roman', serif;
-            font-size: 1.28rem;
+            font-size: 1.32rem;
             color: var(--ink-black);
-            margin: 28px 0 12px 0;
+            margin: 30px 0 12px 0;
             line-height: 1.3;
         }
         .press-pullquote {
@@ -606,7 +713,7 @@
             font-family: 'Georgia', 'Times New Roman', serif;
             font-style: italic;
             font-size: 1.12rem;
-            line-height: 1.6;
+            line-height: 1.62;
             color: #262626;
         }
         .press-pullquote cite {
@@ -618,16 +725,26 @@
             margin-top: 10px;
         }
         .press-article-notes {
-            margin-top: 22px;
-            padding: 12px 16px;
+            margin-top: 26px;
+            padding: 14px 16px;
             background: #faf9f6;
             border: 1px solid #e6e4de;
             font-size: 0.84rem;
             color: #4b4b4b;
-            line-height: 1.52;
+            line-height: 1.54;
         }
         .press-article-notes strong {
             color: var(--ink-black);
+        }
+        .news-reader-footer-nav {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 2px solid var(--ink-black);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         /* TARJETAS CLICABLES EVAU + VISOR PANTALLA COMPLETA */
@@ -784,7 +901,7 @@
             margin-top: 0;
         }
 
-        /* VITRINA DE REDES SOCIALES (LIMPIA, SIN RECORTAR CAPTURAS) */
+        /* VITRINA DE REDES SOCIALES */
         .social-showcase {
             margin-top: 38px;
             padding-top: 26px;
@@ -1068,40 +1185,6 @@
             border-left: 4px solid var(--news-red);
             line-height: 1.58;
         }
-
-        .bibliography { 
-            background: #faf9f6; 
-            padding: 26px 28px; 
-            border: 1px solid #e6e4de;
-            border-top: 3px solid var(--ink-black); 
-            font-size: 0.9rem; 
-            color: #3a3a3a; 
-            margin-top: 44px; 
-        }
-        .bibliography h4 {
-            font-family: 'Georgia', 'Times New Roman', serif;
-            font-size: 1.25rem;
-            color: var(--ink-black);
-            margin: 0 0 14px 0;
-            padding-bottom: 8px;
-            border-bottom: 1px solid #d5d2cc;
-        }
-        .bibliography ul {
-            padding-left: 20px;
-            margin: 0;
-        }
-        .bibliography li { 
-            margin-bottom: 9px; 
-            line-height: 1.52; 
-            word-break: break-word;
-        }
-        .bibliography a {
-            color: var(--news-red);
-            text-decoration: none;
-        }
-        .bibliography a:hover {
-            text-decoration: underline;
-        }
         
         .btn-tiktok { 
             display: inline-block; 
@@ -1239,7 +1322,11 @@
             }
 
             .container {
-                padding: 26px 16px;
+                padding: 24px 16px;
+            }
+
+            .news-card-media img {
+                max-height: 260px;
             }
 
             .press-body p {
@@ -1515,32 +1602,123 @@
         </div>
     </div>
 
-    <!-- SECCIÓN DEHISTORIA: ARTÍCULOS SOBRE HISTORIA (SERIE EDITORIAL DEL CANTÓN DE CARTAGENA) -->
+    <!-- SECCIÓN DEHISTORIA: ARTÍCULOS DE HISTORIA (PORTADA DE PERIÓDICO CLICABLE) -->
     <div id="dehistoria" class="tab-content">
-        <div class="editorial-section-header">
-            <span class="editorial-section-kicker">Dehistoria · Investigación y Crónica</span>
-            <h2>Artículos sobre Historia</h2>
-            <p class="editorial-section-lead">
-                Serie especial basada en el Trabajo de Fin de Grado <em>El Cantón de Cartagena. Revolución y resistencia en la Primera República Española</em> (Universidad Autónoma de Madrid, mayo de 2025), por José María Jover Rubio.
-            </p>
+        <div class="newspaper-section-header">
+            <h2>Artículos de Historia</h2>
         </div>
 
-        <!-- ARTÍCULO 1 -->
-        <article class="press-article">
-            <span class="press-kicker">Especial Cantón de Cartagena · I · Historiografía y Mito</span>
+        <!-- PORTADA DEL PERIÓDICO (LISTA CLICABLE DE ARTÍCULOS) -->
+        <div id="articles-portada" class="news-feed">
+            <!-- ARTÍCULO 1 EN PORTADA -->
+            <article class="news-card" role="button" tabindex="0" onclick="abrirArticuloHistoria('art-canton-1')" onkeydown="if(event.key==='Enter'||event.key===' ')abrirArticuloHistoria('art-canton-1')">
+                <span class="news-card-topic">Cantón de Cartagena · Primera República (1873)</span>
+                <h3 class="news-card-title">El mito separatista del Cantón de Cartagena: la revolución municipalista que quiso salvar España</h3>
+                <div class="news-card-media">
+                    <img src="lopez.jpg" alt="Retrato del general José López Domínguez por José Moreno Carbonero" class="no-modal" loading="lazy">
+                </div>
+                <div class="news-card-byline">JOSÉ MARÍA JOVER RUBIO | Madrid</div>
+                <p class="news-card-summary">
+                    Frente a la leyenda negra forjada tras 1873 que asoció el cantonalismo con el caos y la fragmentación nacional, las fuentes coetáneas demuestran que los insurrectos impulsaron un federalismo radical desde abajo para toda la nación.
+                </p>
+                <span class="news-card-readmore"><span class="dash"></span> Leer artículo completo</span>
+            </article>
+
+            <!-- ARTÍCULO 2 EN PORTADA -->
+            <article class="news-card" role="button" tabindex="0" onclick="abrirArticuloHistoria('art-canton-2')" onkeydown="if(event.key==='Enter'||event.key===' ')abrirArticuloHistoria('art-canton-2')">
+                <span class="news-card-topic">Cantón de Cartagena · La Insurrección de julio de 1873</span>
+                <h3 class="news-card-title">Madrugada del 12 de julio de 1873: un cañonazo en el Castillo de Galeras y una toma sin sangre</h3>
+                <div class="news-card-media">
+                    <img src="contreras.jpg" alt="Retrato del General Juan Contreras y San Román en Le Monde Illustré" class="no-modal" loading="lazy">
+                </div>
+                <div class="news-card-byline">JOSÉ MARÍA JOVER RUBIO | Madrid</div>
+                <p class="news-card-summary">
+                    Ante la inminente sustitución de los voluntarios republicanos y la salida de la escuadra hacia Málaga, Manuel Cárceles Sabater adelantó el alzamiento mientras Pi i Margall dimitía en Madrid.
+                </p>
+                <span class="news-card-readmore"><span class="dash"></span> Leer artículo completo</span>
+            </article>
+
+            <!-- ARTÍCULO 3 EN PORTADA -->
+            <article class="news-card" role="button" tabindex="0" onclick="abrirArticuloHistoria('art-canton-3')" onkeydown="if(event.key==='Enter'||event.key===' ')abrirArticuloHistoria('art-canton-3')">
+                <span class="news-card-topic">Cantón de Cartagena · Diplomacia y Guerra Naval</span>
+                <h3 class="news-card-title">El decreto de piratería de Salmerón y la intervención de las fragatas extranjeras</h3>
+                <div class="news-card-media">
+                    <img src="vigilante.jpg" alt="Apresamiento del vapor cantonal Vigilante por la fragata alemana Federico Carlos en 1873" class="no-modal" loading="lazy">
+                </div>
+                <div class="news-card-byline">JOSÉ MARÍA JOVER RUBIO | Madrid</div>
+                <p class="news-card-summary">
+                    Declarados «piratas» por el Gobierno de Nicolás Salmerón tras el bombardeo de Almería, los buques cantonales fueron interceptados por el acorazado alemán <em>Friedrich Karl</em> y la marina británica.
+                </p>
+                <span class="news-card-readmore"><span class="dash"></span> Leer artículo completo</span>
+            </article>
+
+            <!-- ARTÍCULO 4 EN PORTADA -->
+            <article class="news-card" role="button" tabindex="0" onclick="abrirArticuloHistoria('art-canton-4')" onkeydown="if(event.key==='Enter'||event.key===' ')abrirArticuloHistoria('art-canton-4')">
+                <span class="news-card-topic">Cantón de Cartagena · El Sitio de 1873-1874</span>
+                <h3 class="news-card-title">De la batalla de Portmán a la voladura del Parque de Artillería: seis meses bajo 25.000 proyectiles</h3>
+                <div class="news-card-media">
+                    <img src="portman.jpg" alt="Ilustración histórica de la Batalla de Portmán en noviembre de 1873" class="no-modal" loading="lazy">
+                </div>
+                <div class="news-card-byline">JOSÉ MARÍA JOVER RUBIO | Madrid</div>
+                <p class="news-card-summary">
+                    Con las Cortes suspendidas por Emilio Castelar y el general López Domínguez al mando del cerco, Cartagena soportó el sabotaje de la fragata <em>Tetuán</em> y una explosión que segó la vida de más de 400 civiles.
+                </p>
+                <span class="news-card-readmore"><span class="dash"></span> Leer artículo completo</span>
+            </article>
+
+            <!-- ARTÍCULO 5 EN PORTADA -->
+            <article class="news-card" role="button" tabindex="0" onclick="abrirArticuloHistoria('art-canton-5')" onkeydown="if(event.key==='Enter'||event.key===' ')abrirArticuloHistoria('art-canton-5')">
+                <span class="news-card-topic">Cantón de Cartagena · Vida Cotidiana y Economía de Guerra</span>
+                <h3 class="news-card-title">Democracia militar, mujeres armadas y los duros de 5 y 2,5 pesetas: así funcionó el Estado cantonal</h3>
+                <div class="news-card-media">
+                    <img src="duro_cantonal.jpg" alt="Moneda cantonal de 5 pesetas acuñada en Cartagena en septiembre de 1873" class="no-modal" loading="lazy">
+                </div>
+                <div class="news-card-byline">JOSÉ MARÍA JOVER RUBIO | Madrid</div>
+                <p class="news-card-summary">
+                    Desmentida por el corresponsal de <em>The Times</em> la leyenda de una «Comuna comunista», Cartagena celebró elecciones vecinales y acuñó su propia plata en la fábrica de Santa Lucía.
+                </p>
+                <span class="news-card-readmore"><span class="dash"></span> Leer artículo completo</span>
+            </article>
+
+            <!-- ARTÍCULO 6 EN PORTADA -->
+            <article class="news-card" role="button" tabindex="0" onclick="abrirArticuloHistoria('art-canton-6')" onkeydown="if(event.key==='Enter'||event.key===' ')abrirArticuloHistoria('art-canton-6')">
+                <span class="news-card-topic">Cantón de Cartagena · Capitulación, Exilio y Memoria</span>
+                <h3 class="news-card-title">La fuga nocturna de la fragata <em>Numancia</em> hacia Orán y la huella histórica de 1873</h3>
+                <div class="news-card-media">
+                    <img src="cartagena.jpg" alt="Fugitivos de Cartagena en botes de las escuadras extranjeras en enero de 1874" class="no-modal" loading="lazy">
+                </div>
+                <div class="news-card-byline">JOSÉ MARÍA JOVER RUBIO | Madrid</div>
+                <p class="news-card-summary">
+                    Excluidos del indulto pactado en la rendición de enero de 1874, Contreras, Gálvez y cientos de cantonalistas burlaron el bloqueo naval rumbo a Argelia mientras Pi i Margall defendía su patriotismo en Cortes.
+                </p>
+                <span class="news-card-readmore"><span class="dash"></span> Leer artículo completo</span>
+            </article>
+        </div>
+
+        <!-- =========================================================
+             ARTÍCULOS COMPLETOS (SE ABREN AL HACER CLIC EN PORTADA)
+             ========================================================= -->
+
+        <!-- ARTÍCULO 1 COMPLETO -->
+        <article id="art-canton-1" class="news-reader">
+            <div class="news-back-bar">
+                <button type="button" class="news-back-btn" onclick="volverPortadaHistoria()">← Volver a Artículos de Historia</button>
+                <span class="news-reader-counter">Cantón de Cartagena · 1 de 6</span>
+            </div>
+            <span class="press-kicker">Cantón de Cartagena · Primera República (1873)</span>
             <h3 class="press-headline">El mito separatista del Cantón de Cartagena: la revolución municipalista que quiso salvar España</h3>
             <p class="press-standfirst">
                 Frente a la leyenda negra forjada tras 1873 que asoció el cantonalismo con el caos y la fragmentación nacional, las fuentes coetáneas demuestran que los insurrectos murcianos impulsaron un federalismo radical desde abajo con vocación para toda la nación.
             </p>
             <div class="press-byline">
                 <span>Por <strong>José María Jover Rubio</strong></span>
-                <span>Serie Primera República (1873) · Entrega 1 de 6</span>
+                <span>Historiografía y Mito</span>
             </div>
 
             <figure class="press-figure">
                 <img src="lopez.jpg" alt="Retrato del general José López Domínguez por José Moreno Carbonero" loading="lazy">
                 <figcaption>
-                    <strong>Fig. 1.</strong> General José López Domínguez (1829-1911), encargado de rendir Cartagena en enero de 1874. Retrato de José Moreno Carbonero, cuando el militar tenía 77 años (Óleo, Senado).
+                    General José López Domínguez (1829-1911), encargado de rendir Cartagena en enero de 1874. Retrato de José Moreno Carbonero, cuando el militar tenía 77 años (Óleo, Senado).
                 </figcaption>
             </figure>
 
@@ -1561,26 +1739,35 @@
             </div>
 
             <div class="press-article-notes">
-                <strong>Fuentes y citas de esta entrega:</strong> Martínez Rizo (1894, p. 3); Medioni (1979, pp. 13, 40, 67); Moisand (2023, p. 9); Jover Zamora (1991, pp. 67-68); Peyrou Tubert (2023, p. 342); Valverde (1971, p. 40); Vilar y Egea Bruno (1985, p. 80); Gómez Vizcaíno (1997, pp. 27, 39).
+                <strong>Bibliografía y fuentes citadas:</strong> Martínez Rizo (1894, p. 3); Medioni (1979, pp. 13, 40, 67); Moisand (2023, p. 9); Jover Zamora (1991, pp. 67-68); Peyrou Tubert (2023, p. 342); Valverde (1971, p. 40); Vilar y Egea Bruno (1985, p. 80); Gómez Vizcaíno (1997, pp. 27, 39).
+            </div>
+
+            <div class="news-reader-footer-nav">
+                <button type="button" class="news-back-btn" onclick="volverPortadaHistoria()">← Volver a Artículos de Historia</button>
+                <button type="button" class="news-back-btn" onclick="abrirArticuloHistoria('art-canton-2')">Siguiente artículo →</button>
             </div>
         </article>
 
-        <!-- ARTÍCULO 2 -->
-        <article class="press-article">
-            <span class="press-kicker">Especial Cantón de Cartagena · II · La Insurrección</span>
+        <!-- ARTÍCULO 2 COMPLETO -->
+        <article id="art-canton-2" class="news-reader">
+            <div class="news-back-bar">
+                <button type="button" class="news-back-btn" onclick="volverPortadaHistoria()">← Volver a Artículos de Historia</button>
+                <span class="news-reader-counter">Cantón de Cartagena · 2 de 6</span>
+            </div>
+            <span class="press-kicker">Cantón de Cartagena · La Insurrección de julio de 1873</span>
             <h3 class="press-headline">Madrugada del 12 de julio de 1873: un cañonazo en el Castillo de Galeras y una toma sin sangre</h3>
             <p class="press-standfirst">
                 Ante la inminente sustitución de los voluntarios republicanos y la salida de la escuadra hacia Málaga, Manuel Cárceles Sabater adelantó el alzamiento. En pocas horas, los regimientos de Iberia y Mendigorría fraternizaron con los sublevados mientras Madrid se fracturaba.
             </p>
             <div class="press-byline">
                 <span>Por <strong>José María Jover Rubio</strong></span>
-                <span>Serie Primera República (1873) · Entrega 2 de 6</span>
+                <span>La Insurrección</span>
             </div>
 
             <figure class="press-figure">
                 <img src="contreras.jpg" alt="Retrato del General Juan Contreras y San Román en Le Monde Illustré" loading="lazy">
                 <figcaption>
-                    <strong>Fig. 3.</strong> General Juan Contreras y San Román, antiguo Capitán General de Cataluña y comandante en jefe de las fuerzas militares del Cantón de Cartagena. Grabado publicado en <em>Le Monde Illustré</em>, 23 de agosto de 1873, p. 124.
+                    General Juan Contreras y San Román, antiguo Capitán General de Cataluña y comandante en jefe de las fuerzas militares del Cantón de Cartagena. Grabado publicado en <em>Le Monde Illustré</em>, 23 de agosto de 1873, p. 124.
                 </figcaption>
             </figure>
 
@@ -1596,26 +1783,35 @@
             </div>
 
             <div class="press-article-notes">
-                <strong>Fuentes y citas de esta entrega:</strong> Hennessy (1967, pp. 269-270); <em>Diario de Sesión de Cortes</em>, n.º 27 (30.06.1873, p. 438) y n.º 39 (14.07.1873, pp. 710, 720-723); <em>El Cantón Murciano</em>, n.º 1 (22.07.1873, p. 2); Medioni (1979, p. 81); Pi i Margall (1970, pp. 174-176).
+                <strong>Bibliografía y fuentes citadas:</strong> Hennessy (1967, pp. 269-270); <em>Diario de Sesión de Cortes</em>, n.º 27 (30.06.1873, p. 438) y n.º 39 (14.07.1873, pp. 710, 720-723); <em>El Cantón Murciano</em>, n.º 1 (22.07.1873, p. 2); Medioni (1979, p. 81); Pi i Margall (1970, pp. 174-176).
+            </div>
+
+            <div class="news-reader-footer-nav">
+                <button type="button" class="news-back-btn" onclick="volverPortadaHistoria()">← Volver a Artículos de Historia</button>
+                <button type="button" class="news-back-btn" onclick="abrirArticuloHistoria('art-canton-3')">Siguiente artículo →</button>
             </div>
         </article>
 
-        <!-- ARTÍCULO 3 -->
-        <article class="press-article">
-            <span class="press-kicker">Especial Cantón de Cartagena · III · Dimensión Internacional</span>
+        <!-- ARTÍCULO 3 COMPLETO -->
+        <article id="art-canton-3" class="news-reader">
+            <div class="news-back-bar">
+                <button type="button" class="news-back-btn" onclick="volverPortadaHistoria()">← Volver a Artículos de Historia</button>
+                <span class="news-reader-counter">Cantón de Cartagena · 3 de 6</span>
+            </div>
+            <span class="press-kicker">Cantón de Cartagena · Diplomacia y Guerra Naval</span>
             <h3 class="press-headline">El decreto de piratería de Salmerón y la intervención de las fragatas extranjeras</h3>
             <p class="press-standfirst">
                 La llegada de Nicolás Salmerón al poder endureció la ofensiva contra Cartagena. Declarados «piratas» por el Gobierno de Madrid, los buques cantonales fueron interceptados por el acorazado alemán <em>Friedrich Karl</em> y la marina británica tras el bombardeo de Almería.
             </p>
             <div class="press-byline">
                 <span>Por <strong>José María Jover Rubio</strong></span>
-                <span>Serie Primera República (1873) · Entrega 3 de 6</span>
+                <span>Dimensión Internacional</span>
             </div>
 
             <figure class="press-figure">
                 <img src="vigilante.jpg" alt="Apresamiento del vapor cantonal Vigilante por la fragata alemana Federico Carlos en 1873" loading="lazy">
                 <figcaption>
-                    <strong>Fig. 9.</strong> «El vapor <em>Vigilante</em>, tripulado por insurrectos de Cartagena, es apresado por la fragata alemana, <em>Federico Carlos</em>». Grabado publicado en <em>La Ilustración Española y Americana</em>, 1 de agosto de 1873, p. 476.
+                    «El vapor <em>Vigilante</em>, tripulado por insurrectos de Cartagena, es apresado por la fragata alemana, <em>Federico Carlos</em>». Grabado publicado en <em>La Ilustración Española y Americana</em>, 1 de agosto de 1873, p. 476.
                 </figcaption>
             </figure>
 
@@ -1631,26 +1827,35 @@
             </div>
 
             <div class="press-article-notes">
-                <strong>Fuentes y citas de esta entrega:</strong> <em>El Cantón Murciano</em>, n.º 2 (23.07.1873, p. 3) y n.º 5 (26.07.1873, p. 1); <em>La Gaceta</em>, n.º 202 (21.07.1873, p. 1122); Peyrou Tubert (2023, p. 207); <em>Diario de Sesión de Cortes</em>, n.º 86 (06.09.1873, p. 2127).
+                <strong>Bibliografía y fuentes citadas:</strong> <em>El Cantón Murciano</em>, n.º 2 (23.07.1873, p. 3) y n.º 5 (26.07.1873, p. 1); <em>La Gaceta</em>, n.º 202 (21.07.1873, p. 1122); Peyrou Tubert (2023, p. 207); <em>Diario de Sesión de Cortes</em>, n.º 86 (06.09.1873, p. 2127).
+            </div>
+
+            <div class="news-reader-footer-nav">
+                <button type="button" class="news-back-btn" onclick="volverPortadaHistoria()">← Volver a Artículos de Historia</button>
+                <button type="button" class="news-back-btn" onclick="abrirArticuloHistoria('art-canton-4')">Siguiente artículo →</button>
             </div>
         </article>
 
-        <!-- ARTÍCULO 4 -->
-        <article class="press-article">
-            <span class="press-kicker">Especial Cantón de Cartagena · IV · El Asedio</span>
+        <!-- ARTÍCULO 4 COMPLETO -->
+        <article id="art-canton-4" class="news-reader">
+            <div class="news-back-bar">
+                <button type="button" class="news-back-btn" onclick="volverPortadaHistoria()">← Volver a Artículos de Historia</button>
+                <span class="news-reader-counter">Cantón de Cartagena · 4 de 6</span>
+            </div>
+            <span class="press-kicker">Cantón de Cartagena · El Sitio de 1873-1874</span>
             <h3 class="press-headline">De la batalla de Portmán a la voladura del Parque de Artillería: seis meses bajo 25.000 proyectiles</h3>
             <p class="press-standfirst">
                 Con las Cortes suspendidas por Emilio Castelar y el general López Domínguez al mando del cerco, Cartagena soportó un bombardeo implacable, el sabotaje de la fragata <em>Tetuán</em> y una explosión que segó la vida de más de 400 civiles refugiados.
             </p>
             <div class="press-byline">
                 <span>Por <strong>José María Jover Rubio</strong></span>
-                <span>Serie Primera República (1873-1874) · Entrega 4 de 6</span>
+                <span>El Asedio</span>
             </div>
 
             <figure class="press-figure">
                 <img src="portman.jpg" alt="Ilustración histórica de la Batalla de Portmán en noviembre de 1873" loading="lazy">
                 <figcaption>
-                    <strong>Fig. 11.</strong> <em>The Illustrated London News</em> recogió el combate naval de Portmán el 1 de noviembre de 1873 bajo el titular <em>The Civil War in Spain: The Battle of Escombrera</em>.
+                    <em>The Illustrated London News</em> recogió el combate naval de Portmán el 1 de noviembre de 1873 bajo el titular <em>The Civil War in Spain: The Battle of Escombrera</em>.
                 </figcaption>
             </figure>
 
@@ -1666,26 +1871,35 @@
             </div>
 
             <div class="press-article-notes">
-                <strong>Fuentes y citas de esta entrega:</strong> Lacomba (1973, p. 85); López Domínguez (1877, pp. 115, 218); Medioni (1979, pp. 50-51); Jover Zamora, prólogo a Puig Campillo (1986, p. LV).
+                <strong>Bibliografía y fuentes citadas:</strong> Lacomba (1973, p. 85); López Domínguez (1877, pp. 115, 218); Medioni (1979, pp. 50-51); Jover Zamora, prólogo a Puig Campillo (1986, p. LV).
+            </div>
+
+            <div class="news-reader-footer-nav">
+                <button type="button" class="news-back-btn" onclick="volverPortadaHistoria()">← Volver a Artículos de Historia</button>
+                <button type="button" class="news-back-btn" onclick="abrirArticuloHistoria('art-canton-5')">Siguiente artículo →</button>
             </div>
         </article>
 
-        <!-- ARTÍCULO 5 (CON CORRECCIÓN DE LOS DUROS CANTONALES: 5 Y 2,5 PESETAS) -->
-        <article class="press-article">
-            <span class="press-kicker">Especial Cantón de Cartagena · V · Sociedad y Gobierno</span>
+        <!-- ARTÍCULO 5 COMPLETO -->
+        <article id="art-canton-5" class="news-reader">
+            <div class="news-back-bar">
+                <button type="button" class="news-back-btn" onclick="volverPortadaHistoria()">← Volver a Artículos de Historia</button>
+                <span class="news-reader-counter">Cantón de Cartagena · 5 de 6</span>
+            </div>
+            <span class="press-kicker">Cantón de Cartagena · Vida Cotidiana y Economía de Guerra</span>
             <h3 class="press-headline">Democracia militar, mujeres armadas y los duros de 5 y 2,5 pesetas: así funcionó el Estado cantonal</h3>
             <p class="press-standfirst">
                 Desmentida por el corresponsal de <em>The Times</em> la leyenda de una «Comuna comunista», Cartagena organizó elecciones vecinales, acuñó moneda propia en Santa Lucía y sostuvo una compleja convivencia entre secularización, propiedad y auxilio humanitario.
             </p>
             <div class="press-byline">
                 <span>Por <strong>José María Jover Rubio</strong></span>
-                <span>Serie Primera República (1873) · Entrega 5 de 6</span>
+                <span>Sociedad y Gobierno</span>
             </div>
 
             <figure class="press-figure">
                 <img src="duro_cantonal.jpg" alt="Moneda cantonal de 5 pesetas acuñada en Cartagena en septiembre de 1873" loading="lazy">
                 <figcaption>
-                    <strong>Fig. 20.</strong> Moneda cantonal de 5 pesetas acuñada durante el asedio de septiembre de 1873 en la fábrica de desplatación de Santa Lucía (Museo Arqueológico Nacional, V-130-1-26).
+                    Moneda cantonal de 5 pesetas acuñada durante el asedio de septiembre de 1873 en la fábrica de desplatación de Santa Lucía (Museo Arqueológico Nacional, V-130-1-26).
                 </figcaption>
             </figure>
 
@@ -1699,26 +1913,35 @@
             </div>
 
             <div class="press-article-notes">
-                <strong>Fuentes y citas de esta entrega:</strong> Moisand (2023, pp. 38, 145, 148-150); Medioni (1979, p. 48); <em>El Cantón Murciano</em>, n.º 7 (28.07.1873, p. 2), n.º 48 (26.09.1873, p. 2), n.º 79 (06.11.1873, p. 1) y n.º 90 (20.11.1873, p. 1); Soler Cantó (1993, p. 191).
+                <strong>Bibliografía y fuentes citadas:</strong> Moisand (2023, pp. 38, 145, 148-150); Medioni (1979, p. 48); <em>El Cantón Murciano</em>, n.º 7 (28.07.1873, p. 2), n.º 48 (26.09.1873, p. 2), n.º 79 (06.11.1873, p. 1) y n.º 90 (20.11.1873, p. 1); Soler Cantó (1993, p. 191).
+            </div>
+
+            <div class="news-reader-footer-nav">
+                <button type="button" class="news-back-btn" onclick="volverPortadaHistoria()">← Volver a Artículos de Historia</button>
+                <button type="button" class="news-back-btn" onclick="abrirArticuloHistoria('art-canton-6')">Siguiente artículo →</button>
             </div>
         </article>
 
-        <!-- ARTÍCULO 6 -->
-        <article class="press-article">
-            <span class="press-kicker">Especial Cantón de Cartagena · VI · Exilio y Memoria</span>
+        <!-- ARTÍCULO 6 COMPLETO -->
+        <article id="art-canton-6" class="news-reader">
+            <div class="news-back-bar">
+                <button type="button" class="news-back-btn" onclick="volverPortadaHistoria()">← Volver a Artículos de Historia</button>
+                <span class="news-reader-counter">Cantón de Cartagena · 6 de 6</span>
+            </div>
+            <span class="press-kicker">Cantón de Cartagena · Capitulación, Exilio y Memoria</span>
             <h3 class="press-headline">La fuga nocturna de la fragata <em>Numancia</em> hacia Orán y la huella histórica de 1873</h3>
             <p class="press-standfirst">
                 Excluidos del indulto pactado en la capitulación, Contreras, Gálvez y cientos de cantonalistas burlaron el bloqueo naval rumbo a la Argelia francesa. Más de siglo y medio después, su gesta sigue debatida entre la caricatura centralista y la memoria cívica cartagenera.
             </p>
             <div class="press-byline">
                 <span>Por <strong>José María Jover Rubio</strong></span>
-                <span>Serie Primera República (1873-1874) · Entrega 6 de 6</span>
+                <span>Exilio y Memoria</span>
             </div>
 
             <figure class="press-figure">
                 <img src="cartagena.jpg" alt="Fugitivos de Cartagena en botes de las escuadras extranjeras en enero de 1874" loading="lazy">
                 <figcaption>
-                    <strong>Fig. 19.</strong> «Fugitivos de la plaza en botes de las escuadras extranjeras». Ilustración publicada en <em>La Ilustración Española y Americana</em>, 8 de enero de 1874, p. 4.
+                    «Fugitivos de la plaza en botes de las escuadras extranjeras». Ilustración publicada en <em>La Ilustración Española y Americana</em>, 8 de enero de 1874, p. 4.
                 </figcaption>
             </figure>
 
@@ -1737,53 +1960,14 @@
             </div>
 
             <div class="press-article-notes">
-                <strong>Fuentes y citas de esta entrega:</strong> Gómez Vizcaíno (1997, p. 41); Puig Campillo (1986, p. 114); <em>Diario de Sesión de Cortes</em>, n.º 86 (06.09.1873, p. 2109); Jover Zamora, prólogo a Puig Campillo (1986, p. LI).
+                <strong>Bibliografía y fuentes citadas:</strong> Gómez Vizcaíno (1997, p. 41); Puig Campillo (1986, p. 114); <em>Diario de Sesión de Cortes</em>, n.º 86 (06.09.1873, p. 2109); Jover Zamora, prólogo a Puig Campillo (1986, p. LI).
+            </div>
+
+            <div class="news-reader-footer-nav">
+                <button type="button" class="news-back-btn" onclick="volverPortadaHistoria()">← Volver a Artículos de Historia</button>
+                <button type="button" class="news-back-btn" onclick="abrirArticuloHistoria('art-canton-1')">Volver al primer artículo ↑</button>
             </div>
         </article>
-
-        <!-- BIBLIOGRAFÍA GENERAL DEL TFG -->
-        <section class="bibliography" aria-labelledby="titulo-bibliografia-tfg">
-            <h4 id="titulo-bibliografia-tfg">Bibliografía y Fuentes Documentales Citadas</h4>
-            <ul>
-                <li>Badía, Juan Fernando. «La primera República Española». <em>Cuadernos para el diálogo</em>, n.º 48 (1973).</li>
-                <li>Campos Pérez, Lara. <em>Recordar la República. La imagen de la Primera República en la Segunda</em>. Zaragoza: Prensas de la Universidad de Zaragoza, 2025.</li>
-                <li>Carantoña, Francisco. «El levantamiento de 1808». <em>Ayer</em>, Vol. 86, n.º 2 (2012): 41.</li>
-                <li>De la Fuente Monge, Gregorio. «Las elecciones democráticas a Cortes Constituyentes de 1869». <em>Memoria y Civilización</em>, Vol. 23 (2020): 87-125.</li>
-                <li><em>Diario de Sesión de Cortes</em>, legislatura 1873-1874, n.º 27 (30 de junio de 1873), n.º 39 (14 de julio de 1873), n.º 86 (6 de septiembre de 1873) y n.º 96 (18 de septiembre de 1873).</li>
-                <li>Egea Bruno, Pedro María. «Los motines cartageneros de febrero-marzo de 1844». <em>Espacio, Tiempo y Forma. Serie V, Historia Contemporánea</em> (UNED), n.º 9 (1997): 57-67.</li>
-                <li><em>El Cantón Murciano. Diario oficial de la Federación</em>, año I, n.º 1 (22.07.1873), n.º 2 (23.07.1873), n.º 5 (26.07.1873), n.º 7 (28.07.1873), n.º 18 (11.08.1873), n.º 19 (12.08.1873), n.º 23 (17.08.1873), n.º 38 (13.09.1873), n.º 48 (26.09.1873), n.º 65 (20.10.1873), n.º 79 (06.11.1873) y n.º 90 (20.11.1873). Hemeroteca Municipal de Cartagena.</li>
-                <li>Espigado Tocino, Gloria. «La historiografía del cantonalismo: pautas metodológicas para un estudio comparado». En <em>España, 1868-1874: nuevos enfoques sobre el Sexenio Democrático</em>, editado por Rafael Serrano García, 111-137. Valladolid: Junta de Castilla y León, 2003.</li>
-                <li>Espigado Tocino, Gloria. «Mujeres radicales: utópicas, republicanas e internacionalistas en España (1848-1874)». <em>Ayer</em>, n.º 60 (2005).</li>
-                <li>Espigado Tocino, Gloria. «El género sometido a consideración durante el Sexenio democrático (1868-1874)». En <em>Mujer y política en la España Contemporánea (1868-1936)</em>, editado por M.ª Concepción Marcos del Olmo y Rafael Serrano García, 37-62. Valladolid: Universidad de Valladolid, 2012.</li>
-                <li>Ferrándiz Araujo, Carlos. <em>Historia del Hospital de la Caridad de Cartagena (1693-1900)</em>. Murcia: Imprenta Provincial, 1975.</li>
-                <li>Gómez Vizcaíno, Aureliano. <em>Castillos y fortalezas de Cartagena</em>. Cartagena: Alforca, 1997.</li>
-                <li>Hennessy, Charles Alistair Michael. <em>La República Federal en España. Pi i Margall y el movimiento republicano federal en España 1868-74</em>. Madrid: Aguilar, 1967.</li>
-                <li>Jover Zamora, José María. Prólogo a <em>El Cantón Murciano</em>, de Antonio Puig Campillo, XXVII-LV. Cartagena: Editora Regional de Murcia, 1986.</li>
-                <li>Jover Zamora, José María. <em>Realidad y mito de la Primera República</em>. Madrid: Espasa Calpe, 1991.</li>
-                <li>Jover Zamora, José María et al. <em>Nación y estado en la España liberal</em>. Madrid: Noesis, 1994.</li>
-                <li><em>La América</em> (Madrid), 12 de septiembre de 1863, p. 4. Hemeroteca Digital BNE.</li>
-                <li><em>La Gaceta de Madrid</em>, Tomo III, n.º 202, 21 de julio de 1873, p. 1122.</li>
-                <li><em>La Nación</em> (Madrid), 20 de julio de 1873, p. 2. Hemeroteca Digital BNE.</li>
-                <li>Lacomba, Juan Antonio. <em>La I República: El trasfondo de una revolución fallida</em>. Madrid: Editorial Guadiana, 1973.</li>
-                <li>Llorens, Isabel. «Aparece en facsímil <em>El Cantón Murciano</em>». <em>El País</em>, 26 de junio de 1982.</li>
-                <li>López Cordón, María Victoria. <em>La Revolución de 1868 y la Primera República</em>. Madrid: Siglo XXI, 1976.</li>
-                <li>López Domínguez, José. <em>Cartagena. Memoria y comentarios sobre el sitio de Cartagena</em>. Madrid: Establecimiento tipográfico de J. Conde y Cía., 1877.</li>
-                <li>Martí Gilabert, Francisco. <em>La Primera República Española</em>. Madrid: Rialp, 2007.</li>
-                <li>Martínez Rizo, Isidoro. <em>Fechos y fechas de Cartagena (primera serie)</em>. Cartagena: Imp. de Hipólito García e hijos, 1894.</li>
-                <li>Medioni, Maria-Alice. <em>El Cantón de Cartagena</em>. Madrid: Siglo XXI, 1979.</li>
-                <li>Moisand, Jeanne. <em>Federación o muerte: los mundos posibles del Cantón de Cartagena (1873)</em>. Traducción de Carmen Pérez Sangiao. Madrid: Catarata, 2023.</li>
-                <li>Nieto, Alejandro. <em>La Primera República Española. La Asamblea Nacional: febrero-mayo 1873</em>. Granada: Comares, 2021.</li>
-                <li>Peyrou Tubert, Florencia. <em>La Primera República. Auge y destrucción de una experiencia democrática</em>. Madrid: Akal, 2023.</li>
-                <li>Pi i Margall, Francisco. <em>El reinado de Amadeo de Saboya y la República de 1873</em>. Madrid: Seminarios y Ediciones, 1970.</li>
-                <li>Pi i Margall, Francisco. <em>Las nacionalidades</em>. Madrid: Imprenta y librería de Eduardo Martínez, 1877.</li>
-                <li>Puig Campillo, Antonio. <em>El Cantón Murciano</em>. Cartagena: Editora Regional de Murcia, 1986 [1932].</li>
-                <li>Soler Cantó, Juan. <em>El Hospital Militar de Marina de Cartagena</em>. Cartagena: Biblioteca Cartagenera de Bolsillo, 1993.</li>
-                <li>Vadillo Muñoz, Julián. <em>La rebelión cantonal en la I República. Los intentos de instaurar en España un Estado federal</em>. Córdoba: Almuzara, 2020.</li>
-                <li>Valverde, Isidoro. <em>Los cantonales</em>. Cartagena: Athenas Ediciones, 1971.</li>
-                <li>Vilar, Juan Bautista y Pedro María Egea Bruno. <em>La minería murciana contemporánea</em>. Murcia: Universidad de Murcia, 1985.</li>
-                <li>Vilches, Jorge. <em>La Primera República Española (1873-1874). De la utopía al caos</em>. Barcelona: Espasa, 2023.</li>
-            </ul>
-        </section>
     </div>
 
     <div id="entrevistas" class="tab-content">
@@ -2363,45 +2547,59 @@ function updateStats(){
   const hits = keys.filter(k => answers[k] === Q[k].a).length;
   const fails = keys.length - hits;
   scoreEl.textContent = `Respondidas: ${keys.length} / ${Q.length} · Aciertos: ${hits}`;
-  gradeEl.textContent = keys.length ? `Nota: ${((hits / keys.length) * 10).toFixed(2)} / 10` : 'Nota: — / 10';
+  gradeEl.textContent = keys.length ? `Nota actual: ${((hits / keys.length)*10).toFixed(2)} / 10` : 'Nota: — / 10';
   wrongBtn.textContent = `Repasar falladas (${fails})`;
 }
 
 function render(){
-  const bf = document.getElementById('blockFilter').value;
-  const tf = document.getElementById('typeFilter').value;
+  const bVal = document.getElementById('blockFilter').value;
+  const tVal = document.getElementById('typeFilter').value;
   listEl.innerHTML = '';
   order.forEach(idx => {
     const item = Q[idx];
-    if(bf !== 'all' && item.b !== bf) return;
-    if(tf !== 'all' && item.t !== tf) return;
+    if(bVal !== 'all' && item.b !== bVal) return;
+    if(tVal !== 'all' && item.t !== tVal) return;
     if(onlyWrong && (answers[idx] === undefined || answers[idx] === item.a)) return;
     const card = document.createElement('div');
     card.className = 'q-card';
-    const userAns = answers[idx];
-    const answered = userAns !== undefined;
-    card.innerHTML = `<div class="q-meta">${item.b==='B1'?'Bloque I':item.b==='B2'?'Bloque II':'Bloque III'} · ${item.t==='MC'?'Tipo Test':'Verdadero / Falso'}</div><div class="q-text">${item.q}</div><div class="opts">${item.o.map((opt,oi)=>{
-      let cls='opt';
-      if(answered){ if(oi===item.a) cls+=' correct'; else if(oi===userAns) cls+=' wrong'; }
-      return `<button type="button" class="${cls}" ${answered?'disabled':''} data-i="${idx}" data-o="${oi}">${item.t==='MC'?String.fromCharCode(65+oi)+'. ':''}${opt}</button>`;
-    }).join('')}</div><div class="exp" style="display:${answered?'block':'none'}">${item.e}</div>`;
+    const meta = document.createElement('div');
+    meta.className = 'q-meta';
+    meta.textContent = `${item.b === 'B1' ? 'Bloque I' : item.b === 'B2' ? 'Bloque II' : 'Bloque III'} · ${item.t === 'MC' ? 'Tipo Test' : 'Verdadero / Falso'}`;
+    const qText = document.createElement('div');
+    qText.className = 'q-text';
+    qText.textContent = item.q;
+    const opts = document.createElement('div');
+    opts.className = 'opts';
+    const exp = document.createElement('div');
+    exp.className = 'exp';
+    exp.textContent = item.e;
+    item.o.forEach((optLabel, oIdx) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.textContent = item.t === 'MC' ? `${String.fromCharCode(65+oIdx)}) ${optLabel}` : optLabel;
+      if(answers[idx] !== undefined){
+        btn.disabled = true;
+        if(oIdx === item.a) btn.classList.add('correct');
+        else if(oIdx === answers[idx]) btn.classList.add('wrong');
+      }
+      btn.onclick = () => {
+        answers[idx] = oIdx;
+        updateStats();
+        render();
+      };
+      opts.appendChild(btn);
+    });
+    if(answers[idx] !== undefined) exp.style.display = 'block';
+    card.append(meta, qText, opts, exp);
     listEl.appendChild(card);
-  });
-  listEl.querySelectorAll('.opt').forEach(btn=>{
-    btn.onclick = () => {
-      const i = +btn.dataset.i, o = +btn.dataset.o;
-      answers[i] = o;
-      updateStats();
-      render();
-    };
   });
 }
 
 document.getElementById('blockFilter').onchange = render;
 document.getElementById('typeFilter').onchange = render;
-wrongBtn.onclick = () => { onlyWrong = !onlyWrong; wrongBtn.classList.toggle('primary', onlyWrong); render(); };
-document.getElementById('shuffleBtn').onclick = () => { order.sort(()=>Math.random()-0.5); render(); };
-document.getElementById('resetBtn').onclick = () => { answers = {}; onlyWrong = false; wrongBtn.classList.remove('primary'); order = Q.map((_,i)=>i); updateStats(); render(); };
+wrongBtn.onclick = () => { onlyWrong = !onlyWrong; wrongBtn.style.background = onlyWrong ? '#141414' : '#fff'; wrongBtn.style.color = onlyWrong ? '#fff' : '#141414'; render(); };
+document.getElementById('shuffleBtn').onclick = () => { order.sort(() => Math.random() - 0.5); render(); };
+document.getElementById('resetBtn').onclick = () => { answers = {}; onlyWrong = false; wrongBtn.style.background='#fff'; wrongBtn.style.color='#141414'; order = Q.map((_,i)=>i); updateStats(); render(); };
 updateStats();
 render();
 </script>
@@ -2410,500 +2608,449 @@ render();
 </template>
 
 <footer>
-    &copy; 2026 dehistoriasyguerras.com | Fundado para la Memoria y la Historia
+    &copy; 2026 De Historias y Guerras — José María Jover Rubio. Todos los derechos reservados.
 </footer>
 
 <script>
-// --- INICIALIZACIÓN API YOUTUBE (EVITA BLOQUEO EN MÓVIL) ---
-var ytQuijorna1;
-var ytQuijorna2;
-var ytApiReady = false;
-var quijornaPendiente = null;
+    // FUNCIONES PARA PORTADA DE PERIÓDICO EN DEHISTORIA
+    function abrirArticuloHistoria(articleId) {
+        const portada = document.getElementById('articles-portada');
+        if (portada) portada.style.display = 'none';
 
-function aplicarPermisosIframe(iframe) {
-    if (!iframe) return;
-    iframe.setAttribute('allowfullscreen', '');
-    iframe.setAttribute('webkitallowfullscreen', '');
-    iframe.setAttribute('mozallowfullscreen', '');
-    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
-}
+        document.querySelectorAll('#dehistoria .news-reader').forEach(art => {
+            art.classList.remove('open');
+        });
 
-function crearJugadorQuijorna(num, autoplayFlag) {
-    if (num === 1 && !ytQuijorna1) {
-        ytQuijorna1 = new YT.Player('yt-quijorna-1', {
-            videoId: 'zXdTaMrSnos',
-            playerVars: {
-                'playsinline': 1,
-                'rel': 0,
-                'fs': 1,
-                'autoplay': autoplayFlag ? 1 : 0,
-                'origin': window.location.origin
-            },
-            events: {
-                'onReady': function(event) {
-                    aplicarPermisosIframe(event.target.getIframe());
-                    if (autoplayFlag) event.target.playVideo();
-                }
+        const target = document.getElementById(articleId);
+        if (target) {
+            target.classList.add('open');
+            const headerEl = document.querySelector('#dehistoria .newspaper-section-header');
+            if (headerEl) {
+                headerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
+        }
+    }
+
+    function volverPortadaHistoria() {
+        document.querySelectorAll('#dehistoria .news-reader').forEach(art => {
+            art.classList.remove('open');
         });
-    } else if (num === 2 && !ytQuijorna2) {
-        ytQuijorna2 = new YT.Player('yt-quijorna-2', {
-            videoId: 'b7w8x_96Gfg',
-            playerVars: {
-                'playsinline': 1,
-                'rel': 0,
-                'fs': 1,
-                'autoplay': autoplayFlag ? 1 : 0,
-                'origin': window.location.origin
-            },
-            events: {
-                'onReady': function(event) {
-                    aplicarPermisosIframe(event.target.getIframe());
-                    if (autoplayFlag) event.target.playVideo();
-                }
-            }
-        });
-    }
-}
+        const portada = document.getElementById('articles-portada');
+        if (portada) portada.style.display = 'flex';
 
-function onYouTubeIframeAPIReady() {
-    ytApiReady = true;
-    if (quijornaPendiente) {
-        crearJugadorQuijorna(quijornaPendiente, true);
-        quijornaPendiente = null;
-    }
-}
-
-function reproducirQuijorna(num, e) {
-    if (e) e.stopPropagation();
-    const facade = document.getElementById('facade-quijorna-' + num);
-    const wrapper = document.getElementById('wrapper-quijorna-' + num);
-    if (!facade || !wrapper) return;
-
-    facade.style.display = 'none';
-    wrapper.style.display = 'block';
-
-    if (num === 1 && ytQuijorna2 && typeof ytQuijorna2.pauseVideo === 'function') {
-        ytQuijorna2.pauseVideo();
-    } else if (num === 2 && ytQuijorna1 && typeof ytQuijorna1.pauseVideo === 'function') {
-        ytQuijorna1.pauseVideo();
+        const headerEl = document.querySelector('#dehistoria .newspaper-section-header');
+        if (headerEl) {
+            headerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
     }
 
-    const player = num === 1 ? ytQuijorna1 : ytQuijorna2;
-    if (player && typeof player.playVideo === 'function') {
-        player.playVideo();
-    } else if (ytApiReady && typeof YT !== 'undefined' && YT.Player) {
-        crearJugadorQuijorna(num, true);
-    } else {
-        quijornaPendiente = num;
-    }
-}
+    // FUNCIONES MODAL PANTALLA COMPLETA PARA EVAU
+    function abrirModalEvau(templateId, titulo) {
+        const modal = document.getElementById('evau-fullscreen-modal');
+        const iframe = document.getElementById('evau-modal-iframe');
+        const titleEl = document.getElementById('evau-modal-title');
+        const tpl = document.getElementById(templateId);
+        if (!modal || !iframe || !tpl) return;
 
-function pantallaCompletaQuijorna(num, e) {
-    if (e) e.stopPropagation();
-    const facade = document.getElementById('facade-quijorna-' + num);
-    const wrapper = document.getElementById('wrapper-quijorna-' + num);
-    if (!wrapper) return;
-
-    if (facade && facade.style.display !== 'none') {
-        reproducirQuijorna(num);
-    }
-
-    const iframe = wrapper.querySelector('iframe');
-    const target = iframe || wrapper;
-
-    if (target.requestFullscreen) {
-        target.requestFullscreen().catch(() => {
-            wrapper.classList.add('expanded-fallback');
-            document.body.style.overflow = 'hidden';
-        });
-    } else if (target.webkitRequestFullscreen) {
-        target.webkitRequestFullscreen();
-    } else if (wrapper.requestFullscreen) {
-        wrapper.requestFullscreen().catch(() => {
-            wrapper.classList.add('expanded-fallback');
-            document.body.style.overflow = 'hidden';
-        });
-    } else {
-        wrapper.classList.add('expanded-fallback');
+        titleEl.textContent = titulo;
+        iframe.srcdoc = tpl.innerHTML;
+        modal.classList.add('open');
         document.body.style.overflow = 'hidden';
     }
-}
 
-function cerrarAmpliadoQuijorna(num, e) {
-    if (e) e.stopPropagation();
-    const wrapper = document.getElementById('wrapper-quijorna-' + num);
-    if (wrapper) {
-        wrapper.classList.remove('expanded-fallback');
-        document.body.style.overflow = '';
-    }
-    if (document.fullscreenElement) {
-        document.exitFullscreen().catch(() => {});
-    }
-}
-
-// --- VISOR MODAL PANTALLA COMPLETA PARA EVAU (SIN ARCHIVOS EXTERNOS) ---
-function abrirModalEvau(templateId, titulo) {
-    const tpl = document.getElementById(templateId);
-    const modal = document.getElementById('evau-fullscreen-modal');
-    const iframe = document.getElementById('evau-modal-iframe');
-    const titleEl = document.getElementById('evau-modal-title');
-    if (!tpl || !modal || !iframe) return;
-
-    if (titleEl) titleEl.textContent = titulo;
-    iframe.srcdoc = tpl.innerHTML;
-    modal.classList.add('open');
-    document.body.style.overflow = 'hidden';
-}
-
-function cerrarModalEvau() {
-    const modal = document.getElementById('evau-fullscreen-modal');
-    const iframe = document.getElementById('evau-modal-iframe');
-    if (document.fullscreenElement) {
-        document.exitFullscreen().catch(() => {});
-    }
-    if (modal) modal.classList.remove('open');
-    if (iframe) iframe.srcdoc = '';
-    document.body.style.overflow = '';
-}
-
-function pantallaCompletaModalEvau() {
-    const modal = document.getElementById('evau-fullscreen-modal');
-    if (!modal) return;
-    if (!document.fullscreenElement) {
-        if (modal.requestFullscreen) {
-            modal.requestFullscreen().catch(() => {});
-        } else if (modal.webkitRequestFullscreen) {
-            modal.webkitRequestFullscreen();
-        }
-    } else {
-        if (document.exitFullscreen) {
+    function cerrarModalEvau() {
+        const modal = document.getElementById('evau-fullscreen-modal');
+        const iframe = document.getElementById('evau-modal-iframe');
+        if (document.fullscreenElement && document.exitFullscreen) {
             document.exitFullscreen().catch(() => {});
         }
+        if (modal) modal.classList.remove('open');
+        if (iframe) iframe.srcdoc = '';
+        document.body.style.overflow = '';
     }
-}
 
-// --- CONTROL AUDIO DE LA "D" (HIMNO DE RIEGO) ---
-let himnoAudio = null;
-let himnoReproduciendo = false;
+    function pantallaCompletaModalEvau() {
+        const modal = document.getElementById('evau-fullscreen-modal');
+        if (!modal) return;
+        const reqFs = modal.requestFullscreen || modal.webkitRequestFullscreen || modal.msRequestFullscreen;
+        if (reqFs) {
+            reqFs.call(modal).catch(() => {});
+        }
+    }
 
-function alternarHimnoRiego(event) {
-    if (event) event.stopPropagation();
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            cerrarModalFoto();
+            cerrarModalEvau();
+        }
+    });
 
-    const simboloD = document.getElementById('simbolo-d-himno');
+    // VÍDEOS DE QUIJORNA CON API OFICIAL DE YOUTUBE + PORTADA Y BOTÓN DE PLAY
+    const QUIJORNA_VIDEOS = {
+        1: 'Q-x-yM35lSU',
+        2: 'nV0G69hO3dI'
+    };
+    const ytPlayers = {};
+    const ytPendientes = {};
 
-    if (!himnoAudio) {
-        himnoAudio = new Audio('himno_riego.mp3');
-        himnoAudio.preload = 'none';
-        himnoAudio.addEventListener('ended', () => {
-            himnoReproduciendo = false;
-            if (simboloD) simboloD.classList.remove('reproduciendo');
+    function onYouTubeIframeAPIReady() {
+        Object.keys(ytPendientes).forEach(num => {
+            if (ytPendientes[num]) {
+                ytPendientes[num] = false;
+                crearReproductorQuijorna(Number(num));
+            }
         });
     }
 
-    if (himnoReproduciendo) {
-        himnoAudio.pause();
-        himnoReproduciendo = false;
-        if (simboloD) simboloD.classList.remove('reproduciendo');
-    } else {
-        document.querySelectorAll('video').forEach(v => v.pause());
-        if (ytQuijorna1 && typeof ytQuijorna1.pauseVideo === 'function') ytQuijorna1.pauseVideo();
-        if (ytQuijorna2 && typeof ytQuijorna2.pauseVideo === 'function') ytQuijorna2.pauseVideo();
-
-        himnoAudio.play().then(() => {
-            himnoReproduciendo = true;
-            if (simboloD) simboloD.classList.add('reproduciendo');
-        }).catch(() => {});
-    }
-}
-
-// --- ANIMACIÓN DE CABECERA OPTIMIZADA CON REQUESTANIMATIONFRAME ---
-let tituloYaExploto = false;
-let animationFrameId = null;
-
-function activarAnimacionTitulo() {
-    if (tituloYaExploto) return;
-    tituloYaExploto = true;
-
-    const cabecera = document.getElementById('zona-cabecera');
-    const logo = document.getElementById('logo-principal');
-    const h1 = document.getElementById('titulo-principal');
-    const lema = document.getElementById('lema-emergente');
-    const caza = document.getElementById('caza-republicano');
-    const firma = document.getElementById('firma-autor-cabecera');
-
-    const textoOriginal = h1.textContent.trim();
-    h1.innerHTML = '';
-
-    for (let i = 0; i < textoOriginal.length; i++) {
-        const char = textoOriginal[i];
-        const span = document.createElement('span');
-        if (i === 0 && char.toUpperCase() === 'D') {
-            span.id = 'simbolo-d-himno';
-            span.className = 'letra-simbolo-audio';
-            span.title = 'Escuchar Himno de Riego';
-            span.setAttribute('role', 'button');
-            span.setAttribute('tabindex', '0');
-            span.setAttribute('aria-label', 'Escuchar Himno de Riego');
-            span.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16 10 H52 C77 10 92 26 92 50 C92 74 77 90 52 90 H16 Z M38 28 V72 H51 C65 72 72 64 72 50 C72 36 65 28 51 28 Z"/></svg>';
-            span.addEventListener('click', alternarHimnoRiego);
-            span.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    alternarHimnoRiego(e);
+    function crearReproductorQuijorna(num) {
+        if (ytPlayers[num]) return;
+        ytPlayers[num] = new YT.Player('yt-quijorna-' + num, {
+            videoId: QUIJORNA_VIDEOS[num],
+            playerVars: {
+                autoplay: 1,
+                playsinline: 1,
+                rel: 0,
+                modestbranding: 1,
+                enablejsapi: 1,
+                origin: window.location.origin
+            },
+            events: {
+                onReady: function(e) {
+                    e.target.playVideo();
                 }
-            });
-        } else if (char === ' ') {
-            span.innerHTML = '&nbsp;';
+            }
+        });
+    }
+
+    function reproducirQuijorna(num, event) {
+        if (event) event.stopPropagation();
+        const facade = document.getElementById('facade-quijorna-' + num);
+        const wrapper = document.getElementById('wrapper-quijorna-' + num);
+        if (!facade || !wrapper) return;
+
+        facade.style.display = 'none';
+        wrapper.style.display = 'block';
+
+        if (window.YT && window.YT.Player) {
+            crearReproductorQuijorna(num);
         } else {
-            span.textContent = char;
+            ytPendientes[num] = true;
         }
-        h1.appendChild(span);
     }
 
-    const spansLetras = Array.from(h1.querySelectorAll('span')).filter(s => s.id !== 'simbolo-d-himno');
+    function pantallaCompletaQuijorna(num, event) {
+        if (event) event.stopPropagation();
+        const facade = document.getElementById('facade-quijorna-' + num);
+        const wrapper = document.getElementById('wrapper-quijorna-' + num);
+        if (!wrapper) return;
 
-    setTimeout(() => {
-        const rectCabecera = cabecera.getBoundingClientRect();
-        const rectLogo = logo.getBoundingClientRect();
-
-        const startX = (rectLogo.left - rectCabecera.left) + (rectLogo.width / 2);
-        const endX = rectCabecera.width + 120;
-        const totalDistance = endX - startX;
-
-        const duracionVuelo = 5000; 
-        cabecera.style.setProperty('--bullet-start', `${startX}px`);
-        cabecera.style.setProperty('--bullet-distance', `${totalDistance}px`);
-
-        const bala = document.createElement('div');
-        bala.className = 'bala-negra';
-        cabecera.appendChild(bala);
-        
-        void bala.offsetWidth;
-        bala.classList.add('disparando');
-
-        const datosLetras = spansLetras.map(span => {
-            const rect = span.getBoundingClientRect();
-            const centroX = (rect.left - rectCabecera.left) + (rect.width / 2);
-            const randomX = (Math.random() - 0.5) * 280;
-            const randomY = -60 - Math.random() * 140; 
-            const randomRot = (Math.random() - 0.5) * 900; 
-            return {
-                el: span,
-                centroX: centroX,
-                golpeada: false,
-                transformFinal: `translate3d(${randomX}px, ${randomY}px, 0) rotate(${randomRot}deg)`
-            };
-        });
-
-        let startTime = null;
-        let letrasGolpeadasCount = 0;
-
-        function actualizarColision(timestamp) {
-            if (!startTime) startTime = timestamp;
-            const elapsed = timestamp - startTime;
-            const progress = Math.min(elapsed / duracionVuelo, 1);
-            
-            const posXActual = startX + (totalDistance * progress) + 32;
-
-            for (let i = 0; i < datosLetras.length; i++) {
-                const item = datosLetras[i];
-                if (!item.golpeada && posXActual >= item.centroX) {
-                    item.golpeada = true;
-                    letrasGolpeadasCount++;
-                    item.el.style.transform = item.transformFinal;
-                    item.el.style.opacity = '0';
-                }
-            }
-
-            if (progress < 1 && letrasGolpeadasCount < datosLetras.length) {
-                animationFrameId = requestAnimationFrame(actualizarColision);
-            }
+        if (facade && facade.style.display !== 'none') {
+            reproducirQuijorna(num);
         }
 
-        animationFrameId = requestAnimationFrame(actualizarColision);
+        const iframe = wrapper.querySelector('iframe');
+        const target = iframe || wrapper;
+        const reqFs = target.requestFullscreen || target.webkitRequestFullscreen || target.mozRequestFullScreen || target.msRequestFullscreen;
+
+        if (reqFs) {
+            try {
+                const promise = reqFs.call(target);
+                if (promise && typeof promise.catch === 'function') {
+                    promise.catch(() => {
+                        wrapper.classList.add('expanded-fallback');
+                    });
+                }
+            } catch (e) {
+                wrapper.classList.add('expanded-fallback');
+            }
+        } else {
+            wrapper.classList.add('expanded-fallback');
+        }
+    }
+
+    function cerrarAmpliadoQuijorna(num, event) {
+        if (event) event.stopPropagation();
+        const wrapper = document.getElementById('wrapper-quijorna-' + num);
+        if (wrapper) {
+            wrapper.classList.remove('expanded-fallback');
+        }
+    }
+
+    // ACORDEONES CON ROTACIÓN DE ICONO + / −
+    function toggleSection(id, triggerEl) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const isOpen = el.style.display === "block";
+        el.style.display = isOpen ? "none" : "block";
+        if (triggerEl) {
+            const icon = triggerEl.querySelector('.accordion-icon');
+            if (icon) icon.textContent = isOpen ? '+' : '−';
+        }
+    }
+
+    // AUDIO DE CABECERA AL PULSAR LA PRIMERA LETRA ("D")
+    let audioCabecera = null;
+    let botonAudioD = null;
+
+    function reproducirSonidoCabecera() {
+        if (!audioCabecera) {
+            audioCabecera = new Audio('sonido.mp3');
+            audioCabecera.preload = 'auto';
+            audioCabecera.addEventListener('ended', () => {
+                if (botonAudioD) botonAudioD.classList.remove('reproduciendo');
+            });
+            audioCabecera.addEventListener('pause', () => {
+                if (botonAudioD) botonAudioD.classList.remove('reproduciendo');
+            });
+        }
+
+        if (!audioCabecera.paused) {
+            audioCabecera.pause();
+            audioCabecera.currentTime = 0;
+            if (botonAudioD) botonAudioD.classList.remove('reproduciendo');
+            return;
+        }
+
+        audioCabecera.currentTime = 0;
+        const promesa = audioCabecera.play();
+        if (promesa !== undefined) {
+            promesa.then(() => {
+                if (botonAudioD) botonAudioD.classList.add('reproduciendo');
+            }).catch(() => {
+                if (botonAudioD) botonAudioD.classList.remove('reproduciendo');
+            });
+        }
+    }
+
+    // MOTOR OPTIMIZADO DE LA ANIMACIÓN DE CABECERA + CAZA + FIRMA
+    window.addEventListener('load', () => {
+        const header = document.getElementById('zona-cabecera');
+        const h1 = document.getElementById('titulo-principal');
+        const lema = document.getElementById('lema-emergente');
+        const logo = document.getElementById('logo-principal');
+        const caza = document.getElementById('caza-republicano');
+        const firma = document.getElementById('firma-autor-cabecera');
+        
+        const texto = h1.innerText;
+        h1.innerHTML = ''; 
+        const letras = [];
+
+        const simboloAudioSVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>`;
+
+        texto.split('').forEach((char, idx) => {
+            const span = document.createElement('span');
+            if (idx === 0) {
+                span.innerHTML = simboloAudioSVG;
+                span.classList.add('letra-simbolo-audio');
+                span.setAttribute('role', 'button');
+                span.setAttribute('tabindex', '0');
+                span.setAttribute('aria-label', 'Reproducir sonido');
+                span.setAttribute('title', 'Pulsar para escuchar');
+                span.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    reproducirSonidoCabecera();
+                });
+                span.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        reproducirSonidoCabecera();
+                    }
+                });
+                botonAudioD = span;
+            } else {
+                span.innerHTML = char === ' ' ? '&nbsp;' : char;
+            }
+            h1.appendChild(span);
+            letras.push(span);
+        });
 
         setTimeout(() => {
-            lema.classList.add('visible');
+            const headerRect = header.getBoundingClientRect();
+            const logoRect = logo.getBoundingClientRect();
+            const inicioBalaX = (logoRect.left - headerRect.left) + (logoRect.width / 2);
+            const distanciaRecorrido = headerRect.width + 100 - inicioBalaX;
+            const duracionTotalMs = 5000; 
+
+            header.style.setProperty('--bullet-start', inicioBalaX + 'px');
+            header.style.setProperty('--bullet-distance', distanciaRecorrido + 'px');
+
+            const datosLetras = letras.map((span, idx) => {
+                const rect = span.getBoundingClientRect();
+                const centroX = (rect.left - headerRect.left) + (rect.width / 2);
+                const avance = centroX - inicioBalaX;
+                const tiempoImpacto = Math.max(0, (avance / distanciaRecorrido) * duracionTotalMs);
+                return { span, tiempoImpacto, golpeada: false, esPrimera: idx === 0 };
+            });
 
             if (caza) {
-                const startPlaneX = (rectLogo.right - rectCabecera.left) - 4;
-                const endPlaneX = rectCabecera.width + 180;
-                cabecera.style.setProperty('--plane-start-x', `${startPlaneX}px`);
-                cabecera.style.setProperty('--plane-end-x', `${endPlaneX}px`);
-
-                caza.classList.remove('volando');
-                void caza.offsetWidth;
+                const cazaWidth = caza.getBoundingClientRect().width || 110;
+                const inicioCazaX = Math.max(0, (logoRect.right - headerRect.left) - cazaWidth * 0.45);
+                const finCazaX = headerRect.width + cazaWidth + 40;
+                header.style.setProperty('--plane-start-x', inicioCazaX + 'px');
+                header.style.setProperty('--plane-end-x', finCazaX + 'px');
                 caza.classList.add('volando');
             }
 
-            setTimeout(() => {
-                lema.classList.remove('visible');
+            const bala = document.createElement('div');
+            bala.classList.add('bala-negra');
+            header.appendChild(bala);
+            void bala.offsetWidth; 
+            bala.classList.add('disparando');
 
-                setTimeout(() => {
-                    datosLetras.forEach((item, index) => {
-                        setTimeout(() => {
-                            item.el.style.transition = 'transform 0.5s cubic-bezier(0.2, 1, 0.3, 1), opacity 0.4s ease';
-                            item.el.style.transform = 'translate3d(0, 0, 0) rotate(0deg)';
-                            item.el.style.opacity = '1';
-                        }, index * 20);
-                    });
+            const startTime = performance.now();
+            let letrasRestantes = datosLetras.length;
 
-                    if (firma) {
-                        setTimeout(() => {
-                            firma.classList.add('visible');
-                            setTimeout(() => {
-                                firma.classList.remove('visible');
-                            }, 30000);
-                        }, datosLetras.length * 20 + 250);
+            function checkImpactos(now) {
+                const elapsed = now - startTime;
+                for (let i = 0; i < datosLetras.length; i++) {
+                    const item = datosLetras[i];
+                    if (!item.golpeada && elapsed >= item.tiempoImpacto) {
+                        item.golpeada = true;
+                        letrasRestantes--;
+                        if (!item.esPrimera) {
+                            item.span.style.transform = 'translate3d(0, 12px, 0) rotateX(90deg) scaleY(0.1)';
+                            item.span.style.opacity = '0';
+                        }
                     }
-                }, 400); 
+                }
 
-            }, 3500); 
+                if (letrasRestantes > 0 && elapsed < duracionTotalMs + 200) {
+                    requestAnimationFrame(checkImpactos);
+                } else {
+                    setTimeout(() => {
+                        lema.classList.add('visible');
+                        if (firma) firma.classList.add('visible');
+                        setTimeout(() => {
+                            if (firma) firma.classList.remove('visible');
+                        }, 30000);
+                    }, 350);
+                }
+            }
+            requestAnimationFrame(checkImpactos);
+
+            setTimeout(() => {
+                if (bala.parentNode) bala.remove();
+            }, duracionTotalMs + 300);
+
+        }, 300);
+    });
+
+    // CONTROL DE LA CITA DE MARK TWAIN EN GEOPOLÍTICA
+    let quoteAnimRunning = false;
+    let quoteTimers = [];
+
+    function clearQuoteTimers() {
+        quoteTimers.forEach(id => clearTimeout(id));
+        quoteTimers = [];
+    }
+
+    function initQuoteAnimation() {
+        const quoteEl = document.getElementById('cita-twain');
+        if (!quoteEl || quoteAnimRunning) return;
+        quoteAnimRunning = true;
+        clearQuoteTimers();
+
+        const rawText = quoteEl.getAttribute('data-text') || quoteEl.innerText.trim();
+        quoteEl.setAttribute('data-text', rawText);
+        quoteEl.innerHTML = ''; 
+
+        const letterSpans = [];
+        const words = rawText.split(' ');
+        words.forEach((word, wIndex) => {
+            const wordSpan = document.createElement('span');
+            wordSpan.style.display = 'inline-block';
+            wordSpan.style.whiteSpace = 'nowrap';
+            
+            word.split('').forEach(char => {
+                const lSpan = document.createElement('span');
+                lSpan.textContent = char;
+                lSpan.className = 'quote-letter';
+                wordSpan.appendChild(lSpan);
+                letterSpans.push(lSpan);
+            });
+            quoteEl.appendChild(wordSpan);
+            if (wIndex < words.length - 1) quoteEl.appendChild(document.createTextNode(' '));
+        });
+
+        const t1 = setTimeout(() => {
+            letterSpans.forEach((span, idx) => {
+                const tDrop = setTimeout(() => {
+                    span.classList.add('is-red');
+                    const tFall = setTimeout(() => { span.classList.add('falling'); }, 350);
+                    quoteTimers.push(tFall);
+                }, idx * 80); 
+                quoteTimers.push(tDrop);
+            });
+
+            const totalAnimTime = (letterSpans.length * 80) + 1800;
+
+            const tReconstruct = setTimeout(() => {
+                quoteEl.style.opacity = '0';
+                quoteEl.style.transition = 'opacity 0.6s ease';
+                
+                const tClean = setTimeout(() => {
+                    quoteEl.innerHTML = rawText; 
+                    quoteEl.style.opacity = '1';
+                    quoteAnimRunning = false; 
+                }, 600);
+                quoteTimers.push(tClean);
+            }, totalAnimTime);
+            quoteTimers.push(tReconstruct);
 
         }, 1200);
-
-        setTimeout(() => {
-            if (bala.parentNode) bala.remove();
-            if (animationFrameId) cancelAnimationFrame(animationFrameId);
-        }, duracionVuelo + 100);
-
-    }, 1000); 
-}
-
-// --- ANIMACIÓN DE CITA DE MARK TWAIN (GEOPOLÍTICA) ---
-let quoteTimeoutId = null;
-
-function iniciarSecuenciaCita() {
-    if (quoteTimeoutId) clearTimeout(quoteTimeoutId);
-
-    const contenedorGeopolitica = document.getElementById('geopolitica');
-    contenedorGeopolitica.innerHTML = '';
-
-    const textoCita = '"La historia no se repite pero rima."';
-    const h3 = document.createElement('h3');
-    h3.id = 'cita-twain';
-    contenedorGeopolitica.appendChild(h3);
-
-    const spansLetras = [];
-    for (let i = 0; i < textoCita.length; i++) {
-        const char = textoCita[i];
-        const span = document.createElement('span');
-        span.className = 'quote-letter';
-        span.innerHTML = (char === ' ') ? '&nbsp;' : char;
-        h3.appendChild(span);
-        spansLetras.push(span);
+        quoteTimers.push(t1);
     }
 
-    let indicesPendientes = spansLetras.map((_, index) => index);
+    function openTab(tabName) {
+        const contents = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < contents.length; i++) contents[i].classList.remove("active");
+        
+        const buttons = document.querySelectorAll("nav button");
+        buttons.forEach(btn => btn.classList.remove("active"));
+        
+        const activeTab = document.getElementById(tabName);
+        if (activeTab) activeTab.classList.add("active");
 
-    function tirarSiguienteLetra() {
-        if (!document.getElementById('geopolitica').classList.contains('active')) return;
-        if (indicesPendientes.length === 0) return;
+        const activeBtn = document.querySelector(`nav button[data-tab="${tabName}"]`);
+        if (activeBtn) activeBtn.classList.add("active");
 
-        const posicionAleatoria = Math.floor(Math.random() * indicesPendientes.length);
-        const indiceElegido = indicesPendientes[posicionAleatoria];
-        indicesPendientes.splice(posicionAleatoria, 1);
-
-        const letraActual = spansLetras[indiceElegido];
-
-        letraActual.classList.add('is-red');
-
-        setTimeout(() => {
-            if (document.getElementById('geopolitica').classList.contains('active')) {
-                letraActual.classList.add('falling');
-            }
-        }, 300);
-
-        quoteTimeoutId = setTimeout(tirarSiguienteLetra, 500);
+        if (tabName === 'geopolitica') {
+            const geoTab = document.getElementById('geopolitica');
+            geoTab.innerHTML = `
+                <div class="video-card" style="overflow: visible; border-bottom: none; padding-bottom: 0;">
+                    <h3 id="cita-twain">"La historia no se repite pero rima." — Mark Twain</h3>
+                </div>
+            `;
+            quoteAnimRunning = false;
+            clearQuoteTimers();
+            initQuoteAnimation();
+        } else {
+            quoteAnimRunning = false;
+            clearQuoteTimers();
+        }
     }
-
-    quoteTimeoutId = setTimeout(tirarSiguienteLetra, 2000);
-}
-
-// --- NAVEGACIÓN DE PESTAÑAS ---
-function openTab(tabName) {
-    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-    document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
-
-    document.querySelectorAll('video').forEach(v => v.pause());
-    if (ytQuijorna1 && typeof ytQuijorna1.pauseVideo === 'function') ytQuijorna1.pauseVideo();
-    if (ytQuijorna2 && typeof ytQuijorna2.pauseVideo === 'function') ytQuijorna2.pauseVideo();
-
-    const targetTab = document.getElementById(tabName);
-    if (targetTab) targetTab.classList.add('active');
-
-    const activeBtn = document.querySelector(`nav button[data-tab="${tabName}"]`);
-    if (activeBtn) activeBtn.classList.add('active');
-
-    if (tabName === 'geopolitica') {
-        iniciarSecuenciaCita();
-    } else {
-        if (quoteTimeoutId) clearTimeout(quoteTimeoutId);
-    }
-}
-
-// --- DESPLEGABLES (ACORDEÓN) ---
-function toggleSection(contentId, triggerElement) {
-    const content = document.getElementById(contentId);
-    const icon = triggerElement.querySelector('.accordion-icon');
     
-    if (content.style.display === "none" || content.style.display === "") {
-        content.style.display = "block";
-        if (icon) icon.textContent = "−";
-    } else {
-        content.style.display = "none";
-        if (icon) icon.textContent = "+";
-        content.querySelectorAll('video').forEach(v => v.pause());
-        if (contentId === 'quijorna-content' || contentId === 'ruta-bunquer-content' || contentId === 'guerra-civil-content' || contentId === 'sigloXX-content') {
-            if (ytQuijorna1 && typeof ytQuijorna1.pauseVideo === 'function') ytQuijorna1.pauseVideo();
-            if (ytQuijorna2 && typeof ytQuijorna2.pauseVideo === 'function') ytQuijorna2.pauseVideo();
+    document.getElementById("defaultOpen").click();
+    
+    const modal = document.getElementById('modal-foto');
+    const modalImg = document.getElementById('foto-ampliada');
+    document.querySelectorAll('.bio-photo, .img-seccion, .press-figure img, .social-capture-frame img').forEach(img => {
+        if (!img.classList.contains('no-modal')) {
+            img.addEventListener('click', function() { 
+                modal.style.display = "flex"; 
+                modalImg.src = this.src; 
+                modalImg.alt = this.alt || "Imagen ampliada";
+            });
         }
+    });
+
+    function cerrarModalFoto() {
+        modal.style.display = "none";
     }
-}
-
-// --- VISOR DE IMÁGENES (MODAL LIGHTBOX) ---
-const modalFoto = document.getElementById('modal-foto');
-const fotoAmpliada = document.getElementById('foto-ampliada');
-
-function cerrarModalFoto() {
-    modalFoto.style.display = 'none';
-    fotoAmpliada.src = '';
-    document.body.style.overflow = '';
-}
-
-document.addEventListener('click', (e) => {
-    if (e.target.tagName === 'IMG' && 
-        !e.target.classList.contains('header-logo') && 
-        !e.target.classList.contains('caza-vuelo') &&
-        !e.target.classList.contains('no-modal') &&
-        e.target.id !== 'foto-ampliada') {
-        fotoAmpliada.src = e.target.src;
-        fotoAmpliada.alt = e.target.alt || 'Imagen ampliada';
-        modalFoto.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-    }
-});
-
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        if (modalFoto.style.display === 'flex') {
-            cerrarModalFoto();
-        }
-        const evauModal = document.getElementById('evau-fullscreen-modal');
-        if (evauModal && evauModal.classList.contains('open')) {
-            cerrarModalEvau();
-        }
-    }
-});
-
-// --- INICIALIZACIÓN ---
-window.addEventListener('DOMContentLoaded', () => {
-    const defaultBtn = document.getElementById("defaultOpen");
-    if (defaultBtn) defaultBtn.click();
-    activarAnimacionTitulo();
-});
 </script>
-
 </body>
 </html>
