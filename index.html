@@ -1624,12 +1624,12 @@
                 <span class="news-card-readmore"><span class="dash"></span> Leer artículo completo</span>
             </article>
 
-            <!-- ARTÍCULO 2 EN PORTADA -->
+            <!-- ARTÍCULO 2 EN PORTADA (IMAGEN: contreras.jpg) -->
             <article class="news-card" role="button" tabindex="0" onclick="abrirArticuloHistoria('art-canton-2')" onkeydown="if(event.key==='Enter'||event.key===' ')abrirArticuloHistoria('art-canton-2')">
                 <span class="news-card-topic">Cantón de Cartagena · La Insurrección de julio de 1873</span>
                 <h3 class="news-card-title">Madrugada del 12 de julio de 1873: un cañonazo en el Castillo de Galeras y una toma sin sangre</h3>
                 <div class="news-card-media">
-                    <img src="contreras.jpg" alt="Retrato del General Juan Contreras y San Román en Le Monde Illustré" class="no-modal" loading="lazy">
+                    <img src="contreras.jpg" alt="Retrato del General Juan Contreras y San Román" class="no-modal" loading="lazy">
                 </div>
                 <div class="news-card-byline">JOSÉ MARÍA JOVER RUBIO | Madrid</div>
                 <p class="news-card-summary">
@@ -1666,12 +1666,12 @@
                 <span class="news-card-readmore"><span class="dash"></span> Leer artículo completo</span>
             </article>
 
-            <!-- ARTÍCULO 5 EN PORTADA -->
+            <!-- ARTÍCULO 5 EN PORTADA (IMAGEN: duro_cantonal.jpg) -->
             <article class="news-card" role="button" tabindex="0" onclick="abrirArticuloHistoria('art-canton-5')" onkeydown="if(event.key==='Enter'||event.key===' ')abrirArticuloHistoria('art-canton-5')">
                 <span class="news-card-topic">Cantón de Cartagena · Vida Cotidiana y Economía de Guerra</span>
-                <h3 class="news-card-title">Democracia militar, mujeres armadas y los duros de 5 y 2,5 pesetas: así funcionó el Estado cantonal</h3>
+                <h3 class="news-card-title">Democracia militar, mujeres armadas y las monedas cantonales: así funcionó el Estado cantonal</h3>
                 <div class="news-card-media">
-                    <img src="duro_cantonal.jpg" alt="Moneda cantonal de 5 pesetas acuñada en Cartagena en septiembre de 1873" class="no-modal" loading="lazy">
+                    <img src="duro_cantonal.jpg" alt="Moneda cantonal acuñada en Cartagena en septiembre de 1873" class="no-modal" loading="lazy">
                 </div>
                 <div class="news-card-byline">JOSÉ MARÍA JOVER RUBIO | Madrid</div>
                 <p class="news-card-summary">
@@ -1887,7 +1887,7 @@
                 <span class="news-reader-counter">Cantón de Cartagena · 5 de 6</span>
             </div>
             <span class="press-kicker">Cantón de Cartagena · Vida Cotidiana y Economía de Guerra</span>
-            <h3 class="press-headline">Democracia militar, mujeres armadas y los duros de 5 y 2,5 pesetas: así funcionó el Estado cantonal</h3>
+            <h3 class="press-headline">Democracia militar, mujeres armadas y las monedas cantonales: así funcionó el Estado cantonal</h3>
             <p class="press-standfirst">
                 Desmentida por el corresponsal de <em>The Times</em> la leyenda de una «Comuna comunista», Cartagena organizó elecciones vecinales, acuñó moneda propia en Santa Lucía y sostuvo una compleja convivencia entre secularización, propiedad y auxilio humanitario.
             </p>
@@ -2544,513 +2544,506 @@ let onlyWrong = false;
 
 function updateStats(){
   const keys = Object.keys(answers);
-  const hits = keys.filter(k => answers[k] === Q[k].a).length;
-  const fails = keys.length - hits;
-  scoreEl.textContent = `Respondidas: ${keys.length} / ${Q.length} · Aciertos: ${hits}`;
-  gradeEl.textContent = keys.length ? `Nota actual: ${((hits / keys.length)*10).toFixed(2)} / 10` : 'Nota: — / 10';
-  wrongBtn.textContent = `Repasar falladas (${fails})`;
+  let ok = 0, wrong = 0;
+  keys.forEach(k => { if(answers[k] === Q[k].a) ok++; else wrong++; });
+  scoreEl.textContent = `Respondidas: ${keys.length} / ${Q.length} · Aciertos: ${ok}`;
+  gradeEl.textContent = keys.length ? `Nota: ${((ok/keys.length)*10).toFixed(2)} / 10` : 'Nota: — / 10';
+  wrongBtn.textContent = `Repasar falladas (${wrong})`;
 }
 
-function render(){
-  const bVal = document.getElementById('blockFilter').value;
-  const tVal = document.getElementById('typeFilter').value;
+function renderQuiz(){
+  const bf = document.getElementById('blockFilter').value;
+  const tf = document.getElementById('typeFilter').value;
   listEl.innerHTML = '';
   order.forEach(idx => {
     const item = Q[idx];
-    if(bVal !== 'all' && item.b !== bVal) return;
-    if(tVal !== 'all' && item.t !== tVal) return;
+    if(bf !== 'all' && item.b !== bf) return;
+    if(tf !== 'all' && item.t !== tf) return;
     if(onlyWrong && (answers[idx] === undefined || answers[idx] === item.a)) return;
     const card = document.createElement('div');
     card.className = 'q-card';
-    const meta = document.createElement('div');
-    meta.className = 'q-meta';
-    meta.textContent = `${item.b === 'B1' ? 'Bloque I' : item.b === 'B2' ? 'Bloque II' : 'Bloque III'} · ${item.t === 'MC' ? 'Tipo Test' : 'Verdadero / Falso'}`;
-    const qText = document.createElement('div');
-    qText.className = 'q-text';
-    qText.textContent = item.q;
-    const opts = document.createElement('div');
-    opts.className = 'opts';
-    const exp = document.createElement('div');
-    exp.className = 'exp';
-    exp.textContent = item.e;
-    item.o.forEach((optLabel, oIdx) => {
-      const btn = document.createElement('button');
-      btn.className = 'opt';
-      btn.textContent = item.t === 'MC' ? `${String.fromCharCode(65+oIdx)}) ${optLabel}` : optLabel;
-      if(answers[idx] !== undefined){
-        btn.disabled = true;
-        if(oIdx === item.a) btn.classList.add('correct');
-        else if(oIdx === answers[idx]) btn.classList.add('wrong');
+    const userAns = answers[idx];
+    const letters = ['A','B','C','D'];
+    const optsHtml = item.o.map((opt,oi) => {
+      let cls = 'opt';
+      if(userAns !== undefined){
+        if(oi === item.a) cls += ' correct';
+        else if(oi === userAns) cls += ' wrong';
       }
-      btn.onclick = () => {
-        answers[idx] = oIdx;
-        updateStats();
-        render();
-      };
-      opts.appendChild(btn);
-    });
-    if(answers[idx] !== undefined) exp.style.display = 'block';
-    card.append(meta, qText, opts, exp);
+      const prefix = item.t === 'MC' ? `${letters[oi]}. ` : '';
+      return `<button class="${cls}" onclick="pick(${idx},${oi})">${prefix}${opt}</button>`;
+    }).join('');
+    card.innerHTML = `<div class="q-meta">${item.b} · ${item.t==='MC'?'Tipo Test':'Verdadero / Falso'}</div><div class="q-text">${item.q}</div><div class="opts">${optsHtml}</div><div class="exp" style="display:${userAns!==undefined?'block':'none'}">${item.e}</div>`;
     listEl.appendChild(card);
   });
+  updateStats();
 }
 
-document.getElementById('blockFilter').onchange = render;
-document.getElementById('typeFilter').onchange = render;
-wrongBtn.onclick = () => { onlyWrong = !onlyWrong; wrongBtn.style.background = onlyWrong ? '#141414' : '#fff'; wrongBtn.style.color = onlyWrong ? '#fff' : '#141414'; render(); };
-document.getElementById('shuffleBtn').onclick = () => { order.sort(() => Math.random() - 0.5); render(); };
-document.getElementById('resetBtn').onclick = () => { answers = {}; onlyWrong = false; wrongBtn.style.background='#fff'; wrongBtn.style.color='#141414'; order = Q.map((_,i)=>i); updateStats(); render(); };
-updateStats();
-render();
+window.pick = function(idx, oi){
+  answers[idx] = oi;
+  renderQuiz();
+};
+
+document.getElementById('blockFilter').onchange = renderQuiz;
+document.getElementById('typeFilter').onchange = renderQuiz;
+wrongBtn.onclick = () => { onlyWrong = !onlyWrong; wrongBtn.style.background = onlyWrong ? '#222' : '#fff'; wrongBtn.style.color = onlyWrong ? '#fff' : '#000'; renderQuiz(); };
+document.getElementById('shuffleBtn').onclick = () => { order.sort(()=>Math.random()-0.5); renderQuiz(); };
+document.getElementById('resetBtn').onclick = () => { answers = {}; onlyWrong = false; wrongBtn.style.background = '#fff'; wrongBtn.style.color = '#000'; order = Q.map((_,i)=>i); renderQuiz(); };
+renderQuiz();
 </script>
 </body>
 </html>
 </template>
 
 <footer>
-    &copy; 2026 De Historias y Guerras — José María Jover Rubio. Todos los derechos reservados.
+    <p>&copy; 2026 De Historias y Guerras — Todos los derechos reservados.</p>
 </footer>
 
 <script>
-    // FUNCIONES PARA PORTADA DE PERIÓDICO EN DEHISTORIA
-    function abrirArticuloHistoria(articleId) {
-        const portada = document.getElementById('articles-portada');
-        if (portada) portada.style.display = 'none';
+    /* =====================================================================
+       1. ANIMACIÓN DE CABECERA (BALA, CAZA, LEMA, FIRMA Y BOTÓN DE SONIDO)
+       ===================================================================== */
+    (function inicializarCabecera() {
+        const titulo = document.getElementById('titulo-principal');
+        const textoOriginal = titulo ? titulo.innerText.trim() : '';
+        if (!titulo || !textoOriginal) return;
 
-        document.querySelectorAll('#dehistoria .news-reader').forEach(art => {
-            art.classList.remove('open');
-        });
+        titulo.innerHTML = '';
 
-        const target = document.getElementById(articleId);
-        if (target) {
-            target.classList.add('open');
-            const headerEl = document.querySelector('#dehistoria .newspaper-section-header');
-            if (headerEl) {
-                headerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            } else {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        }
-    }
-
-    function volverPortadaHistoria() {
-        document.querySelectorAll('#dehistoria .news-reader').forEach(art => {
-            art.classList.remove('open');
-        });
-        const portada = document.getElementById('articles-portada');
-        if (portada) portada.style.display = 'flex';
-
-        const headerEl = document.querySelector('#dehistoria .newspaper-section-header');
-        if (headerEl) {
-            headerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    }
-
-    // FUNCIONES MODAL PANTALLA COMPLETA PARA EVAU
-    function abrirModalEvau(templateId, titulo) {
-        const modal = document.getElementById('evau-fullscreen-modal');
-        const iframe = document.getElementById('evau-modal-iframe');
-        const titleEl = document.getElementById('evau-modal-title');
-        const tpl = document.getElementById(templateId);
-        if (!modal || !iframe || !tpl) return;
-
-        titleEl.textContent = titulo;
-        iframe.srcdoc = tpl.innerHTML;
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function cerrarModalEvau() {
-        const modal = document.getElementById('evau-fullscreen-modal');
-        const iframe = document.getElementById('evau-modal-iframe');
-        if (document.fullscreenElement && document.exitFullscreen) {
-            document.exitFullscreen().catch(() => {});
-        }
-        if (modal) modal.classList.remove('open');
-        if (iframe) iframe.srcdoc = '';
-        document.body.style.overflow = '';
-    }
-
-    function pantallaCompletaModalEvau() {
-        const modal = document.getElementById('evau-fullscreen-modal');
-        if (!modal) return;
-        const reqFs = modal.requestFullscreen || modal.webkitRequestFullscreen || modal.msRequestFullscreen;
-        if (reqFs) {
-            reqFs.call(modal).catch(() => {});
-        }
-    }
-
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            cerrarModalFoto();
-            cerrarModalEvau();
-        }
-    });
-
-    // VÍDEOS DE QUIJORNA CON API OFICIAL DE YOUTUBE + PORTADA Y BOTÓN DE PLAY
-    const QUIJORNA_VIDEOS = {
-        1: 'Q-x-yM35lSU',
-        2: 'nV0G69hO3dI'
-    };
-    const ytPlayers = {};
-    const ytPendientes = {};
-
-    function onYouTubeIframeAPIReady() {
-        Object.keys(ytPendientes).forEach(num => {
-            if (ytPendientes[num]) {
-                ytPendientes[num] = false;
-                crearReproductorQuijorna(Number(num));
-            }
-        });
-    }
-
-    function crearReproductorQuijorna(num) {
-        if (ytPlayers[num]) return;
-        ytPlayers[num] = new YT.Player('yt-quijorna-' + num, {
-            videoId: QUIJORNA_VIDEOS[num],
-            playerVars: {
-                autoplay: 1,
-                playsinline: 1,
-                rel: 0,
-                modestbranding: 1,
-                enablejsapi: 1,
-                origin: window.location.origin
-            },
-            events: {
-                onReady: function(e) {
-                    e.target.playVideo();
-                }
-            }
-        });
-    }
-
-    function reproducirQuijorna(num, event) {
-        if (event) event.stopPropagation();
-        const facade = document.getElementById('facade-quijorna-' + num);
-        const wrapper = document.getElementById('wrapper-quijorna-' + num);
-        if (!facade || !wrapper) return;
-
-        facade.style.display = 'none';
-        wrapper.style.display = 'block';
-
-        if (window.YT && window.YT.Player) {
-            crearReproductorQuijorna(num);
-        } else {
-            ytPendientes[num] = true;
-        }
-    }
-
-    function pantallaCompletaQuijorna(num, event) {
-        if (event) event.stopPropagation();
-        const facade = document.getElementById('facade-quijorna-' + num);
-        const wrapper = document.getElementById('wrapper-quijorna-' + num);
-        if (!wrapper) return;
-
-        if (facade && facade.style.display !== 'none') {
-            reproducirQuijorna(num);
-        }
-
-        const iframe = wrapper.querySelector('iframe');
-        const target = iframe || wrapper;
-        const reqFs = target.requestFullscreen || target.webkitRequestFullscreen || target.mozRequestFullScreen || target.msRequestFullscreen;
-
-        if (reqFs) {
-            try {
-                const promise = reqFs.call(target);
-                if (promise && typeof promise.catch === 'function') {
-                    promise.catch(() => {
-                        wrapper.classList.add('expanded-fallback');
-                    });
-                }
-            } catch (e) {
-                wrapper.classList.add('expanded-fallback');
-            }
-        } else {
-            wrapper.classList.add('expanded-fallback');
-        }
-    }
-
-    function cerrarAmpliadoQuijorna(num, event) {
-        if (event) event.stopPropagation();
-        const wrapper = document.getElementById('wrapper-quijorna-' + num);
-        if (wrapper) {
-            wrapper.classList.remove('expanded-fallback');
-        }
-    }
-
-    // ACORDEONES CON ROTACIÓN DE ICONO + / −
-    function toggleSection(id, triggerEl) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const isOpen = el.style.display === "block";
-        el.style.display = isOpen ? "none" : "block";
-        if (triggerEl) {
-            const icon = triggerEl.querySelector('.accordion-icon');
-            if (icon) icon.textContent = isOpen ? '+' : '−';
-        }
-    }
-
-    // AUDIO DE CABECERA AL PULSAR LA PRIMERA LETRA ("D")
-    let audioCabecera = null;
-    let botonAudioD = null;
-
-    function reproducirSonidoCabecera() {
-        if (!audioCabecera) {
-            audioCabecera = new Audio('sonido.mp3');
-            audioCabecera.preload = 'auto';
-            audioCabecera.addEventListener('ended', () => {
-                if (botonAudioD) botonAudioD.classList.remove('reproduciendo');
-            });
-            audioCabecera.addEventListener('pause', () => {
-                if (botonAudioD) botonAudioD.classList.remove('reproduciendo');
-            });
-        }
-
-        if (!audioCabecera.paused) {
-            audioCabecera.pause();
-            audioCabecera.currentTime = 0;
-            if (botonAudioD) botonAudioD.classList.remove('reproduciendo');
-            return;
-        }
-
-        audioCabecera.currentTime = 0;
-        const promesa = audioCabecera.play();
-        if (promesa !== undefined) {
-            promesa.then(() => {
-                if (botonAudioD) botonAudioD.classList.add('reproduciendo');
-            }).catch(() => {
-                if (botonAudioD) botonAudioD.classList.remove('reproduciendo');
-            });
-        }
-    }
-
-    // MOTOR OPTIMIZADO DE LA ANIMACIÓN DE CABECERA + CAZA + FIRMA
-    window.addEventListener('load', () => {
-        const header = document.getElementById('zona-cabecera');
-        const h1 = document.getElementById('titulo-principal');
-        const lema = document.getElementById('lema-emergente');
-        const logo = document.getElementById('logo-principal');
-        const caza = document.getElementById('caza-republicano');
-        const firma = document.getElementById('firma-autor-cabecera');
-        
-        const texto = h1.innerText;
-        h1.innerHTML = ''; 
         const letras = [];
-
-        const simboloAudioSVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>`;
-
-        texto.split('').forEach((char, idx) => {
+        for (let i = 0; i < textoOriginal.length; i++) {
+            const char = textoOriginal[i];
             const span = document.createElement('span');
-            if (idx === 0) {
-                span.innerHTML = simboloAudioSVG;
+
+            if (i === 0 && char.toUpperCase() === 'D') {
+                span.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5,3 21,12 5,21"></polygon></svg>';
                 span.classList.add('letra-simbolo-audio');
                 span.setAttribute('role', 'button');
                 span.setAttribute('tabindex', '0');
-                span.setAttribute('aria-label', 'Reproducir sonido');
-                span.setAttribute('title', 'Pulsar para escuchar');
-                span.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    reproducirSonidoCabecera();
-                });
-                span.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        reproducirSonidoCabecera();
-                    }
-                });
-                botonAudioD = span;
+                span.setAttribute('aria-label', 'Reproducir o pausar sonido de avionetas');
+                span.title = 'Pulsa para reproducir o pausar sonido';
             } else {
                 span.innerHTML = char === ' ' ? '&nbsp;' : char;
             }
-            h1.appendChild(span);
+
+            titulo.appendChild(span);
             letras.push(span);
-        });
+        }
 
-        setTimeout(() => {
-            const headerRect = header.getBoundingClientRect();
-            const logoRect = logo.getBoundingClientRect();
-            const inicioBalaX = (logoRect.left - headerRect.left) + (logoRect.width / 2);
-            const distanciaRecorrido = headerRect.width + 100 - inicioBalaX;
-            const duracionTotalMs = 5000; 
+        const simboloAudio = letras[0];
+        let audioAvionetas = null;
+        let reproduciendoAudio = false;
 
-            header.style.setProperty('--bullet-start', inicioBalaX + 'px');
-            header.style.setProperty('--bullet-distance', distanciaRecorrido + 'px');
+        function asegurarAudio() {
+            if (!audioAvionetas) {
+                audioAvionetas = new Audio('sonido-avionetas.mp3');
+                audioAvionetas.preload = 'auto';
+                audioAvionetas.addEventListener('ended', function() {
+                    reproduciendoAudio = false;
+                    if (simboloAudio) simboloAudio.classList.remove('reproduciendo');
+                });
+            }
+        }
 
-            const datosLetras = letras.map((span, idx) => {
-                const rect = span.getBoundingClientRect();
-                const centroX = (rect.left - headerRect.left) + (rect.width / 2);
-                const avance = centroX - inicioBalaX;
-                const tiempoImpacto = Math.max(0, (avance / distanciaRecorrido) * duracionTotalMs);
-                return { span, tiempoImpacto, golpeada: false, esPrimera: idx === 0 };
+        function alternarSonidoCabecera(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            asegurarAudio();
+
+            if (!reproduciendoAudio) {
+                audioAvionetas.currentTime = 0;
+                const promesaPlay = audioAvionetas.play();
+                if (promesaPlay !== undefined) {
+                    promesaPlay.then(function() {
+                        reproduciendoAudio = true;
+                        simboloAudio.classList.add('reproduciendo');
+                    }).catch(function() {
+                        reproduciendoAudio = false;
+                    });
+                }
+            } else {
+                audioAvionetas.pause();
+                audioAvionetas.currentTime = 0;
+                reproduciendoAudio = false;
+                simboloAudio.classList.remove('reproduciendo');
+            }
+        }
+
+        if (simboloAudio) {
+            simboloAudio.addEventListener('click', alternarSonidoCabecera);
+            simboloAudio.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    alternarSonidoCabecera(e);
+                }
             });
+        }
+
+        let animacionCabeceraIniciada = false;
+
+        function ejecutarSecuenciaCabecera() {
+            if (animacionCabeceraIniciada) return;
+            animacionCabeceraIniciada = true;
+
+            const zona = document.getElementById('zona-cabecera');
+            const logo = document.getElementById('logo-principal');
+            const lema = document.getElementById('lema-emergente');
+            const caza = document.getElementById('caza-republicano');
+            const firma = document.getElementById('firma-autor-cabecera');
+
+            if (!zona || !logo || !lema) return;
+
+            const zonaRect = zona.getBoundingClientRect();
+            const logoRect = logo.getBoundingClientRect();
+            const posInicio = (logoRect.left - zonaRect.left) + (logoRect.width * 0.5);
+            const anchoTotal = zona.offsetWidth || window.innerWidth;
+            const distanciaVuelo = anchoTotal + 160;
+
+            zona.style.setProperty('--bullet-start', posInicio + 'px');
+            zona.style.setProperty('--bullet-distance', distanciaVuelo + 'px');
+            zona.style.setProperty('--plane-start-x', posInicio + 'px');
+            zona.style.setProperty('--plane-end-x', (anchoTotal + 180) + 'px');
 
             if (caza) {
-                const cazaWidth = caza.getBoundingClientRect().width || 110;
-                const inicioCazaX = Math.max(0, (logoRect.right - headerRect.left) - cazaWidth * 0.45);
-                const finCazaX = headerRect.width + cazaWidth + 40;
-                header.style.setProperty('--plane-start-x', inicioCazaX + 'px');
-                header.style.setProperty('--plane-end-x', finCazaX + 'px');
+                caza.classList.remove('volando');
+                void caza.offsetWidth;
                 caza.classList.add('volando');
             }
 
             const bala = document.createElement('div');
             bala.classList.add('bala-negra');
-            header.appendChild(bala);
-            void bala.offsetWidth; 
+            zona.appendChild(bala);
+            void bala.offsetWidth;
             bala.classList.add('disparando');
 
-            const startTime = performance.now();
-            let letrasRestantes = datosLetras.length;
+            const velocidad = distanciaVuelo / 5000;
+            let algunaLetraGolpeada = false;
 
-            function checkImpactos(now) {
-                const elapsed = now - startTime;
-                for (let i = 0; i < datosLetras.length; i++) {
-                    const item = datosLetras[i];
-                    if (!item.golpeada && elapsed >= item.tiempoImpacto) {
-                        item.golpeada = true;
-                        letrasRestantes--;
-                        if (!item.esPrimera) {
-                            item.span.style.transform = 'translate3d(0, 12px, 0) rotateX(90deg) scaleY(0.1)';
-                            item.span.style.opacity = '0';
-                        }
-                    }
-                }
+            letras.forEach((span) => {
+                const letraRect = span.getBoundingClientRect();
+                const centroLetraX = (letraRect.left - zonaRect.left) + (letraRect.width / 2);
+                const distanciaHastaLetra = centroLetraX - posInicio;
+                const tiempoImpacto = Math.max(0, distanciaHastaLetra / velocidad);
 
-                if (letrasRestantes > 0 && elapsed < duracionTotalMs + 200) {
-                    requestAnimationFrame(checkImpactos);
-                } else {
+                if (distanciaHastaLetra > 0) {
+                    algunaLetraGolpeada = true;
                     setTimeout(() => {
-                        lema.classList.add('visible');
-                        if (firma) firma.classList.add('visible');
-                        setTimeout(() => {
-                            if (firma) firma.classList.remove('visible');
-                        }, 30000);
-                    }, 350);
+                        const caidaY = 50 + Math.random() * 50;
+                        const giroZ = (Math.random() - 0.5) * 260;
+                        const giroX = 60 + Math.random() * 60;
+                        span.style.transform = `translateY(${caidaY}px) rotateZ(${giroZ}deg) rotateX(${giroX}deg) scale(0.9)`;
+                        span.style.opacity = '0';
+                    }, tiempoImpacto);
                 }
+            });
+
+            if (!algunaLetraGolpeada) {
+                letras.forEach((span, idx) => {
+                    setTimeout(() => {
+                        span.style.transform = 'translateY(65px) rotateZ(45deg) scale(0.9)';
+                        span.style.opacity = '0';
+                    }, 300 + idx * 70);
+                });
             }
-            requestAnimationFrame(checkImpactos);
 
             setTimeout(() => {
-                if (bala.parentNode) bala.remove();
-            }, duracionTotalMs + 300);
+                lema.classList.add('visible');
+                if (firma) firma.classList.add('visible');
+            }, 2200);
 
-        }, 300);
-    });
+            setTimeout(() => {
+                bala.remove();
+            }, 5200);
 
-    // CONTROL DE LA CITA DE MARK TWAIN EN GEOPOLÍTICA
-    let quoteAnimRunning = false;
-    let quoteTimers = [];
+            setTimeout(() => {
+                if (caza) caza.classList.remove('volando');
+                lema.classList.remove('visible');
+                if (firma) firma.classList.remove('visible');
+                letras.forEach((span) => {
+                    span.style.transform = 'translateY(0) rotateZ(0deg) rotateX(0deg) scale(1)';
+                    span.style.opacity = '1';
+                });
+            }, 32200);
+        }
 
-    function clearQuoteTimers() {
-        quoteTimers.forEach(id => clearTimeout(id));
-        quoteTimers = [];
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => setTimeout(ejecutarSecuenciaCabecera, 150));
+        } else {
+            setTimeout(ejecutarSecuenciaCabecera, 150);
+        }
+        window.addEventListener('load', () => setTimeout(ejecutarSecuenciaCabecera, 150));
+    })();
+
+    /* =====================================================================
+       2. NAVEGACIÓN DE PESTAÑAS, ARTÍCULOS Y RECURSOS EVAU
+       ===================================================================== */
+    function abrirArticuloHistoria(articleId) {
+        const portada = document.getElementById('articles-portada');
+        const lectores = document.querySelectorAll('.news-reader');
+        const destino = document.getElementById(articleId);
+        if (!destino) return;
+
+        if (portada) portada.style.display = 'none';
+        lectores.forEach(art => art.classList.remove('open'));
+        destino.classList.add('open');
+
+        const nav = document.querySelector('nav');
+        const offset = nav ? nav.offsetHeight + 12 : 12;
+        const y = destino.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
     }
 
-    function initQuoteAnimation() {
-        const quoteEl = document.getElementById('cita-twain');
-        if (!quoteEl || quoteAnimRunning) return;
-        quoteAnimRunning = true;
-        clearQuoteTimers();
+    function volverPortadaHistoria() {
+        const portada = document.getElementById('articles-portada');
+        const lectores = document.querySelectorAll('.news-reader');
+        lectores.forEach(art => art.classList.remove('open'));
+        if (portada) portada.style.display = 'flex';
 
-        const rawText = quoteEl.getAttribute('data-text') || quoteEl.innerText.trim();
-        quoteEl.setAttribute('data-text', rawText);
-        quoteEl.innerHTML = ''; 
-
-        const letterSpans = [];
-        const words = rawText.split(' ');
-        words.forEach((word, wIndex) => {
-            const wordSpan = document.createElement('span');
-            wordSpan.style.display = 'inline-block';
-            wordSpan.style.whiteSpace = 'nowrap';
-            
-            word.split('').forEach(char => {
-                const lSpan = document.createElement('span');
-                lSpan.textContent = char;
-                lSpan.className = 'quote-letter';
-                wordSpan.appendChild(lSpan);
-                letterSpans.push(lSpan);
-            });
-            quoteEl.appendChild(wordSpan);
-            if (wIndex < words.length - 1) quoteEl.appendChild(document.createTextNode(' '));
-        });
-
-        const t1 = setTimeout(() => {
-            letterSpans.forEach((span, idx) => {
-                const tDrop = setTimeout(() => {
-                    span.classList.add('is-red');
-                    const tFall = setTimeout(() => { span.classList.add('falling'); }, 350);
-                    quoteTimers.push(tFall);
-                }, idx * 80); 
-                quoteTimers.push(tDrop);
-            });
-
-            const totalAnimTime = (letterSpans.length * 80) + 1800;
-
-            const tReconstruct = setTimeout(() => {
-                quoteEl.style.opacity = '0';
-                quoteEl.style.transition = 'opacity 0.6s ease';
-                
-                const tClean = setTimeout(() => {
-                    quoteEl.innerHTML = rawText; 
-                    quoteEl.style.opacity = '1';
-                    quoteAnimRunning = false; 
-                }, 600);
-                quoteTimers.push(tClean);
-            }, totalAnimTime);
-            quoteTimers.push(tReconstruct);
-
-        }, 1200);
-        quoteTimers.push(t1);
+        const seccion = document.getElementById('dehistoria');
+        if (seccion) {
+            const nav = document.querySelector('nav');
+            const offset = nav ? nav.offsetHeight + 12 : 12;
+            const y = seccion.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
     }
 
-    function openTab(tabName) {
-        const contents = document.getElementsByClassName("tab-content");
-        for (let i = 0; i < contents.length; i++) contents[i].classList.remove("active");
-        
-        const buttons = document.querySelectorAll("nav button");
-        buttons.forEach(btn => btn.classList.remove("active"));
-        
-        const activeTab = document.getElementById(tabName);
-        if (activeTab) activeTab.classList.add("active");
+    function abrirModalEvau(templateId, title) {
+        const tpl = document.getElementById(templateId);
+        const modal = document.getElementById('evau-fullscreen-modal');
+        const iframe = document.getElementById('evau-modal-iframe');
+        const titleEl = document.getElementById('evau-modal-title');
+        if (!tpl || !modal || !iframe) return;
 
-        const activeBtn = document.querySelector(`nav button[data-tab="${tabName}"]`);
-        if (activeBtn) activeBtn.classList.add("active");
+        titleEl.textContent = title;
+        iframe.srcdoc = tpl.innerHTML;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+
+        if (modal.requestFullscreen) {
+            modal.requestFullscreen().catch(() => {});
+        } else if (modal.webkitRequestFullscreen) {
+            modal.webkitRequestFullscreen();
+        }
+    }
+
+    function pantallaCompletaModalEvau() {
+        const modal = document.getElementById('evau-fullscreen-modal');
+        if (!modal) return;
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+            if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } else {
+            if (modal.requestFullscreen) modal.requestFullscreen().catch(() => {});
+            else if (modal.webkitRequestFullscreen) modal.webkitRequestFullscreen();
+        }
+    }
+
+    function cerrarModalEvau() {
+        const modal = document.getElementById('evau-fullscreen-modal');
+        const iframe = document.getElementById('evau-modal-iframe');
+        if (!modal) return;
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+            if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        }
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+        if (iframe) iframe.srcdoc = '';
+    }
+
+    function openTab(tabName, customBtn) {
+        if (tabName === 'dehistoria') {
+            const portada = document.getElementById('articles-portada');
+            document.querySelectorAll('.news-reader').forEach(art => art.classList.remove('open'));
+            if (portada) portada.style.display = 'flex';
+        }
+
+        const tabContents = document.querySelectorAll(".tab-content");
+        tabContents.forEach(tab => tab.classList.remove("active"));
+
+        const navButtons = document.querySelectorAll("nav button");
+        navButtons.forEach(btn => btn.classList.remove("active"));
+
+        const targetTab = document.getElementById(tabName);
+        if (targetTab) {
+            targetTab.classList.add("active");
+        }
+
+        const targetBtn = customBtn || document.querySelector(`nav button[data-tab="${tabName}"]`);
+        if (targetBtn) {
+            targetBtn.classList.add("active");
+        }
 
         if (tabName === 'geopolitica') {
-            const geoTab = document.getElementById('geopolitica');
-            geoTab.innerHTML = `
-                <div class="video-card" style="overflow: visible; border-bottom: none; padding-bottom: 0;">
-                    <h3 id="cita-twain">"La historia no se repite pero rima." — Mark Twain</h3>
-                </div>
-            `;
-            quoteAnimRunning = false;
-            clearQuoteTimers();
-            initQuoteAnimation();
-        } else {
-            quoteAnimRunning = false;
-            clearQuoteTimers();
+            iniciarAnimacionCita();
         }
     }
-    
-    document.getElementById("defaultOpen").click();
-    
-    const modal = document.getElementById('modal-foto');
-    const modalImg = document.getElementById('foto-ampliada');
-    document.querySelectorAll('.bio-photo, .img-seccion, .press-figure img, .social-capture-frame img').forEach(img => {
-        if (!img.classList.contains('no-modal')) {
-            img.addEventListener('click', function() { 
-                modal.style.display = "flex"; 
-                modalImg.src = this.src; 
-                modalImg.alt = this.alt || "Imagen ampliada";
+
+    function toggleSection(contentId, triggerElement) {
+        const content = document.getElementById(contentId);
+        const icon = triggerElement.querySelector('.accordion-icon');
+        if (!content || !icon) return;
+
+        if (content.style.display === "none" || content.style.display === "") {
+            content.style.display = "block";
+            icon.innerText = "−";
+        } else {
+            content.style.display = "none";
+            icon.innerText = "+";
+        }
+    }
+
+    const QUIJORNA_IDS = { 1: '275vH_M3T5U', 2: 'fJ1f9R3c_6w' };
+    const quijornaPlayers = {};
+
+    function cargarIframeQuijorna(num, autoplay) {
+        const facade = document.getElementById('facade-quijorna-' + num);
+        const wrapper = document.getElementById('wrapper-quijorna-' + num);
+        if (!wrapper) return;
+
+        if (facade) facade.style.display = 'none';
+        wrapper.style.display = 'block';
+
+        if (quijornaPlayers[num]) {
+            if (autoplay && typeof quijornaPlayers[num].playVideo === 'function') {
+                quijornaPlayers[num].playVideo();
+            }
+            return;
+        }
+
+        if (window.YT && window.YT.Player) {
+            quijornaPlayers[num] = new YT.Player('yt-quijorna-' + num, {
+                videoId: QUIJORNA_IDS[num],
+                host: 'https://www.youtube-nocookie.com',
+                playerVars: {
+                    autoplay: autoplay ? 1 : 0,
+                    playsinline: 1,
+                    rel: 0,
+                    modestbranding: 1,
+                    origin: window.location.origin
+                },
+                events: {
+                    onReady: function(ev) {
+                        if (autoplay) ev.target.playVideo();
+                    }
+                }
+            });
+        } else {
+            const target = document.getElementById('yt-quijorna-' + num);
+            if (target && target.tagName !== 'IFRAME') {
+                const iframe = document.createElement('iframe');
+                iframe.id = 'yt-quijorna-' + num;
+                iframe.src = `https://www.youtube-nocookie.com/embed/${QUIJORNA_IDS[num]}?autoplay=${autoplay ? 1 : 0}&playsinline=1&rel=0&modestbranding=1`;
+                iframe.title = `Fortificaciones de Quijorna (${num})`;
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+                iframe.setAttribute('allowfullscreen', '');
+                iframe.style.width = '100%';
+                iframe.style.height = '100%';
+                iframe.style.border = '0';
+                target.replaceWith(iframe);
+                quijornaPlayers[num] = iframe;
+            }
+        }
+    }
+
+    function reproducirQuijorna(num, e) {
+        if (e) e.stopPropagation();
+        cargarIframeQuijorna(num, true);
+    }
+
+    function pantallaCompletaQuijorna(num, e) {
+        if (e) e.stopPropagation();
+        cargarIframeQuijorna(num, true);
+        const wrapper = document.getElementById('wrapper-quijorna-' + num);
+        const iframe = wrapper ? wrapper.querySelector('iframe') : null;
+        if (!wrapper) return;
+
+        if (wrapper.requestFullscreen) {
+            wrapper.requestFullscreen().catch(() => wrapper.classList.add('expanded-fallback'));
+        } else if (wrapper.webkitRequestFullscreen) {
+            wrapper.webkitRequestFullscreen();
+        } else if (iframe && iframe.webkitEnterFullscreen) {
+            iframe.webkitEnterFullscreen();
+        } else {
+            wrapper.classList.add('expanded-fallback');
+        }
+    }
+
+    function cerrarAmpliadoQuijorna(num, e) {
+        if (e) e.stopPropagation();
+        const wrapper = document.getElementById('wrapper-quijorna-' + num);
+        if (wrapper) wrapper.classList.remove('expanded-fallback');
+        if (document.fullscreenElement) {
+            document.exitFullscreen().catch(() => {});
+        }
+    }
+
+    let citaPreparada = false;
+    function iniciarAnimacionCita() {
+        const cita = document.getElementById('cita-twain');
+        if (!cita) return;
+        const textoCita = cita.innerText;
+
+        if (!citaPreparada) {
+            cita.innerHTML = '';
+            for (let i = 0; i < textoCita.length; i++) {
+                const span = document.createElement('span');
+                span.classList.add('quote-letter');
+                span.innerHTML = textoCita[i] === ' ' ? '&nbsp;' : textoCita[i];
+                cita.appendChild(span);
+            }
+            citaPreparada = true;
+        }
+
+        const spans = cita.querySelectorAll('.quote-letter');
+        spans.forEach(s => {
+            s.classList.remove('is-red');
+            s.classList.remove('falling');
+        });
+        void cita.offsetWidth;
+
+        spans.forEach((span, index) => {
+            setTimeout(() => { span.classList.add('is-red'); }, index * 40);
+            setTimeout(() => { span.classList.add('falling'); }, (index * 40) + 1000);
+        });
+    }
+
+    function abrirModalFoto(src, alt) {
+        const modal = document.getElementById("modal-foto");
+        const imgAmpliada = document.getElementById("foto-ampliada");
+        imgAmpliada.src = src;
+        imgAmpliada.alt = alt || "Imagen ampliada";
+        modal.style.display = "flex";
+    }
+
+    function cerrarModalFoto() {
+        document.getElementById("modal-foto").style.display = "none";
+    }
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            cerrarModalFoto();
+            cerrarModalEvau();
+            document.querySelectorAll('.yt-player-box.expanded-fallback').forEach(box => {
+                box.classList.remove('expanded-fallback');
             });
         }
     });
 
-    function cerrarModalFoto() {
-        modal.style.display = "none";
-    }
+    document.addEventListener("DOMContentLoaded", function() {
+        const defaultBtn = document.getElementById("defaultOpen");
+        if (defaultBtn) {
+            openTab('mis-videos', defaultBtn);
+        }
+
+        const imagenesAmpliables = document.querySelectorAll('.container img:not(.no-modal)');
+        imagenesAmpliables.forEach(img => {
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', () => abrirModalFoto(img.src, img.alt));
+        });
+    });
 </script>
 </body>
 </html>
