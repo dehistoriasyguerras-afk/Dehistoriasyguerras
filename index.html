@@ -206,15 +206,15 @@
             justify-content: center;
             align-items: center;
             z-index: 6;
-            min-height: 52px;
+            min-height: 58px;
         }
 
         header h1 { 
             font-family: 'Georgia', 'Times New Roman', serif; 
-            font-size: clamp(1.5rem, 3.85vw, 3.75rem); 
+            font-size: clamp(1.75rem, 4.45vw, 4.25rem); 
             margin: 0; 
             font-weight: 900; 
-            letter-spacing: -0.8px; 
+            letter-spacing: 0.6px; 
             color: var(--ink-black);
             text-transform: uppercase;
             line-height: 1;
@@ -231,13 +231,13 @@
             will-change: opacity, transform;
         }
 
-        /* REPRODUCTOR CAMUFLADO EN LA "D" DE "DE LA HISTORIA" (SÍMBOLO NEGRO MISMA ALTURA) */
+        /* REPRODUCTOR CAMUFLADO EN LA "D" DE "DE LA HISTORIA" (MISMA ALTURA DE LETRA, APARECE TRAS LA ANIMACIÓN) */
         .d-audio-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 0.72em;
-            height: 0.72em;
+            width: 0.78em;
+            height: 0.78em;
             margin: 0 0.04em 0 0.01em;
             padding: 0;
             border: none;
@@ -246,7 +246,7 @@
             cursor: pointer;
             vertical-align: baseline;
             position: relative;
-            top: 0.02em;
+            top: 0.03em;
             transition: opacity 0.7s ease, transform 0.25s ease, color 0.2s ease;
             flex-shrink: 0;
         }
@@ -331,7 +331,7 @@
             100% { transform: translate3d(var(--bullet-distance), -50%, 0); }
         }
 
-        /* CAZA REPUBLICANO (IMAGEN DEL ARCHIVO caza-republicano.png) EN LA FRANJA SUPERIOR SIN TAPAR TEXTO */
+        /* CAZA REPUBLICANO VOLTEADO MIRANDO HACIA LA DERECHA */
         .caza-republicano {
             position: absolute;
             top: 12px;
@@ -351,6 +351,7 @@
             width: auto;
             display: block;
             object-fit: contain;
+            transform: scaleX(-1);
         }
 
         .caza-republicano.desvanecer {
@@ -1265,7 +1266,7 @@
             }
             .header-logo { height: 50px; width: 50px; border-radius: 6px; flex-shrink: 0; }
             .titulos-container { flex: 1; justify-content: flex-start; min-width: 0; min-height: 54px; }
-            header h1 { font-size: clamp(0.86rem, 4.3vw, 1.35rem); text-align: left; }
+            header h1 { font-size: clamp(0.95rem, 4.7vw, 1.48rem); text-align: left; letter-spacing: 0.2px; }
             
             #lema-emergente {
                 left: 0;
@@ -2663,26 +2664,34 @@ updateStats(); renderQuiz();
         if (!tpl || !modal || !iframe) return;
 
         titleEl.textContent = titulo;
-        iframe.srcdoc = tpl.innerHTML.trim();
+        iframe.srcdoc = tpl.innerHTML;
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
+
+        if (modal.requestFullscreen) {
+            modal.requestFullscreen().catch(() => {});
+        } else if (modal.webkitRequestFullscreen) {
+            modal.webkitRequestFullscreen();
+        }
     }
 
     function pantallaCompletaModalEvau() {
         const modal = document.getElementById('evau-fullscreen-modal');
         if (!modal) return;
-        const req = modal.requestFullscreen || modal.webkitRequestFullscreen || modal.msRequestFullscreen;
-        if (req) {
-            Promise.resolve(req.call(modal)).catch(() => {});
+        if (modal.requestFullscreen) {
+            modal.requestFullscreen().catch(() => {});
+        } else if (modal.webkitRequestFullscreen) {
+            modal.webkitRequestFullscreen();
         }
     }
 
     function cerrarModalEvau() {
         const modal = document.getElementById('evau-fullscreen-modal');
         const iframe = document.getElementById('evau-modal-iframe');
-        if (document.fullscreenElement || document.webkitFullscreenElement) {
-            const exit = document.exitFullscreen || document.webkitExitFullscreen;
-            if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+        if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
         }
         if (modal) modal.classList.remove('open');
         if (iframe) iframe.srcdoc = '';
@@ -2690,283 +2699,338 @@ updateStats(); renderQuiz();
     }
 
     // =========================================================
-    // 5. REPRODUCTOR YOUTUBE PARA QUIJORNA
+    // 5. REPRODUCTORES YOUTUBE FORTIFICACIONES DE QUIJORNA
     // =========================================================
     const QUIJORNA_VIDEOS = {
-        1: { id: 'l-j-qT3-7y4', player: null, ready: false, pendingPlay: false },
-        2: { id: 'h4u_e2c6TBI', player: null, ready: false, pendingPlay: false }
+        1: 'Q_6_v-Wjj4A',
+        2: 'c2K_s2z9p58'
     };
+    const quijornaPlayers = {};
+    let quijornaPendingFull = {};
 
-    window.onYouTubeIframeAPIReady = function() {
-        [1, 2].forEach(num => {
-            const item = QUIJORNA_VIDEOS[num];
-            const el = document.getElementById('yt-quijorna-' + num);
-            if (!el) return;
-            item.player = new YT.Player('yt-quijorna-' + num, {
-                videoId: item.id,
-                playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
-                events: {
-                    onReady: function(e) {
-                        item.ready = true;
-                        if (item.pendingPlay) {
-                            item.pendingPlay = false;
-                            e.target.playVideo();
-                        }
-                    }
-                }
-            });
-        });
-    };
-
-    function activarReproductorQuijorna(num) {
+    function reproducirQuijorna(num, e, goFullscreen) {
+        if (e) e.stopPropagation();
         const facade = document.getElementById('facade-quijorna-' + num);
         const wrapper = document.getElementById('wrapper-quijorna-' + num);
+        if (!wrapper) return;
+
         if (facade) facade.style.display = 'none';
-        if (wrapper) wrapper.style.display = 'block';
-    }
+        wrapper.style.display = 'block';
 
-    function reproducirQuijorna(num, event) {
-        if (event) event.stopPropagation();
-        activarReproductorQuijorna(num);
-        const item = QUIJORNA_VIDEOS[num];
-        if (!item) return;
+        if (goFullscreen) {
+            quijornaPendingFull[num] = true;
+        }
 
-        if (item.ready && item.player && typeof item.player.playVideo === 'function') {
-            item.player.playVideo();
+        if (!quijornaPlayers[num]) {
+            if (window.YT && window.YT.Player) {
+                quijornaPlayers[num] = new YT.Player('yt-quijorna-' + num, {
+                    videoId: QUIJORNA_VIDEOS[num],
+                    playerVars: {
+                        autoplay: 1,
+                        rel: 0,
+                        playsinline: 1,
+                        modestbranding: 1
+                    },
+                    events: {
+                        onReady: function(ev) {
+                            ev.target.playVideo();
+                            if (quijornaPendingFull[num]) {
+                                quijornaPendingFull[num] = false;
+                                activarPantallaCompletaElemento(wrapper);
+                            }
+                        }
+                    }
+                });
+            } else {
+                const container = document.getElementById('yt-quijorna-' + num);
+                container.innerHTML = `<iframe src="https://www.youtube.com/embed/${QUIJORNA_VIDEOS[num]}?autoplay=1&rel=0&playsinline=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0;"></iframe>`;
+                if (goFullscreen) {
+                    activarPantallaCompletaElemento(wrapper);
+                }
+            }
         } else {
-            item.pendingPlay = true;
-            if (!item.player && window.YT && window.YT.Player) {
-                window.onYouTubeIframeAPIReady();
+            if (quijornaPlayers[num].playVideo) {
+                quijornaPlayers[num].playVideo();
+            }
+            if (goFullscreen) {
+                activarPantallaCompletaElemento(wrapper);
             }
         }
     }
 
-    function pantallaCompletaQuijorna(num, event) {
-        if (event) event.stopPropagation();
-        activarReproductorQuijorna(num);
-        const wrapper = document.getElementById('wrapper-quijorna-' + num);
-        if (!wrapper) return;
-
-        reproducirQuijorna(num);
-
-        const reqFs = wrapper.requestFullscreen || wrapper.webkitRequestFullscreen || wrapper.msRequestFullscreen;
-        if (reqFs) {
-            Promise.resolve(reqFs.call(wrapper)).catch(() => {
+    function activarPantallaCompletaElemento(wrapper) {
+        if (wrapper.requestFullscreen) {
+            wrapper.requestFullscreen().catch(() => {
                 wrapper.classList.add('expanded-fallback');
             });
+        } else if (wrapper.webkitRequestFullscreen) {
+            wrapper.webkitRequestFullscreen();
         } else {
             wrapper.classList.add('expanded-fallback');
         }
     }
 
-    function cerrarAmpliadoQuijorna(num, event) {
-        if (event) event.stopPropagation();
+    function pantallaCompletaQuijorna(num, e) {
+        if (e) e.stopPropagation();
+        const wrapper = document.getElementById('wrapper-quijorna-' + num);
+        if (!wrapper) return;
+        if (wrapper.style.display === 'none' || wrapper.style.display === '') {
+            reproducirQuijorna(num, e, true);
+        } else {
+            activarPantallaCompletaElemento(wrapper);
+        }
+    }
+
+    function cerrarAmpliadoQuijorna(num, e) {
+        if (e) e.stopPropagation();
         const wrapper = document.getElementById('wrapper-quijorna-' + num);
         if (wrapper) wrapper.classList.remove('expanded-fallback');
-        if (document.fullscreenElement || document.webkitFullscreenElement) {
-            const exitFs = document.exitFullscreen || document.webkitExitFullscreen;
-            if (exitFs) exitFs.call(document);
+        if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
         }
     }
 
     // =========================================================
-    // 6. REPRODUCTOR CAMUFLADO EN LA "D" DE "DE LA HISTORIA"
+    // 6. CERRAR MODAL DE FOTOS Y ESCAPE
     // =========================================================
-    const SVG_PLAY_CAMUFLADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="3,2 22,12 3,22"></polygon></svg>';
-    const SVG_PAUSE_CAMUFLADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="5.5" height="20"></rect><rect x="14.5" y="2" width="5.5" height="20"></rect></svg>';
-
-    function sincronizarBotonHimno(reproduciendo) {
-        const btn = document.getElementById('btn-play-d');
-        if (!btn) return;
-        btn.innerHTML = reproduciendo ? SVG_PAUSE_CAMUFLADO : SVG_PLAY_CAMUFLADO;
-        btn.setAttribute('aria-label', reproduciendo ? 'Pausar Si me quieres escribir' : 'Reproducir Si me quieres escribir');
-        btn.title = reproduciendo ? 'Pausar música' : 'Escuchar: Si me quieres escribir';
-    }
-
-    function toggleHimnoCabecera(event) {
-        if (event) event.stopPropagation();
-        const audio = document.getElementById('audio-himno-cabecera');
-        if (!audio) return;
-
-        if (audio.paused) {
-            audio.play().then(() => {
-                sincronizarBotonHimno(true);
-            }).catch(() => {
-                sincronizarBotonHimno(false);
-            });
-        } else {
-            audio.pause();
-            sincronizarBotonHimno(false);
-        }
-    }
-
-    // =========================================================
-    // 7. ANIMACIÓN DE CABECERA (LENTA, SIN TAPAR LETRAS Y CON CAZA DEL ARCHIVO)
-    // =========================================================
-    function iniciarAnimacionCabecera() {
-        const header = document.getElementById('zona-cabecera');
-        const logo = document.getElementById('logo-principal');
-        const titulo = document.getElementById('titulo-principal');
-        const lema = document.getElementById('lema-emergente');
-        const firma = document.getElementById('firma-autor-cabecera');
-
-        const textoOriginal = titulo.textContent.trim();
-        titulo.innerHTML = ''; 
-        
-        const elementosTitulo = [];
-        let indiceLetraD = -1;
-
-        for (let i = 0; i < textoOriginal.length; i++) {
-            const char = textoOriginal[i];
-            if (i === 8 && (char === 'd' || char === 'D')) {
-                const btnD = document.createElement('button');
-                btnD.type = 'button';
-                btnD.id = 'btn-play-d';
-                btnD.className = 'd-audio-btn title-char';
-                btnD.innerHTML = SVG_PLAY_CAMUFLADO;
-                btnD.setAttribute('aria-label', 'Reproducir Si me quieres escribir');
-                btnD.title = 'Escuchar: Si me quieres escribir';
-                btnD.onclick = toggleHimnoCabecera;
-                titulo.appendChild(btnD);
-                elementosTitulo.push(btnD);
-                indiceLetraD = i;
-            } else {
-                const span = document.createElement('span');
-                span.className = 'title-char';
-                span.textContent = (char === ' ') ? '\u00A0' : char;
-                titulo.appendChild(span);
-                elementosTitulo.push(span);
-            }
-        }
-
-        const audioHimno = document.getElementById('audio-himno-cabecera');
-        if (audioHimno) {
-            audioHimno.addEventListener('ended', () => sincronizarBotonHimno(false));
-            audioHimno.addEventListener('pause', () => sincronizarBotonHimno(false));
-            audioHimno.addEventListener('play', () => sincronizarBotonHimno(true));
-        }
-
-        // Esperar 1 segundo exacto antes de lanzar la bala
-        setTimeout(() => {
-            const headerRect = header.getBoundingClientRect();
-            const logoRect = logo.getBoundingClientRect();
-            
-            const salidaBalaX = (logoRect.right - headerRect.left) - 4;
-            const recorridoBala = headerRect.width - salidaBalaX + 80;
-            
-            header.style.setProperty('--bullet-start', salidaBalaX + 'px');
-            header.style.setProperty('--bullet-distance', recorridoBala + 'px');
-
-            const datosLetras = elementosTitulo.map(el => {
-                const r = el.getBoundingClientRect();
-                return { el: el, x: r.left - headerRect.left, desvanecida: false };
-            });
-
-            const bala = document.createElement('div');
-            bala.className = 'bala-negra';
-            header.appendChild(bala);
-            
-            void bala.offsetWidth;
-            bala.classList.add('disparando');
-
-            const duracionBalaMs = 3200;
-            let inicioBala = null;
-
-            function comprobarImpactoBala(timestamp) {
-                if (!inicioBala) inicioBala = timestamp;
-                const progreso = Math.min((timestamp - inicioBala) / duracionBalaMs, 1);
-                const balaPuntaX = salidaBalaX + (recorridoBala * progreso) + 28;
-
-                for (let i = 0; i < datosLetras.length; i++) {
-                    if (!datosLetras[i].desvanecida && balaPuntaX >= datosLetras[i].x) {
-                        datosLetras[i].desvanecida = true;
-                        datosLetras[i].el.style.opacity = '0';
-                        datosLetras[i].el.style.transform = 'translateY(-4px)';
-                    }
-                }
-
-                if (progreso < 1) {
-                    requestAnimationFrame(comprobarImpactoBala);
-                } else {
-                    bala.remove();
-                    lanzarCazaRepublicano();
-                }
-            }
-
-            requestAnimationFrame(comprobarImpactoBala);
-        }, 1000);
-
-        function lanzarCazaRepublicano() {
-            const headerRect = header.getBoundingClientRect();
-            const logoRect = logo.getBoundingClientRect();
-            const salidaCazaX = (logoRect.right - headerRect.left) - 10;
-            const recorridoCaza = headerRect.width - salidaCazaX + 180;
-
-            header.style.setProperty('--caza-start', salidaCazaX + 'px');
-            header.style.setProperty('--caza-distance', recorridoCaza + 'px');
-
-            const caza = document.createElement('div');
-            caza.className = 'caza-republicano';
-            caza.innerHTML = '<img src="caza-republicano.png" alt="Caza republicano">';
-            header.appendChild(caza);
-
-            // Aparecen el lema abajo y la firma mientras el caza avanza lentamente por arriba sin tapar letras
-            setTimeout(() => {
-                lema.classList.add('visible');
-                if (firma) firma.classList.add('visible');
-            }, 600);
-
-            void caza.offsetWidth;
-            caza.classList.add('caza-volando');
-
-            // Desvanecer el avión, el lema y la firma antes de mostrar el título definitivo
-            setTimeout(() => {
-                caza.classList.add('desvanecer');
-                lema.classList.remove('visible');
-                if (firma) firma.classList.remove('visible');
-            }, 4700);
-
-            setTimeout(() => {
-                caza.remove();
-                elementosTitulo.forEach((el, idx) => {
-                    el.style.transition = 'opacity 0.9s ease, transform 0.9s ease';
-                    el.style.opacity = '1';
-                    el.style.transform = (idx === indiceLetraD) ? 'translateY(0)' : 'translateY(0)';
-                });
-            }, 5600);
-        }
-    }
-
-    // =========================================================
-    // 8. MODAL DE FOTOS Y ARRANQUE
-    // =========================================================
-    document.addEventListener("DOMContentLoaded", function() {
-        openTab('bio');
-        iniciarAnimacionCabecera();
-
-        const modal = document.getElementById('modal-foto');
-        const modalImg = document.getElementById('foto-ampliada');
-        const imagenes = document.querySelectorAll('img:not(.header-logo):not(.no-modal)');
-
-        imagenes.forEach(img => {
-            img.addEventListener('click', function() {
-                if (this.closest('.caza-republicano')) return;
-                modal.style.display = 'flex';
-                modalImg.src = this.src;
-            });
-        });
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                cerrarModalFoto();
-                cerrarModalEvau();
-            }
-        });
-    });
-
     function cerrarModalFoto() {
         document.getElementById('modal-foto').style.display = 'none';
     }
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === "Escape") {
+            cerrarModalFoto();
+            cerrarModalEvau();
+            cerrarAmpliadoQuijorna(1);
+            cerrarAmpliadoQuijorna(2);
+        }
+    });
+
+    // =========================================================
+    // 7. ANIMACIÓN DE CABECERA + AUDIO CAMUFLADO EN LA "D" DE "DE LA HISTORIA"
+    //    (REPRODUCTOR CON MISMA ALTURA DE LETRA QUE APARECE AL FINAL)
+    // =========================================================
+    document.addEventListener("DOMContentLoaded", function() {
+        openTab('bio');
+
+        document.querySelectorAll('.bio-photo, .social-capture-frame img, .press-figure img').forEach(img => {
+            if (img.classList.contains('no-modal')) return;
+            img.addEventListener('click', function() {
+                document.getElementById('foto-ampliada').src = this.src;
+                document.getElementById('modal-foto').style.display = 'flex';
+            });
+        });
+
+        const titulo = document.getElementById('titulo-principal');
+        const lema = document.getElementById('lema-emergente');
+        const firma = document.getElementById('firma-autor-cabecera');
+        const cabecera = document.getElementById('zona-cabecera');
+        const logo = document.getElementById('logo-principal');
+        const audioCabecera = document.getElementById('audio-himno-cabecera');
+
+        let audioDesbloqueado = false;
+        let reproductorActivo = false;
+
+        function iniciarAudioSiNoEstaSonando() {
+            if (!audioCabecera) return;
+            if (!audioCabecera.paused && !audioCabecera.ended) {
+                audioDesbloqueado = true;
+                actualizarBotonD(true);
+                return;
+            }
+            const promesa = audioCabecera.play();
+            if (promesa !== undefined) {
+                promesa.then(() => {
+                    audioDesbloqueado = true;
+                    actualizarBotonD(true);
+                }).catch(() => {});
+            }
+        }
+
+        const eventosDesbloqueo = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+        function alPrimerGesto() {
+            if (!audioDesbloqueado && !reproductorActivo) {
+                iniciarAudioSiNoEstaSonando();
+            }
+            if (audioDesbloqueado) {
+                eventosDesbloqueo.forEach(ev => document.removeEventListener(ev, alPrimerGesto));
+            }
+        }
+        eventosDesbloqueo.forEach(ev => document.addEventListener(ev, alPrimerGesto, { passive: true }));
+
+        function actualizarBotonD(sonando) {
+            const btn = document.getElementById('btn-audio-d');
+            if (!btn) return;
+            btn.setAttribute('aria-pressed', sonando ? 'true' : 'false');
+            btn.setAttribute('title', sonando ? 'Pausar música' : 'Reproducir música');
+            if (sonando) {
+                btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"></rect><rect x="14" y="3" width="5" height="18" rx="1"></rect></svg>';
+            } else {
+                btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5,3 21,12 5,21"></polygon></svg>';
+            }
+        }
+
+        if (audioCabecera) {
+            audioCabecera.addEventListener('play', () => actualizarBotonD(true));
+            audioCabecera.addEventListener('pause', () => actualizarBotonD(false));
+            audioCabecera.addEventListener('ended', () => actualizarBotonD(false));
+        }
+
+        if (titulo && cabecera && logo) {
+            const textoOriginal = titulo.textContent.trim();
+            titulo.innerHTML = '';
+
+            // Índice 11 corresponde exactamente a la 'D' de "De la Historia" en "El Hilo de la Historia"
+            const INDICE_D_HISTORIA = 11;
+
+            for (let i = 0; i < textoOriginal.length; i++) {
+                const span = document.createElement('span');
+                span.className = 'title-char';
+                span.dataset.index = i;
+                span.textContent = textoOriginal[i] === ' ' ? '\u00A0' : textoOriginal[i];
+                titulo.appendChild(span);
+            }
+
+            const letras = Array.from(titulo.querySelectorAll('span.title-char'));
+            const totalLetras = letras.length;
+            let progresoMaximo = 0;
+
+            function calcularTrayectoria(anchoObjeto) {
+                const headerRect = cabecera.getBoundingClientRect();
+                const logoRect = logo.getBoundingClientRect();
+                const startX = (logoRect.right - headerRect.left) - (anchoObjeto * 0.5);
+                const endX = headerRect.width + anchoObjeto + 40;
+                return { startX, distance: endX - startX };
+            }
+
+            function actualizarProgresoPorBala(balaRect) {
+                const tituloRect = titulo.getBoundingClientRect();
+                if (tituloRect.width <= 0) return;
+                const puntaBalaX = balaRect.right;
+                const ratio = (puntaBalaX - tituloRect.left) / tituloRect.width;
+                const indiceActual = Math.min(totalLetras, Math.max(0, Math.ceil(ratio * totalLetras)));
+
+                if (indiceActual > progresoMaximo) {
+                    for (let i = progresoMaximo; i < indiceActual; i++) {
+                        letras[i].style.opacity = '0';
+                        letras[i].style.transform = 'translateY(10px)';
+                    }
+                    progresoMaximo = indiceActual;
+                }
+            }
+
+            function transformarDEnReproductor() {
+                if (reproductorActivo) return;
+                reproductorActivo = true;
+                const letraD = letras[INDICE_D_HISTORIA];
+                if (!letraD) return;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = 'btn-audio-d';
+                btn.className = 'd-audio-btn';
+                btn.style.opacity = '0';
+                btn.setAttribute('aria-label', 'Reproducir o pausar música');
+                btn.onclick = function(e) {
+                    e.stopPropagation();
+                    if (!audioCabecera) return;
+                    if (audioCabecera.paused) {
+                        audioCabecera.play().then(() => {
+                            audioDesbloqueado = true;
+                            actualizarBotonD(true);
+                        }).catch(() => {});
+                    } else {
+                        audioCabecera.pause();
+                        actualizarBotonD(false);
+                    }
+                };
+
+                letraD.replaceWith(btn);
+                actualizarBotonD(audioCabecera && !audioCabecera.paused && !audioCabecera.ended);
+
+                requestAnimationFrame(() => {
+                    btn.style.opacity = '1';
+                });
+            }
+
+            setTimeout(() => {
+                iniciarAudioSiNoEstaSonando();
+
+                const bala = document.createElement('div');
+                bala.className = 'bala-negra';
+                cabecera.appendChild(bala);
+
+                const anchoBala = bala.offsetWidth || 40;
+                const trayBala = calcularTrayectoria(anchoBala);
+                cabecera.style.setProperty('--bullet-start', trayBala.startX + 'px');
+                cabecera.style.setProperty('--bullet-distance', trayBala.distance + 'px');
+
+                void bala.offsetWidth;
+                bala.classList.add('disparando');
+
+                let rastreoBalaId = null;
+                function rastrearBala() {
+                    if (!bala.parentNode) return;
+                    actualizarProgresoPorBala(bala.getBoundingClientRect());
+                    rastreoBalaId = requestAnimationFrame(rastrearBala);
+                }
+                rastreoBalaId = requestAnimationFrame(rastrearBala);
+
+                setTimeout(() => {
+                    if (rastreoBalaId) cancelAnimationFrame(rastreoBalaId);
+                    letras.forEach(l => {
+                        l.style.opacity = '0';
+                        l.style.transform = 'translateY(10px)';
+                    });
+                    if (bala.parentNode) bala.remove();
+
+                    setTimeout(() => {
+                        const caza = document.createElement('div');
+                        caza.className = 'caza-republicano';
+                        caza.innerHTML = '<img src="caza.png" alt="" aria-hidden="true">';
+                        cabecera.appendChild(caza);
+
+                        const anchoCaza = caza.offsetWidth || 120;
+                        const trayCaza = calcularTrayectoria(anchoCaza);
+                        cabecera.style.setProperty('--caza-start', trayCaza.startX + 'px');
+                        cabecera.style.setProperty('--caza-distance', trayCaza.distance + 'px');
+
+                        void caza.offsetWidth;
+                        caza.classList.add('caza-volando');
+
+                        setTimeout(() => {
+                            if (lema) lema.classList.add('visible');
+                        }, 1600);
+
+                        setTimeout(() => {
+                            caza.classList.add('desvanecer');
+                            setTimeout(() => {
+                                if (caza.parentNode) caza.remove();
+                            }, 850);
+                        }, 5100);
+
+                        setTimeout(() => {
+                            if (lema) lema.classList.remove('visible');
+
+                            setTimeout(() => {
+                                letras.forEach((l, i) => {
+                                    if (i === INDICE_D_HISTORIA) return;
+                                    l.style.opacity = '1';
+                                    l.style.transform = 'translateY(0)';
+                                });
+                                if (firma) firma.classList.add('visible');
+
+                                // El símbolo de reproducir aparece al final de todas las animaciones
+                                setTimeout(() => {
+                                    transformarDEnReproductor();
+                                }, 750);
+                            }, 850);
+                        }, 6400);
+                    }, 350);
+                }, 3250);
+            }, 900);
+        }
+    });
 </script>
 
 </body>
