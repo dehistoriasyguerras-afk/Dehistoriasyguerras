@@ -231,14 +231,14 @@
             will-change: opacity, transform;
         }
 
-        /* REPRODUCTOR CAMUFLADO EN LA "D" DE "DE LA HISTORIA" (MISMA ALTURA DE LETRA, APARECE TRAS LA ANIMACIÓN) */
+        /* REPRODUCTOR CAMUFLADO EN LA "D" DE "DE" (MISMA ALTURA DE LETRA, SOLO APARECE AL FINAL) */
         .d-audio-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 0.78em;
-            height: 0.78em;
-            margin: 0 0.04em 0 0.01em;
+            width: 0.92em;
+            height: 0.92em;
+            margin: 0 0.03em;
             padding: 0;
             border: none;
             background: transparent;
@@ -246,7 +246,7 @@
             cursor: pointer;
             vertical-align: baseline;
             position: relative;
-            top: 0.03em;
+            top: 0.11em;
             transition: opacity 0.7s ease, transform 0.25s ease, color 0.2s ease;
             flex-shrink: 0;
         }
@@ -331,7 +331,7 @@
             100% { transform: translate3d(var(--bullet-distance), -50%, 0); }
         }
 
-        /* CAZA REPUBLICANO VOLTEADO MIRANDO HACIA LA DERECHA */
+        /* CAZA REPUBLICANO VOLANDO DE IZQUIERDA A DERECHA */
         .caza-republicano {
             position: absolute;
             top: 12px;
@@ -351,7 +351,6 @@
             width: auto;
             display: block;
             object-fit: contain;
-            transform: scaleX(-1);
         }
 
         .caza-republicano.desvanecer {
@@ -1373,7 +1372,7 @@
     <iframe id="evau-modal-iframe" allowfullscreen title="Recurso interactivo Historia para la EvAU"></iframe>
 </div>
 
-<audio id="audio-himno-cabecera" src="si_me_quieres_escribir.mp3" preload="auto"></audio>
+<audio id="audio-himno-cabecera" src="si_me_quieres_escribir.mp3" preload="none"></audio>
 
 <header id="zona-cabecera">
     <img id="logo-principal" class="header-logo" src="escudo.png" alt="Escudo — El Hilo de la Historia">
@@ -2646,159 +2645,154 @@ updateStats(); renderQuiz();
         var icon = triggerElement.querySelector('.accordion-icon');
         if (content.style.display === "none" || content.style.display === "") {
             content.style.display = "block";
-            if (icon) icon.textContent = "−";
+            if (icon) icon.innerText = "−";
         } else {
             content.style.display = "none";
-            if (icon) icon.textContent = "+";
+            if (icon) icon.innerText = "+";
         }
     }
 
     // =========================================================
-    // 4. MODAL PANTALLA COMPLETA PARA PRESENTACIÓN Y CUESTIONARIO EVAU
+    // 4. MODAL PANTALLA COMPLETA PARA EVAU (SIN OCUPAR ESPACIO)
     // =========================================================
-    function abrirModalEvau(templateId, titulo) {
-        const tpl = document.getElementById(templateId);
-        const modal = document.getElementById('evau-fullscreen-modal');
-        const iframe = document.getElementById('evau-modal-iframe');
-        const titleEl = document.getElementById('evau-modal-title');
+    function abrirModalEvau(templateId, titleText) {
+        var tpl = document.getElementById(templateId);
+        var modal = document.getElementById('evau-fullscreen-modal');
+        var iframe = document.getElementById('evau-modal-iframe');
+        var titleEl = document.getElementById('evau-modal-title');
         if (!tpl || !modal || !iframe) return;
 
-        titleEl.textContent = titulo;
+        if (titleEl) titleEl.textContent = titleText || 'Historia para la EvAU';
         iframe.srcdoc = tpl.innerHTML;
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
-
-        if (modal.requestFullscreen) {
-            modal.requestFullscreen().catch(() => {});
-        } else if (modal.webkitRequestFullscreen) {
-            modal.webkitRequestFullscreen();
-        }
-    }
-
-    function pantallaCompletaModalEvau() {
-        const modal = document.getElementById('evau-fullscreen-modal');
-        if (!modal) return;
-        if (modal.requestFullscreen) {
-            modal.requestFullscreen().catch(() => {});
-        } else if (modal.webkitRequestFullscreen) {
-            modal.webkitRequestFullscreen();
-        }
     }
 
     function cerrarModalEvau() {
-        const modal = document.getElementById('evau-fullscreen-modal');
-        const iframe = document.getElementById('evau-modal-iframe');
+        var modal = document.getElementById('evau-fullscreen-modal');
+        var iframe = document.getElementById('evau-modal-iframe');
         if (document.fullscreenElement && document.exitFullscreen) {
-            document.exitFullscreen().catch(() => {});
-        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
-            document.webkitExitFullscreen();
+            document.exitFullscreen().catch(function() {});
         }
         if (modal) modal.classList.remove('open');
         if (iframe) iframe.srcdoc = '';
         document.body.style.overflow = '';
     }
 
-    // =========================================================
-    // 5. REPRODUCTORES YOUTUBE FORTIFICACIONES DE QUIJORNA
-    // =========================================================
-    const QUIJORNA_VIDEOS = {
-        1: 'Q_6_v-Wjj4A',
-        2: 'c2K_s2z9p58'
-    };
-    const quijornaPlayers = {};
-    let quijornaPendingFull = {};
-
-    function reproducirQuijorna(num, e, goFullscreen) {
-        if (e) e.stopPropagation();
-        const facade = document.getElementById('facade-quijorna-' + num);
-        const wrapper = document.getElementById('wrapper-quijorna-' + num);
-        if (!wrapper) return;
-
-        if (facade) facade.style.display = 'none';
-        wrapper.style.display = 'block';
-
-        if (goFullscreen) {
-            quijornaPendingFull[num] = true;
+    function pantallaCompletaModalEvau() {
+        var modal = document.getElementById('evau-fullscreen-modal');
+        if (!modal) return;
+        if (modal.requestFullscreen) {
+            modal.requestFullscreen().catch(function() {});
+        } else if (modal.webkitRequestFullscreen) {
+            modal.webkitRequestFullscreen();
         }
+    }
 
-        if (!quijornaPlayers[num]) {
-            if (window.YT && window.YT.Player) {
-                quijornaPlayers[num] = new YT.Player('yt-quijorna-' + num, {
-                    videoId: QUIJORNA_VIDEOS[num],
-                    playerVars: {
-                        autoplay: 1,
-                        rel: 0,
-                        playsinline: 1,
-                        modestbranding: 1
-                    },
-                    events: {
-                        onReady: function(ev) {
-                            ev.target.playVideo();
-                            if (quijornaPendingFull[num]) {
-                                quijornaPendingFull[num] = false;
-                                activarPantallaCompletaElemento(wrapper);
-                            }
+    // =========================================================
+    // 5. REPRODUCTOR YOUTUBE QUIJORNA
+    // =========================================================
+    const QUIJORNA_IDS = { 1: 'Q62a5086rE0', 2: '7O8U35yO35Y' };
+    const quijornaPlayers = {};
+    let ytApiReady = false;
+
+    window.onYouTubeIframeAPIReady = function() {
+        ytApiReady = true;
+    };
+
+    function crearReproductorQuijorna(num) {
+        if (quijornaPlayers[num]) {
+            try { quijornaPlayers[num].playVideo(); } catch (e) {}
+            return;
+        }
+        const videoId = QUIJORNA_IDS[num];
+        const targetId = 'yt-quijorna-' + num;
+
+        if (ytApiReady && window.YT && window.YT.Player) {
+            quijornaPlayers[num] = new YT.Player(targetId, {
+                videoId: videoId,
+                playerVars: { autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1 },
+                events: {
+                    onReady: function(ev) { ev.target.playVideo(); },
+                    onStateChange: function(ev) {
+                        if (ev.data === YT.PlayerState.ENDED) {
+                            detenerYMostrarPortadaQuijorna(num);
                         }
                     }
-                });
-            } else {
-                const container = document.getElementById('yt-quijorna-' + num);
-                container.innerHTML = `<iframe src="https://www.youtube.com/embed/${QUIJORNA_VIDEOS[num]}?autoplay=1&rel=0&playsinline=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0;"></iframe>`;
-                if (goFullscreen) {
-                    activarPantallaCompletaElemento(wrapper);
                 }
-            }
+            });
         } else {
-            if (quijornaPlayers[num].playVideo) {
-                quijornaPlayers[num].playVideo();
-            }
-            if (goFullscreen) {
-                activarPantallaCompletaElemento(wrapper);
+            const box = document.getElementById(targetId);
+            if (box) {
+                box.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1" title="Fortificaciones de Quijorna (${num})" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
             }
         }
     }
 
-    function activarPantallaCompletaElemento(wrapper) {
-        if (wrapper.requestFullscreen) {
-            wrapper.requestFullscreen().catch(() => {
-                wrapper.classList.add('expanded-fallback');
-            });
-        } else if (wrapper.webkitRequestFullscreen) {
-            wrapper.webkitRequestFullscreen();
-        } else {
-            wrapper.classList.add('expanded-fallback');
+    function detenerYMostrarPortadaQuijorna(num) {
+        const facade = document.getElementById('facade-quijorna-' + num);
+        const wrapper = document.getElementById('wrapper-quijorna-' + num);
+        if (wrapper) {
+            wrapper.classList.remove('expanded-fallback');
+            wrapper.style.display = 'none';
         }
+        if (facade) facade.style.display = 'block';
+        document.body.style.overflow = '';
+    }
+
+    function reproducirQuijorna(num, e) {
+        if (e) e.stopPropagation();
+        const facade = document.getElementById('facade-quijorna-' + num);
+        const wrapper = document.getElementById('wrapper-quijorna-' + num);
+        if (!facade || !wrapper) return;
+        facade.style.display = 'none';
+        wrapper.style.display = 'block';
+        crearReproductorQuijorna(num);
     }
 
     function pantallaCompletaQuijorna(num, e) {
         if (e) e.stopPropagation();
+        const facade = document.getElementById('facade-quijorna-' + num);
         const wrapper = document.getElementById('wrapper-quijorna-' + num);
         if (!wrapper) return;
-        if (wrapper.style.display === 'none' || wrapper.style.display === '') {
-            reproducirQuijorna(num, e, true);
-        } else {
-            activarPantallaCompletaElemento(wrapper);
+        if (facade && facade.style.display !== 'none') {
+            facade.style.display = 'none';
+            wrapper.style.display = 'block';
+            crearReproductorQuijorna(num);
         }
+        const iframe = wrapper.querySelector('iframe');
+        if (wrapper.requestFullscreen) {
+            wrapper.requestFullscreen().catch(() => abrirAmpliadoFallback(wrapper));
+        } else if (wrapper.webkitRequestFullscreen) {
+            wrapper.webkitRequestFullscreen();
+        } else if (iframe && iframe.webkitEnterFullscreen) {
+            iframe.webkitEnterFullscreen();
+        } else {
+            abrirAmpliadoFallback(wrapper);
+        }
+    }
+
+    function abrirAmpliadoFallback(wrapper) {
+        wrapper.classList.add('expanded-fallback');
+        document.body.style.overflow = 'hidden';
     }
 
     function cerrarAmpliadoQuijorna(num, e) {
         if (e) e.stopPropagation();
         const wrapper = document.getElementById('wrapper-quijorna-' + num);
         if (wrapper) wrapper.classList.remove('expanded-fallback');
-        if (document.fullscreenElement && document.exitFullscreen) {
-            document.exitFullscreen().catch(() => {});
-        }
+        document.body.style.overflow = '';
     }
 
     // =========================================================
-    // 6. CERRAR MODAL DE FOTOS Y ESCAPE
+    // 6. MODALES Y TECLADO
     // =========================================================
     function cerrarModalFoto() {
         document.getElementById('modal-foto').style.display = 'none';
     }
 
-    document.addEventListener('keydown', function(event) {
-        if (event.key === "Escape") {
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
             cerrarModalFoto();
             cerrarModalEvau();
             cerrarAmpliadoQuijorna(1);
@@ -2807,8 +2801,8 @@ updateStats(); renderQuiz();
     });
 
     // =========================================================
-    // 7. ANIMACIÓN DE CABECERA + AUDIO CAMUFLADO EN LA "D" DE "DE LA HISTORIA"
-    //    (REPRODUCTOR CON MISMA ALTURA DE LETRA QUE APARECE AL FINAL)
+    // 7. ANIMACIÓN DE CABECERA + AUDIO CAMUFLADO EN LA "D" DE "DE"
+    //    (NO SUENA AL ABRIR; APARECE AL FINAL CON MISMA ALTURA)
     // =========================================================
     document.addEventListener("DOMContentLoaded", function() {
         openTab('bio');
@@ -2828,35 +2822,7 @@ updateStats(); renderQuiz();
         const logo = document.getElementById('logo-principal');
         const audioCabecera = document.getElementById('audio-himno-cabecera');
 
-        let audioDesbloqueado = false;
         let reproductorActivo = false;
-
-        function iniciarAudioSiNoEstaSonando() {
-            if (!audioCabecera) return;
-            if (!audioCabecera.paused && !audioCabecera.ended) {
-                audioDesbloqueado = true;
-                actualizarBotonD(true);
-                return;
-            }
-            const promesa = audioCabecera.play();
-            if (promesa !== undefined) {
-                promesa.then(() => {
-                    audioDesbloqueado = true;
-                    actualizarBotonD(true);
-                }).catch(() => {});
-            }
-        }
-
-        const eventosDesbloqueo = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
-        function alPrimerGesto() {
-            if (!audioDesbloqueado && !reproductorActivo) {
-                iniciarAudioSiNoEstaSonando();
-            }
-            if (audioDesbloqueado) {
-                eventosDesbloqueo.forEach(ev => document.removeEventListener(ev, alPrimerGesto));
-            }
-        }
-        eventosDesbloqueo.forEach(ev => document.addEventListener(ev, alPrimerGesto, { passive: true }));
 
         function actualizarBotonD(sonando) {
             const btn = document.getElementById('btn-audio-d');
@@ -2864,13 +2830,15 @@ updateStats(); renderQuiz();
             btn.setAttribute('aria-pressed', sonando ? 'true' : 'false');
             btn.setAttribute('title', sonando ? 'Pausar música' : 'Reproducir música');
             if (sonando) {
-                btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="1"></rect><rect x="14" y="3" width="5" height="18" rx="1"></rect></svg>';
+                btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="5.5" height="20" rx="1"></rect><rect x="14.5" y="2" width="5.5" height="20" rx="1"></rect></svg>';
             } else {
-                btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5,3 21,12 5,21"></polygon></svg>';
+                btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="4,2 22,12 4,22"></polygon></svg>';
             }
         }
 
         if (audioCabecera) {
+            audioCabecera.pause();
+            audioCabecera.currentTime = 0;
             audioCabecera.addEventListener('play', () => actualizarBotonD(true));
             audioCabecera.addEventListener('pause', () => actualizarBotonD(false));
             audioCabecera.addEventListener('ended', () => actualizarBotonD(false));
@@ -2880,8 +2848,8 @@ updateStats(); renderQuiz();
             const textoOriginal = titulo.textContent.trim();
             titulo.innerHTML = '';
 
-            // Índice 11 corresponde exactamente a la 'D' de "De la Historia" en "El Hilo de la Historia"
-            const INDICE_D_HISTORIA = 11;
+            // Índice 8 = letra 'd' de "de" en "El Hilo de la Historia"
+            const INDICE_D = 8;
 
             for (let i = 0; i < textoOriginal.length; i++) {
                 const span = document.createElement('span');
@@ -2922,7 +2890,7 @@ updateStats(); renderQuiz();
             function transformarDEnReproductor() {
                 if (reproductorActivo) return;
                 reproductorActivo = true;
-                const letraD = letras[INDICE_D_HISTORIA];
+                const letraD = letras[INDICE_D];
                 if (!letraD) return;
 
                 const btn = document.createElement('button');
@@ -2935,10 +2903,7 @@ updateStats(); renderQuiz();
                     e.stopPropagation();
                     if (!audioCabecera) return;
                     if (audioCabecera.paused) {
-                        audioCabecera.play().then(() => {
-                            audioDesbloqueado = true;
-                            actualizarBotonD(true);
-                        }).catch(() => {});
+                        audioCabecera.play().then(() => actualizarBotonD(true)).catch(() => {});
                     } else {
                         audioCabecera.pause();
                         actualizarBotonD(false);
@@ -2946,7 +2911,7 @@ updateStats(); renderQuiz();
                 };
 
                 letraD.replaceWith(btn);
-                actualizarBotonD(audioCabecera && !audioCabecera.paused && !audioCabecera.ended);
+                actualizarBotonD(false);
 
                 requestAnimationFrame(() => {
                     btn.style.opacity = '1';
@@ -2954,8 +2919,6 @@ updateStats(); renderQuiz();
             }
 
             setTimeout(() => {
-                iniciarAudioSiNoEstaSonando();
-
                 const bala = document.createElement('div');
                 bala.className = 'bala-negra';
                 cabecera.appendChild(bala);
@@ -2987,7 +2950,7 @@ updateStats(); renderQuiz();
                     setTimeout(() => {
                         const caza = document.createElement('div');
                         caza.className = 'caza-republicano';
-                        caza.innerHTML = '<img src="caza.png" alt="" aria-hidden="true">';
+                        caza.innerHTML = '<img src="caza-republicano.png" alt="" aria-hidden="true">';
                         cabecera.appendChild(caza);
 
                         const anchoCaza = caza.offsetWidth || 120;
@@ -3014,13 +2977,13 @@ updateStats(); renderQuiz();
 
                             setTimeout(() => {
                                 letras.forEach((l, i) => {
-                                    if (i === INDICE_D_HISTORIA) return;
+                                    if (i === INDICE_D) return;
                                     l.style.opacity = '1';
                                     l.style.transform = 'translateY(0)';
                                 });
                                 if (firma) firma.classList.add('visible');
 
-                                // El símbolo de reproducir aparece al final de todas las animaciones
+                                // Aparece el símbolo de reproducir SOLO cuando ya ha vuelto todo el título
                                 setTimeout(() => {
                                     transformarDEnReproductor();
                                 }, 750);
