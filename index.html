@@ -9,26 +9,30 @@
     <link rel="canonical" href="https://www.dehistoriasyguerras.com/">
     <meta name="google-site-verification" content="C8qFyVGnAKXho3NwhqGjtKqdvu9kPo4ILZjKm2sHDB8" />
 
-    <!-- PORTADA OFICIAL CON EL ESCUDO DG AL COMPARTIR -->
+    <!-- ICONO OFICIAL EN BUSCADORES (GOOGLE), PESTAÑAS Y MÓVILES -->
+    <link rel="icon" type="image/png" sizes="512x512" href="https://www.dehistoriasyguerras.com/escudo.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="escudo.png">
+    <link rel="shortcut icon" type="image/png" href="escudo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="escudo.png">
+
+    <!-- PORTADA OFICIAL CON EL NUEVO ESCUDO AL COMPARTIR -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
     <meta property="og:url" content="https://www.dehistoriasyguerras.com/">
     <meta property="og:site_name" content="El Hilo de la Historia">
     <meta property="og:title" content="El Hilo de la Historia | Crónica Histórica">
     <meta property="og:description" content="Divulgación histórica, memoria democrática, entrevistas, geopolítica y actualidad en El Hilo de la Historia.">
-    <meta property="og:image" content="https://www.dehistoriasyguerras.com/logo.png">
-    <meta property="og:image:secure_url" content="https://www.dehistoriasyguerras.com/logo.png">
+    <meta property="og:image" content="https://www.dehistoriasyguerras.com/escudo.png">
+    <meta property="og:image:secure_url" content="https://www.dehistoriasyguerras.com/escudo.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1024">
     <meta property="og:image:height" content="1024">
-    <meta property="og:image:alt" content="Escudo DG — El Hilo de la Historia">
+    <meta property="og:image:alt" content="Escudo — El Hilo de la Historia">
 
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="El Hilo de la Historia | Crónica Histórica">
     <meta name="twitter:description" content="Divulgación histórica, memoria democrática, entrevistas, geopolítica y actualidad en El Hilo de la Historia.">
-    <meta name="twitter:image" content="https://www.dehistoriasyguerras.com/logo.png">
-    
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%23000000'/%3E%3Cpath d='M50 14 L82 26 V54 C82 73 66 85 50 92 C34 85 18 73 18 54 V26 Z' fill='none' stroke='%23ffffff' stroke-width='5'/%3E%3Cline x1='50' y1='14' x2='50' y2='92' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M25 32 H38 C43 32 45 36 45 43 V65 C45 72 41 76 34 76 H25 Z M32 39 V69 H35 C37 69 38 67 38 64 V44 C38 41 37 39 35 39 Z' fill='%23ffffff'/%3E%3Cpath d='M75 32 H58 C54 32 53 35 53 40 V68 C53 73 55 76 60 76 H75 V54 H63 V60 H68 V69 H61 C60 69 60 68 60 66 V41 C60 39 61 39 62 39 H75 Z' fill='%23ffffff'/%3E%3C/svg%3E">
+    <meta name="twitter:image" content="https://www.dehistoriasyguerras.com/escudo.png">
     
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -45,9 +49,21 @@
           "url": "https://www.dehistoriasyguerras.com/",
           "inLanguage": "es",
           "description": "Crónica histórica, memoria democrática, entrevistas, geopolítica y actualidad.",
-          "image": "https://www.dehistoriasyguerras.com/logo.png",
+          "image": "https://www.dehistoriasyguerras.com/escudo.png",
           "publisher": {
             "@id": "https://www.dehistoriasyguerras.com/#person"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://www.dehistoriasyguerras.com/#organization",
+          "name": "El Hilo de la Historia",
+          "url": "https://www.dehistoriasyguerras.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.dehistoriasyguerras.com/escudo.png",
+            "width": 512,
+            "height": 512
           }
         },
         {
@@ -131,8 +147,8 @@
             --border-color: #e4e2dd;
             --bullet-start: 140px;
             --bullet-distance: 1000px;
-            --mosca-start: -160px;
-            --mosca-distance: 1200px;
+            --caza-start: -160px;
+            --caza-distance: 1200px;
         }
         
         *, *::before, *::after {
@@ -167,19 +183,21 @@
             gap: 26px; 
             position: relative; 
             overflow: hidden;
-            min-height: 115px; 
+            min-height: 124px; 
         }
         
         .header-logo {
             height: 108px; 
             width: 108px; 
             max-width: 100%;
+            object-fit: cover;
+            background: #000000;
             border-radius: 10px;
             flex-shrink: 0;
             position: relative;
-            z-index: 5; 
+            z-index: 8; 
             display: block;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
         }
 
         .titulos-container {
@@ -188,6 +206,7 @@
             justify-content: center;
             align-items: center;
             z-index: 6;
+            min-height: 52px;
         }
 
         header h1 { 
@@ -202,85 +221,66 @@
             white-space: nowrap; 
             position: relative;
             z-index: 2;
-            perspective: 800px;
             display: inline-flex;
-            align-items: center;
+            align-items: baseline;
         }
 
         header h1 span.title-char {
             display: inline-block;
-            transition: transform 0.28s cubic-bezier(0.2, 1, 0.3, 1), opacity 0.28s ease, color 0.2s ease;
-            transform-origin: bottom center;
-            will-change: transform, opacity;
+            transition: opacity 0.7s ease, transform 0.7s ease;
+            will-change: opacity, transform;
         }
 
-        /* REPRODUCTOR INTEGRADO EN LA "d" DE "DE LA HISTORIA" */
+        /* REPRODUCTOR CAMUFLADO EN LA "D" DE "DE LA HISTORIA" (SÍMBOLO NEGRO MISMA ALTURA) */
         .d-audio-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 0.88em;
-            height: 0.88em;
-            margin: 0 0.03em 0 0.01em;
+            width: 0.72em;
+            height: 0.72em;
+            margin: 0 0.04em 0 0.01em;
             padding: 0;
-            border-radius: 50%;
-            border: 2.5px solid var(--ink-black);
-            background: var(--news-red);
-            color: #ffffff;
+            border: none;
+            background: transparent;
+            color: var(--ink-black);
             cursor: pointer;
-            vertical-align: middle;
+            vertical-align: baseline;
             position: relative;
-            top: -0.02em;
-            box-shadow: 0 2px 8px rgba(184, 0, 0, 0.35);
-            transition: transform 0.25s cubic-bezier(0.2, 1, 0.3, 1), opacity 0.25s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-            transform-origin: bottom center;
+            top: 0.02em;
+            transition: opacity 0.7s ease, transform 0.25s ease, color 0.2s ease;
             flex-shrink: 0;
         }
 
         .d-audio-btn:hover {
-            background: var(--ink-black);
-            border-color: var(--news-red);
+            color: #3a3a3a;
             transform: scale(1.08);
         }
 
-        .d-audio-btn.playing {
-            background: var(--ink-black);
-            border-color: var(--news-red);
-            animation: pulso-reproductor 1.6s infinite ease-in-out;
-        }
-
         .d-audio-btn svg {
-            width: 48%;
-            height: 48%;
+            width: 100%;
+            height: 100%;
             fill: currentColor;
             display: block;
         }
 
-        .d-audio-btn .icon-play {
-            margin-left: 8%;
-        }
-
-        @keyframes pulso-reproductor {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(184, 0, 0, 0.55); }
-            50% { box-shadow: 0 0 0 7px rgba(184, 0, 0, 0); }
-        }
-
+        /* LEMA EMERGENTE EN LA PARTE INFERIOR DEL CONTENEDOR PARA QUE EL CAZA NUNCA LO TAPE */
         #lema-emergente {
             position: absolute;
-            top: 50%; 
+            bottom: 2px; 
             left: 50%; 
-            transform: translate(-50%, -50%); 
+            transform: translateX(-50%); 
             font-family: 'Georgia', 'Times New Roman', serif;
-            font-size: clamp(1rem, 2.15vw, 2.15rem); 
+            font-size: clamp(0.95rem, 2vw, 1.95rem); 
             color: var(--news-red);
             text-transform: uppercase;
-            letter-spacing: 2.5px;
+            letter-spacing: 2.2px;
             font-weight: 700;
             white-space: nowrap; 
-            z-index: 2;
+            z-index: 5;
             opacity: 0;
-            transition: opacity 0.65s ease;
+            transition: opacity 0.9s ease;
             pointer-events: none;
+            line-height: 1.1;
         }
 
         #lema-emergente.visible {
@@ -300,20 +300,20 @@
             opacity: 0;
             z-index: 8;
             pointer-events: none;
-            transition: opacity 0.8s ease;
+            transition: opacity 0.9s ease;
         }
 
         #firma-autor-cabecera.visible {
             opacity: 0.94;
         }
 
-        /* BALA QUE BARRE LAS LETRAS */
+        /* BALA QUE DESVANECE LAS LETRAS LENTAMENTE */
         .bala-negra {
             position: absolute;
             top: 50%; 
             left: var(--bullet-start);
-            width: 42px;
-            height: 8px; 
+            width: 40px;
+            height: 7px; 
             background: linear-gradient(90deg, #111 0%, #3a3a3a 100%);
             border-radius: 3px 50% 50% 3px;
             transform: translate3d(0, -50%, 0);
@@ -323,7 +323,7 @@
         }
 
         .disparando {
-            animation: vuelo-bala-gpu 2.4s linear forwards;
+            animation: vuelo-bala-gpu 3.2s linear forwards;
         }
 
         @keyframes vuelo-bala-gpu {
@@ -331,28 +331,39 @@
             100% { transform: translate3d(var(--bullet-distance), -50%, 0); }
         }
 
-        /* MOSCA REPUBLICANO (POLIKARPOV I-16) QUE CRUZA DESPUÉS DEL BARRIDO */
-        .mosca-republicano {
+        /* CAZA REPUBLICANO (IMAGEN DEL ARCHIVO caza-republicano.png) EN LA FRANJA SUPERIOR SIN TAPAR TEXTO */
+        .caza-republicano {
             position: absolute;
-            top: 50%;
-            left: var(--mosca-start);
-            width: 118px;
+            top: 12px;
+            left: var(--caza-start);
             height: 44px;
-            transform: translate3d(0, -50%, 0);
+            width: auto;
+            transform: translate3d(0, 0, 0);
             z-index: 7;
             pointer-events: none;
-            will-change: transform;
-            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+            will-change: transform, opacity;
+            opacity: 1;
+            transition: opacity 0.8s ease;
         }
 
-        .mosca-volando {
-            animation: vuelo-mosca-gpu 3.4s cubic-bezier(0.25, 0.85, 0.45, 1) forwards;
+        .caza-republicano img {
+            height: 100%;
+            width: auto;
+            display: block;
+            object-fit: contain;
         }
 
-        @keyframes vuelo-mosca-gpu {
-            0% { transform: translate3d(0, -54%, 0) rotate(-1.5deg); }
-            50% { transform: translate3d(calc(var(--mosca-distance) * 0.5), -46%, 0) rotate(1deg); }
-            100% { transform: translate3d(var(--mosca-distance), -52%, 0) rotate(-1deg); }
+        .caza-republicano.desvanecer {
+            opacity: 0;
+        }
+
+        .caza-volando {
+            animation: vuelo-caza-gpu 6.2s linear forwards;
+        }
+
+        @keyframes vuelo-caza-gpu {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(var(--caza-distance), 0, 0); }
         }
 
         /* NAVEGACIÓN PC */
@@ -1112,35 +1123,7 @@
             background: var(--news-red);
         }
 
-        /* ESTILOS CITA GEOPOLÍTICA */
-        #cita-twain {
-            font-family: 'Georgia', 'Times New Roman', serif;
-            font-size: 1.75rem;
-            text-align: center;
-            margin: 10px 0 20px 0;
-            font-style: italic;
-            font-weight: normal;
-            color: var(--ink-black);
-            position: relative;
-            min-height: 2rem; 
-        }
-        
-        .quote-letter {
-            display: inline-block;
-            color: var(--ink-black);
-            transform-origin: bottom center;
-            transition: color 0.5s ease-out; 
-            will-change: transform, opacity;
-        }
-        .quote-letter.is-red { color: #8a0303; }
-        @keyframes single-letter-drop {
-            0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
-            70% { opacity: 1; } 
-            100% { transform: translate3d(0, 600px, 0) rotate(45deg); opacity: 0; } 
-        }
-        .quote-letter.falling { animation: single-letter-drop 1.2s ease-in forwards; }
-
-        .video-card h3:not(#cita-twain) { 
+        .video-card h3 { 
             font-family: 'Georgia', 'Times New Roman', serif; 
             font-size: 1.75rem; 
             margin: 0 0 14px 0; 
@@ -1277,35 +1260,35 @@
                 flex-direction: row; 
                 justify-content: flex-start; 
                 gap: 10px;
-                padding: 12px 12px;
-                min-height: 72px;
+                padding: 14px 12px;
+                min-height: 82px;
             }
             .header-logo { height: 50px; width: 50px; border-radius: 6px; flex-shrink: 0; }
-            .titulos-container { flex: 1; justify-content: flex-start; min-width: 0; }
-            header h1 { font-size: clamp(0.84rem, 4.15vw, 1.35rem); text-align: left; }
-            .d-audio-btn { border-width: 1.5px; }
+            .titulos-container { flex: 1; justify-content: flex-start; min-width: 0; min-height: 54px; }
+            header h1 { font-size: clamp(0.86rem, 4.3vw, 1.35rem); text-align: left; }
             
             #lema-emergente {
                 left: 0;
                 right: 0;
+                bottom: 4px;
                 width: 100%;
-                transform: translateY(-50%);
-                font-size: clamp(0.62rem, 2.8vw, 0.88rem);
-                letter-spacing: 0.8px;
-                white-space: normal;
-                text-align: center;
-                line-height: 1.15;
+                transform: none;
+                font-size: clamp(0.6rem, 2.65vw, 0.85rem);
+                letter-spacing: 0.6px;
+                white-space: nowrap;
+                text-align: left;
+                line-height: 1.1;
             }
-            #lema-emergente.visible { transform: translateY(-50%); }
+            #lema-emergente.visible { transform: none; }
 
             #firma-autor-cabecera {
                 right: 10px;
-                bottom: 4px;
-                font-size: 0.62rem;
+                bottom: 3px;
+                font-size: 0.58rem;
             }
             
-            .bala-negra { height: 6px; width: 30px; }
-            .mosca-republicano { width: 84px; height: 32px; }
+            .bala-negra { height: 5px; width: 28px; }
+            .caza-republicano { top: 6px; height: 26px; }
 
             /* NAVEGACIÓN EN UNA SOLA LÍNEA CON MÁRGENES CÓMODOS */
             nav {
@@ -1392,13 +1375,7 @@
 <audio id="audio-himno-cabecera" src="si_me_quieres_escribir.mp3" preload="auto"></audio>
 
 <header id="zona-cabecera">
-    <svg id="logo-principal" class="header-logo" viewBox="0 0 100 100" role="img" aria-label="Escudo DG">
-        <rect width="100" height="100" rx="12" fill="#000000"/>
-        <path d="M50 14 L82 26 V54 C82 73 66 85 50 92 C34 85 18 73 18 54 V26 Z" fill="none" stroke="#ffffff" stroke-width="5"/>
-        <line x1="50" y1="14" x2="50" y2="92" stroke="#ffffff" stroke-width="4"/>
-        <path d="M25 32 H38 C43 32 45 36 45 43 V65 C45 72 41 76 34 76 H25 Z M32 39 V69 H35 C37 69 38 67 38 64 V44 C38 41 37 39 35 39 Z" fill="#ffffff"/>
-        <path d="M75 32 H58 C54 32 53 35 53 40 V68 C53 73 55 76 60 76 H75 V54 H63 V60 H68 V69 H61 C60 69 60 68 60 66 V41 C60 39 61 39 62 39 H75 Z" fill="#ffffff"/>
-    </svg>
+    <img id="logo-principal" class="header-logo" src="escudo.png" alt="Escudo — El Hilo de la Historia">
     <div class="titulos-container">
         <h1 id="titulo-principal">El Hilo de la Historia</h1>
         <h2 id="lema-emergente">Geopolítica, Historia, Actualidad</h2>
@@ -2617,10 +2594,6 @@ updateStats(); renderQuiz();
         if (activeBtn) {
             activeBtn.classList.add("active");
         }
-
-        if (tabName === 'geopolitica') {
-            iniciarAnimacionCita();
-        }
     }
 
     // =========================================================
@@ -2665,157 +2638,11 @@ updateStats(); renderQuiz();
     }
 
     // =========================================================
-    // 3. MODAL A PANTALLA COMPLETA PARA PRESENTACIÓN Y CUESTIONARIO EVAU
+    // 3. DESPLEGABLES DE ESPAÑA
     // =========================================================
-    function abrirModalEvau(templateId, tituloModal) {
-        var tpl = document.getElementById(templateId);
-        var modal = document.getElementById('evau-fullscreen-modal');
-        var iframe = document.getElementById('evau-modal-iframe');
-        var titleEl = document.getElementById('evau-modal-title');
-        if (!tpl || !modal || !iframe) return;
-
-        titleEl.textContent = tituloModal || 'Historia para la EvAU';
-        iframe.srcdoc = tpl.innerHTML;
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-
-        if (modal.requestFullscreen) {
-            modal.requestFullscreen().catch(function(){});
-        } else if (modal.webkitRequestFullscreen) {
-            modal.webkitRequestFullscreen();
-        }
-    }
-
-    function pantallaCompletaModalEvau() {
-        var modal = document.getElementById('evau-fullscreen-modal');
-        if (!modal) return;
-        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-            if (modal.requestFullscreen) {
-                modal.requestFullscreen().catch(function(){});
-            } else if (modal.webkitRequestFullscreen) {
-                modal.webkitRequestFullscreen();
-            }
-        } else {
-            if (document.exitFullscreen) {
-                document.exitFullscreen().catch(function(){});
-            } else if (document.webkitExitFullscreen) {
-                document.webkitExitFullscreen();
-            }
-        }
-    }
-
-    function cerrarModalEvau() {
-        var modal = document.getElementById('evau-fullscreen-modal');
-        var iframe = document.getElementById('evau-modal-iframe');
-        if (document.fullscreenElement || document.webkitFullscreenElement) {
-            if (document.exitFullscreen) {
-                document.exitFullscreen().catch(function(){});
-            } else if (document.webkitExitFullscreen) {
-                document.webkitExitFullscreen();
-            }
-        }
-        if (modal) modal.classList.remove('open');
-        if (iframe) iframe.srcdoc = '';
-        document.body.style.overflow = '';
-    }
-
-    // =========================================================
-    // 4. REPRODUCTOR DE YOUTUBE PARA FORTIFICACIONES DE QUIJORNA
-    // =========================================================
-    const QUIJORNA_VIDEOS = {
-        1: 'e1z7kF3wUfc',
-        2: '37o8a5r2Brc'
-    };
-    const quijornaPlayers = {};
-    let ytApiReady = false;
-
-    window.onYouTubeIframeAPIReady = function() {
-        ytApiReady = true;
-    };
-
-    function reproducirQuijorna(num, event) {
-        if (event) event.stopPropagation();
-        const facade = document.getElementById('facade-quijorna-' + num);
-        const wrapper = document.getElementById('wrapper-quijorna-' + num);
-        if (!wrapper) return;
-
-        if (facade) facade.style.display = 'none';
-        wrapper.style.display = 'block';
-
-        if (quijornaPlayers[num] && typeof quijornaPlayers[num].playVideo === 'function') {
-            quijornaPlayers[num].playVideo();
-            return;
-        }
-
-        const videoId = QUIJORNA_VIDEOS[num];
-        const containerId = 'yt-quijorna-' + num;
-
-        if (ytApiReady && window.YT && window.YT.Player) {
-            quijornaPlayers[num] = new YT.Player(containerId, {
-                videoId: videoId,
-                playerVars: {
-                    autoplay: 1,
-                    rel: 0,
-                    modestbranding: 1,
-                    playsinline: 1,
-                    fs: 1
-                },
-                events: {
-                    onReady: function(e) {
-                        e.target.playVideo();
-                    }
-                }
-            });
-        } else {
-            const container = document.getElementById(containerId);
-            if (container && !container.querySelector('iframe')) {
-                const iframe = document.createElement('iframe');
-                iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&fs=1';
-                iframe.title = 'Fortificaciones de Quijorna (' + num + ')';
-                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
-                iframe.allowFullscreen = true;
-                container.appendChild(iframe);
-            }
-        }
-    }
-
-    function pantallaCompletaQuijorna(num, event) {
-        if (event) event.stopPropagation();
-        reproducirQuijorna(num);
-
-        const wrapper = document.getElementById('wrapper-quijorna-' + num);
-        if (!wrapper) return;
-
-        if (wrapper.requestFullscreen) {
-            wrapper.requestFullscreen().catch(function() {
-                wrapper.classList.add('expanded-fallback');
-            });
-        } else if (wrapper.webkitRequestFullscreen) {
-            wrapper.webkitRequestFullscreen();
-        } else {
-            wrapper.classList.add('expanded-fallback');
-        }
-    }
-
-    function cerrarAmpliadoQuijorna(num, event) {
-        if (event) event.stopPropagation();
-        const wrapper = document.getElementById('wrapper-quijorna-' + num);
-        if (wrapper) {
-            wrapper.classList.remove('expanded-fallback');
-        }
-        if (document.fullscreenElement) {
-            document.exitFullscreen().catch(function() {});
-        }
-    }
-
-    // =========================================================
-    // 5. ACORDEONES DE CONTENIDO
-    // =========================================================
-    function toggleSection(contentId, headerElement) {
+    function toggleSection(contentId, triggerElement) {
         var content = document.getElementById(contentId);
-        var icon = headerElement.querySelector('.accordion-icon');
-        if (!content) return;
-        
+        var icon = triggerElement.querySelector('.accordion-icon');
         if (content.style.display === "none" || content.style.display === "") {
             content.style.display = "block";
             if (icon) icon.textContent = "−";
@@ -2826,304 +2653,320 @@ updateStats(); renderQuiz();
     }
 
     // =========================================================
-    // 6. CITA GEOPOLÍTICA
+    // 4. MODAL PANTALLA COMPLETA PARA PRESENTACIÓN Y CUESTIONARIO EVAU
     // =========================================================
-    let citaAnimada = false;
+    function abrirModalEvau(templateId, titulo) {
+        const tpl = document.getElementById(templateId);
+        const modal = document.getElementById('evau-fullscreen-modal');
+        const iframe = document.getElementById('evau-modal-iframe');
+        const titleEl = document.getElementById('evau-modal-title');
+        if (!tpl || !modal || !iframe) return;
 
-    function iniciarAnimacionCita() {
-        const citaContainer = document.getElementById('cita-twain');
-        if (!citaContainer || citaAnimada) return;
-        citaAnimada = true;
+        titleEl.textContent = titulo;
+        iframe.srcdoc = tpl.innerHTML.trim();
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
 
-        const textoCita = '“La historia no se repite pero rima.” - Mark Twain';
-        citaContainer.innerHTML = '';
-
-        const spans = [];
-        for (let i = 0; i < textoCita.length; i++) {
-            const char = textoCita[i];
-            const span = document.createElement('span');
-            span.textContent = char;
-            span.className = 'quote-letter';
-            if (char === ' ') span.style.width = '0.35em';
-            citaContainer.appendChild(span);
-            spans.push(span);
+    function pantallaCompletaModalEvau() {
+        const modal = document.getElementById('evau-fullscreen-modal');
+        if (!modal) return;
+        const req = modal.requestFullscreen || modal.webkitRequestFullscreen || modal.msRequestFullscreen;
+        if (req) {
+            Promise.resolve(req.call(modal)).catch(() => {});
         }
+    }
 
-        const redIndices = [1, 2, 13, 14, 15, 29, 30, 31, 32, 33, 38, 39, 40, 41, 43, 44, 45, 46, 47];
+    function cerrarModalEvau() {
+        const modal = document.getElementById('evau-fullscreen-modal');
+        const iframe = document.getElementById('evau-modal-iframe');
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+            const exit = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+        }
+        if (modal) modal.classList.remove('open');
+        if (iframe) iframe.srcdoc = '';
+        document.body.style.overflow = '';
+    }
 
-        setTimeout(() => {
-            redIndices.forEach(index => {
-                if (spans[index]) spans[index].classList.add('is-red');
-            });
+    // =========================================================
+    // 5. REPRODUCTOR YOUTUBE PARA QUIJORNA
+    // =========================================================
+    const QUIJORNA_VIDEOS = {
+        1: { id: 'l-j-qT3-7y4', player: null, ready: false, pendingPlay: false },
+        2: { id: 'h4u_e2c6TBI', player: null, ready: false, pendingPlay: false }
+    };
 
-            setTimeout(() => {
-                let fallIndex = 0;
-                const fallInterval = setInterval(() => {
-                    if (fallIndex < spans.length) {
-                        spans[fallIndex].classList.add('falling');
-                        fallIndex++;
-                    } else {
-                        clearInterval(fallInterval);
-                        setTimeout(() => {
-                            citaContainer.style.display = 'none';
-                        }, 1250);
+    window.onYouTubeIframeAPIReady = function() {
+        [1, 2].forEach(num => {
+            const item = QUIJORNA_VIDEOS[num];
+            const el = document.getElementById('yt-quijorna-' + num);
+            if (!el) return;
+            item.player = new YT.Player('yt-quijorna-' + num, {
+                videoId: item.id,
+                playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
+                events: {
+                    onReady: function(e) {
+                        item.ready = true;
+                        if (item.pendingPlay) {
+                            item.pendingPlay = false;
+                            e.target.playVideo();
+                        }
                     }
-                }, 45);
-            }, 3000); 
-
-        }, 1200);
-    }
-
-    // =========================================================
-    // 7. MODAL PARA AMPLIAR IMÁGENES
-    // =========================================================
-    function cerrarModalFoto() {
-        document.getElementById('modal-foto').style.display = 'none';
-    }
-
-    document.addEventListener("DOMContentLoaded", function() {
-        document.getElementById("defaultOpen").click();
-
-        const modal = document.getElementById('modal-foto');
-        const modalImg = document.getElementById('foto-ampliada');
-        
-        document.querySelectorAll('.bio-photo, .img-seccion, .social-capture-frame img, .press-figure img').forEach(img => {
-            img.addEventListener('click', function() {
-                modalImg.src = this.src;
-                modalImg.alt = this.alt;
-                modal.style.display = 'flex';
+                }
             });
         });
+    };
 
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                if (modal.style.display === 'flex') {
-                    cerrarModalFoto();
-                }
-                const evauModal = document.getElementById('evau-fullscreen-modal');
-                if (evauModal && evauModal.classList.contains('open')) {
-                    cerrarModalEvau();
-                }
+    function activarReproductorQuijorna(num) {
+        const facade = document.getElementById('facade-quijorna-' + num);
+        const wrapper = document.getElementById('wrapper-quijorna-' + num);
+        if (facade) facade.style.display = 'none';
+        if (wrapper) wrapper.style.display = 'block';
+    }
+
+    function reproducirQuijorna(num, event) {
+        if (event) event.stopPropagation();
+        activarReproductorQuijorna(num);
+        const item = QUIJORNA_VIDEOS[num];
+        if (!item) return;
+
+        if (item.ready && item.player && typeof item.player.playVideo === 'function') {
+            item.player.playVideo();
+        } else {
+            item.pendingPlay = true;
+            if (!item.player && window.YT && window.YT.Player) {
+                window.onYouTubeIframeAPIReady();
             }
-        });
-    });
+        }
+    }
+
+    function pantallaCompletaQuijorna(num, event) {
+        if (event) event.stopPropagation();
+        activarReproductorQuijorna(num);
+        const wrapper = document.getElementById('wrapper-quijorna-' + num);
+        if (!wrapper) return;
+
+        reproducirQuijorna(num);
+
+        const reqFs = wrapper.requestFullscreen || wrapper.webkitRequestFullscreen || wrapper.msRequestFullscreen;
+        if (reqFs) {
+            Promise.resolve(reqFs.call(wrapper)).catch(() => {
+                wrapper.classList.add('expanded-fallback');
+            });
+        } else {
+            wrapper.classList.add('expanded-fallback');
+        }
+    }
+
+    function cerrarAmpliadoQuijorna(num, event) {
+        if (event) event.stopPropagation();
+        const wrapper = document.getElementById('wrapper-quijorna-' + num);
+        if (wrapper) wrapper.classList.remove('expanded-fallback');
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+            const exitFs = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exitFs) exitFs.call(document);
+        }
+    }
 
     // =========================================================
-    // 8. ANIMACIÓN DE CABECERA:
-    //    1) "EL HILO DE LA HISTORIA" visible 1 segundo
-    //    2) Bala barre todas las letras del título
-    //    3) Con la cabecera vacía, cruza el Mosca republicano y emerge "GEOPOLÍTICA, HISTORIA, ACTUALIDAD" + firma
-    //    4) Reaparece "EL HILO DE LA HISTORIA" con la "d" sustituida por el reproductor de si_me_quieres_escribir.mp3
+    // 6. REPRODUCTOR CAMUFLADO EN LA "D" DE "DE LA HISTORIA"
     // =========================================================
-    window.addEventListener('load', function() {
-        const h1 = document.getElementById('titulo-principal');
+    const SVG_PLAY_CAMUFLADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="3,2 22,12 3,22"></polygon></svg>';
+    const SVG_PAUSE_CAMUFLADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="5.5" height="20"></rect><rect x="14.5" y="2" width="5.5" height="20"></rect></svg>';
+
+    function sincronizarBotonHimno(reproduciendo) {
+        const btn = document.getElementById('btn-play-d');
+        if (!btn) return;
+        btn.innerHTML = reproduciendo ? SVG_PAUSE_CAMUFLADO : SVG_PLAY_CAMUFLADO;
+        btn.setAttribute('aria-label', reproduciendo ? 'Pausar Si me quieres escribir' : 'Reproducir Si me quieres escribir');
+        btn.title = reproduciendo ? 'Pausar música' : 'Escuchar: Si me quieres escribir';
+    }
+
+    function toggleHimnoCabecera(event) {
+        if (event) event.stopPropagation();
+        const audio = document.getElementById('audio-himno-cabecera');
+        if (!audio) return;
+
+        if (audio.paused) {
+            audio.play().then(() => {
+                sincronizarBotonHimno(true);
+            }).catch(() => {
+                sincronizarBotonHimno(false);
+            });
+        } else {
+            audio.pause();
+            sincronizarBotonHimno(false);
+        }
+    }
+
+    // =========================================================
+    // 7. ANIMACIÓN DE CABECERA (LENTA, SIN TAPAR LETRAS Y CON CAZA DEL ARCHIVO)
+    // =========================================================
+    function iniciarAnimacionCabecera() {
         const header = document.getElementById('zona-cabecera');
         const logo = document.getElementById('logo-principal');
+        const titulo = document.getElementById('titulo-principal');
         const lema = document.getElementById('lema-emergente');
         const firma = document.getElementById('firma-autor-cabecera');
-        const audioHimno = document.getElementById('audio-himno-cabecera');
 
-        const texto = "EL HILO DE LA HISTORIA";
-        const indiceD = 8; // La "D" de "DE" en "EL HILO DE LA HISTORIA"
-        h1.innerHTML = '';
-
+        const textoOriginal = titulo.textContent.trim();
+        titulo.innerHTML = ''; 
+        
         const elementosTitulo = [];
-        let botonAudioD = null;
+        let indiceLetraD = -1;
 
-        function crearBotonReproductorD() {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'd-audio-btn';
-            btn.setAttribute('aria-label', 'Reproducir o pausar Si me quieres escribir');
-            btn.title = 'Reproducir / Pausar: Si me quieres escribir';
-            btn.innerHTML = '<svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>';
-
-            btn.addEventListener('click', function(e) {
-                e.stopPropagation();
-                if (!audioHimno) return;
-                if (audioHimno.paused) {
-                    audioHimno.play().then(function() {
-                        actualizarEstadoBotonAudio(true);
-                    }).catch(function() {});
-                } else {
-                    audioHimno.pause();
-                    actualizarEstadoBotonAudio(false);
-                }
-            });
-            return btn;
-        }
-
-        function actualizarEstadoBotonAudio(reproduciendo) {
-            if (!botonAudioD) return;
-            if (reproduciendo) {
-                botonAudioD.classList.add('playing');
-                botonAudioD.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
+        for (let i = 0; i < textoOriginal.length; i++) {
+            const char = textoOriginal[i];
+            if (i === 8 && (char === 'd' || char === 'D')) {
+                const btnD = document.createElement('button');
+                btnD.type = 'button';
+                btnD.id = 'btn-play-d';
+                btnD.className = 'd-audio-btn title-char';
+                btnD.innerHTML = SVG_PLAY_CAMUFLADO;
+                btnD.setAttribute('aria-label', 'Reproducir Si me quieres escribir');
+                btnD.title = 'Escuchar: Si me quieres escribir';
+                btnD.onclick = toggleHimnoCabecera;
+                titulo.appendChild(btnD);
+                elementosTitulo.push(btnD);
+                indiceLetraD = i;
             } else {
-                botonAudioD.classList.remove('playing');
-                botonAudioD.innerHTML = '<svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>';
+                const span = document.createElement('span');
+                span.className = 'title-char';
+                span.textContent = (char === ' ') ? '\u00A0' : char;
+                titulo.appendChild(span);
+                elementosTitulo.push(span);
             }
         }
 
+        const audioHimno = document.getElementById('audio-himno-cabecera');
         if (audioHimno) {
-            audioHimno.addEventListener('play', function() { actualizarEstadoBotonAudio(true); });
-            audioHimno.addEventListener('pause', function() { actualizarEstadoBotonAudio(false); });
-            audioHimno.addEventListener('ended', function() { actualizarEstadoBotonAudio(false); });
+            audioHimno.addEventListener('ended', () => sincronizarBotonHimno(false));
+            audioHimno.addEventListener('pause', () => sincronizarBotonHimno(false));
+            audioHimno.addEventListener('play', () => sincronizarBotonHimno(true));
         }
 
-        // Construimos las letras iniciales de "EL HILO DE LA HISTORIA"
-        for (let i = 0; i < texto.length; i++) {
-            const char = texto[i];
-            const span = document.createElement('span');
-            span.textContent = char;
-            span.className = 'title-char';
-            if (char === ' ') span.style.width = '0.32em';
-            h1.appendChild(span);
-            elementosTitulo.push(span);
-        }
-
-        const headerRect = header.getBoundingClientRect();
-        const logoRect = logo.getBoundingClientRect();
-        const startX = (logoRect.left - headerRect.left) + (logoRect.width / 2);
-        const totalDist = headerRect.width - startX + 100;
-
-        header.style.setProperty('--bullet-start', startX + 'px');
-        header.style.setProperty('--bullet-distance', totalDist + 'px');
-
-        const spansInfo = elementosTitulo.map((span, idx) => {
-            const rect = span.getBoundingClientRect();
-            const centerX = (rect.left - headerRect.left) + (rect.width / 2);
-            return { el: span, idx: idx, centerX: centerX, hit: false };
-        });
-
-        // 1. Esperar exactamente 1 segundo antes de disparar la bala que barre las letras
+        // Esperar 1 segundo exacto antes de lanzar la bala
         setTimeout(() => {
+            const headerRect = header.getBoundingClientRect();
+            const logoRect = logo.getBoundingClientRect();
+            
+            const salidaBalaX = (logoRect.right - headerRect.left) - 4;
+            const recorridoBala = headerRect.width - salidaBalaX + 80;
+            
+            header.style.setProperty('--bullet-start', salidaBalaX + 'px');
+            header.style.setProperty('--bullet-distance', recorridoBala + 'px');
+
+            const datosLetras = elementosTitulo.map(el => {
+                const r = el.getBoundingClientRect();
+                return { el: el, x: r.left - headerRect.left, desvanecida: false };
+            });
+
             const bala = document.createElement('div');
             bala.className = 'bala-negra';
             header.appendChild(bala);
-            bala.offsetWidth;
+            
+            void bala.offsetWidth;
             bala.classList.add('disparando');
 
-            const duracionBala = 1950;
-            const tiempoInicioBala = performance.now();
+            const duracionBalaMs = 3200;
+            let inicioBala = null;
 
-            function barridoBala(ahora) {
-                const progreso = Math.min((ahora - tiempoInicioBala) / duracionBala, 1);
-                const balaX = startX + (totalDist * progreso);
+            function comprobarImpactoBala(timestamp) {
+                if (!inicioBala) inicioBala = timestamp;
+                const progreso = Math.min((timestamp - inicioBala) / duracionBalaMs, 1);
+                const balaPuntaX = salidaBalaX + (recorridoBala * progreso) + 28;
 
-                spansInfo.forEach(item => {
-                    if (!item.hit && balaX >= item.centerX) {
-                        item.hit = true;
-                        if (item.el.textContent.trim() !== '') {
-                            const desplazamientoX = 28 + Math.random() * 24;
-                            const giro = 55 + Math.random() * 35;
-                            item.el.style.transform = `translate3d(${desplazamientoX}px, 28px, 0) rotate(${giro}deg)`;
-                            item.el.style.opacity = '0';
-                        } else {
-                            item.el.style.opacity = '0';
-                        }
+                for (let i = 0; i < datosLetras.length; i++) {
+                    if (!datosLetras[i].desvanecida && balaPuntaX >= datosLetras[i].x) {
+                        datosLetras[i].desvanecida = true;
+                        datosLetras[i].el.style.opacity = '0';
+                        datosLetras[i].el.style.transform = 'translateY(-4px)';
                     }
-                });
+                }
 
                 if (progreso < 1) {
-                    requestAnimationFrame(barridoBala);
+                    requestAnimationFrame(comprobarImpactoBala);
                 } else {
                     bala.remove();
-                    lanzarMoscaYLema();
+                    lanzarCazaRepublicano();
                 }
             }
 
-            requestAnimationFrame(barridoBala);
-
-            // 2. Cuando ya no quedan letras en pie, cruza el Mosca republicano y emerge "Geopolítica, Historia, Actualidad"
-            function lanzarMoscaYLema() {
-                const moscaStart = -150;
-                const moscaDist = headerRect.width + 320;
-                header.style.setProperty('--mosca-start', moscaStart + 'px');
-                header.style.setProperty('--mosca-distance', moscaDist + 'px');
-
-                const mosca = document.createElement('div');
-                mosca.className = 'mosca-republicano';
-                mosca.setAttribute('aria-hidden', 'true');
-                // Silueta lateral de caza Polikarpov I-16 "Mosca" con escarapela tricolor republicana
-                mosca.innerHTML = `
-                    <svg viewBox="0 0 180 68" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Estela de aire -->
-                        <line x1="2" y1="26" x2="28" y2="26" stroke="#B80000" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-                        <line x1="8" y1="36" x2="34" y2="36" stroke="#121212" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
-                        <!-- Deriva y timón de cola tricolor republicano (rojo-amarillo-morado) -->
-                        <path d="M36 33 L24 14 L38 14 L49 31 Z" fill="#B80000"/>
-                        <rect x="25" y="14" width="4.5" height="18" fill="#C60B1E"/>
-                        <rect x="29.5" y="14" width="4.5" height="18" fill="#FFC400"/>
-                        <rect x="34" y="14" width="4.5" height="18" fill="#6A1B9A"/>
-                        <!-- Fuselaje característico corto y robusto del I-16 Mosca -->
-                        <path d="M34 33 C52 24, 108 21, 146 24 L152 30 L152 42 L146 47 C108 50, 56 46, 34 38 Z" fill="#4b573b" stroke="#1f2418" stroke-width="1.5"/>
-                        <!-- Cabina abierta y piloto -->
-                        <path d="M78 24 C84 18, 94 18, 98 24 Z" fill="#1e1e1e"/>
-                        <circle cx="88" cy="20" r="3.5" fill="#2b2b2b"/>
-                        <!-- Morro radial M-25 -->
-                        <rect x="142" y="23" width="11" height="25" rx="3" fill="#2c3323" stroke="#121212" stroke-width="1.3"/>
-                        <!-- Ala baja perfilada -->
-                        <path d="M84 38 L128 38 L120 45 L80 44 Z" fill="#3a442d" stroke="#181c13" stroke-width="1.2"/>
-                        <!-- Escarapela republicana en fuselaje -->
-                        <circle cx="62" cy="35" r="7.5" fill="#6A1B9A"/>
-                        <circle cx="62" cy="35" r="5" fill="#FFC400"/>
-                        <circle cx="62" cy="35" r="2.5" fill="#C60B1E"/>
-                        <!-- Hélice en giro -->
-                        <ellipse cx="156" cy="35.5" rx="2.5" ry="21" fill="#181818" opacity="0.8"/>
-                        <polygon points="153,31 163,35.5 153,40" fill="#121212"/>
-                    </svg>
-                `;
-                header.appendChild(mosca);
-                mosca.offsetWidth;
-                mosca.classList.add('mosca-volando');
-
-                // Aparece el lema "Geopolítica, Historia, Actualidad" y la firma al paso del Mosca
-                setTimeout(() => {
-                    lema.classList.add('visible');
-                    if (firma) firma.classList.add('visible');
-                }, 650);
-
-                // 3. Después de mostrarse el lema, vuelve "EL HILO DE LA HISTORIA" con la "D" reemplazada por el reproductor
-                setTimeout(() => {
-                    mosca.remove();
-                    lema.classList.remove('visible');
-
-                    setTimeout(() => {
-                        h1.innerHTML = '';
-                        const nuevosElementos = [];
-
-                        for (let i = 0; i < texto.length; i++) {
-                            if (i === indiceD) {
-                                botonAudioD = crearBotonReproductorD();
-                                botonAudioD.style.opacity = '0';
-                                botonAudioD.style.transform = 'translate3d(0, -18px, 0) scale(0.7)';
-                                h1.appendChild(botonAudioD);
-                                nuevosElementos.push(botonAudioD);
-                            } else {
-                                const char = texto[i];
-                                const span = document.createElement('span');
-                                span.textContent = char;
-                                span.className = 'title-char';
-                                if (char === ' ') span.style.width = '0.32em';
-                                span.style.opacity = '0';
-                                span.style.transform = 'translate3d(0, -16px, 0)';
-                                h1.appendChild(span);
-                                nuevosElementos.push(span);
-                            }
-                        }
-
-                        // Entrada escalonada y suave de todo el título final
-                        nuevosElementos.forEach((el, idx) => {
-                            setTimeout(() => {
-                                el.style.opacity = '1';
-                                el.style.transform = 'translate3d(0, 0, 0) scale(1)';
-                            }, idx * 28);
-                        });
-                    }, 480);
-                }, 3600);
-            }
+            requestAnimationFrame(comprobarImpactoBala);
         }, 1000);
+
+        function lanzarCazaRepublicano() {
+            const headerRect = header.getBoundingClientRect();
+            const logoRect = logo.getBoundingClientRect();
+            const salidaCazaX = (logoRect.right - headerRect.left) - 10;
+            const recorridoCaza = headerRect.width - salidaCazaX + 180;
+
+            header.style.setProperty('--caza-start', salidaCazaX + 'px');
+            header.style.setProperty('--caza-distance', recorridoCaza + 'px');
+
+            const caza = document.createElement('div');
+            caza.className = 'caza-republicano';
+            caza.innerHTML = '<img src="caza-republicano.png" alt="Caza republicano">';
+            header.appendChild(caza);
+
+            // Aparecen el lema abajo y la firma mientras el caza avanza lentamente por arriba sin tapar letras
+            setTimeout(() => {
+                lema.classList.add('visible');
+                if (firma) firma.classList.add('visible');
+            }, 600);
+
+            void caza.offsetWidth;
+            caza.classList.add('caza-volando');
+
+            // Desvanecer el avión, el lema y la firma antes de mostrar el título definitivo
+            setTimeout(() => {
+                caza.classList.add('desvanecer');
+                lema.classList.remove('visible');
+                if (firma) firma.classList.remove('visible');
+            }, 4700);
+
+            setTimeout(() => {
+                caza.remove();
+                elementosTitulo.forEach((el, idx) => {
+                    el.style.transition = 'opacity 0.9s ease, transform 0.9s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = (idx === indiceLetraD) ? 'translateY(0)' : 'translateY(0)';
+                });
+            }, 5600);
+        }
+    }
+
+    // =========================================================
+    // 8. MODAL DE FOTOS Y ARRANQUE
+    // =========================================================
+    document.addEventListener("DOMContentLoaded", function() {
+        openTab('bio');
+        iniciarAnimacionCabecera();
+
+        const modal = document.getElementById('modal-foto');
+        const modalImg = document.getElementById('foto-ampliada');
+        const imagenes = document.querySelectorAll('img:not(.header-logo):not(.no-modal)');
+
+        imagenes.forEach(img => {
+            img.addEventListener('click', function() {
+                if (this.closest('.caza-republicano')) return;
+                modal.style.display = 'flex';
+                modalImg.src = this.src;
+            });
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                cerrarModalFoto();
+                cerrarModalEvau();
+            }
+        });
     });
+
+    function cerrarModalFoto() {
+        document.getElementById('modal-foto').style.display = 'none';
+    }
 </script>
 
 </body>
