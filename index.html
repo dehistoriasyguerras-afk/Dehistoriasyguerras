@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>El Hilo de la Historia | Crónica Histórica</title>
-    <meta name="description" content="El Hilo de la Historia: crónica histórica, memoria democrática, entrevistas, geopolítica, actualidad y recursos de Historia de España para la EvAU por José María Jover Rubio.">
+    <meta name="description" content="El Hilo de la Historia: crónica histórica, memoria democrática, entrevistas, actualidad y recursos de Historia de España para la EvAU por José María Jover Rubio.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.dehistoriasyguerras.com/">
     <meta name="google-site-verification" content="C8qFyVGnAKXho3NwhqGjtKqdvu9kPo4ILZjKm2sHDB8" />
@@ -21,7 +21,7 @@
     <meta property="og:url" content="https://www.dehistoriasyguerras.com/">
     <meta property="og:site_name" content="El Hilo de la Historia">
     <meta property="og:title" content="El Hilo de la Historia | Crónica Histórica">
-    <meta property="og:description" content="Divulgación histórica, memoria democrática, entrevistas, geopolítica y actualidad en El Hilo de la Historia.">
+    <meta property="og:description" content="Divulgación histórica, memoria democrática, entrevistas y actualidad en El Hilo de la Historia.">
     <meta property="og:image" content="https://www.dehistoriasyguerras.com/escudo.png">
     <meta property="og:image:secure_url" content="https://www.dehistoriasyguerras.com/escudo.png">
     <meta property="og:image:type" content="image/png">
@@ -31,7 +31,7 @@
 
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="El Hilo de la Historia | Crónica Histórica">
-    <meta name="twitter:description" content="Divulgación histórica, memoria democrática, entrevistas, geopolítica y actualidad en El Hilo de la Historia.">
+    <meta name="twitter:description" content="Divulgación histórica, memoria democrática, entrevistas y actualidad en El Hilo de la Historia.">
     <meta name="twitter:image" content="https://www.dehistoriasyguerras.com/escudo.png">
     
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -48,7 +48,7 @@
           "alternateName": "De Historias y Guerras",
           "url": "https://www.dehistoriasyguerras.com/",
           "inLanguage": "es",
-          "description": "Crónica histórica, memoria democrática, entrevistas, geopolítica y actualidad.",
+          "description": "Crónica histórica, memoria democrática, entrevistas y actualidad.",
           "image": "https://www.dehistoriasyguerras.com/escudo.png",
           "publisher": {
             "@id": "https://www.dehistoriasyguerras.com/#person"
@@ -180,7 +180,7 @@
             flex-direction: row; 
             justify-content: center; 
             align-items: center; 
-            gap: 26px; 
+            gap: 28px; 
             position: relative; 
             overflow: hidden;
             min-height: 124px; 
@@ -206,15 +206,15 @@
             justify-content: center;
             align-items: center;
             z-index: 6;
-            min-height: 58px;
+            min-height: 64px;
         }
 
         header h1 { 
             font-family: 'Georgia', 'Times New Roman', serif; 
-            font-size: clamp(1.75rem, 4.45vw, 4.25rem); 
+            font-size: clamp(2rem, 5.1vw, 4.65rem); 
             margin: 0; 
             font-weight: 900; 
-            letter-spacing: 0.6px; 
+            letter-spacing: 3.5px; 
             color: var(--ink-black);
             text-transform: uppercase;
             line-height: 1;
@@ -222,7 +222,7 @@
             position: relative;
             z-index: 2;
             display: inline-flex;
-            align-items: baseline;
+            align-items: center;
         }
 
         header h1 span.title-char {
@@ -231,24 +231,24 @@
             will-change: opacity, transform;
         }
 
-        /* REPRODUCTOR CAMUFLADO EN LA "D" DE "DE": BOTÓN ROJO ESTILO YOUTUBE DEL MISMO TAMAÑO QUE LA LETRA */
+        /* REPRODUCTOR CAMUFLADO EN LA "D" DE "DE": BOTÓN ROJO ESTILO YOUTUBE MÁS GRANDE EN PC */
         .d-audio-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 0.78em;
-            height: 0.72em;
-            margin: 0 0.04em 0 0.02em;
+            width: 1.08em;
+            height: 0.78em;
+            margin: 0 0.12em 0 0.04em;
             padding: 0;
             border: none;
-            border-radius: 0.16em;
+            border-radius: 0.18em;
             background: var(--news-red);
             color: #ffffff;
             cursor: pointer;
-            vertical-align: baseline;
+            align-self: center;
             position: relative;
-            top: -0.02em;
-            box-shadow: 0 1px 3px rgba(184, 0, 0, 0.35);
+            top: 0;
+            box-shadow: 0 2px 6px rgba(184, 0, 0, 0.38);
             transition: opacity 0.7s ease, transform 0.2s ease, background-color 0.2s ease;
             flex-shrink: 0;
         }
@@ -481,30 +481,12 @@
             margin-bottom: 0;
         }
 
-        /* TARJETAS Y ACORDEONES */
+        /* TARJETAS */
         .video-card { 
             margin-bottom: 36px; 
             padding-bottom: 24px;
             border-bottom: 1px solid var(--border-color);
             display: block;
-        }
-
-        .accordion-trigger {
-            cursor: pointer;
-            padding: 18px 22px;
-            border-radius: 3px;
-            transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-            user-select: none;
-        }
-        .accordion-trigger:hover {
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-        }
-        .accordion-icon {
-            font-family: Arial, sans-serif;
-            font-weight: 400;
-            line-height: 1;
-            margin-left: 12px;
-            flex-shrink: 0;
         }
 
         /* =========================================================
@@ -1003,129 +985,6 @@
             line-height: 1.3;
         }
 
-        /* FACHADA DE REPRODUCCIÓN CON PORTADA Y BOTÓN DE PLAY (QUIJORNA) */
-        .yt-poster-facade {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            margin-top: 12px;
-            border-radius: 4px;
-            overflow: hidden;
-            background: #000;
-            cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
-        }
-        .yt-poster-facade img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            margin-top: 0;
-            transition: transform 0.35s ease;
-        }
-        .yt-poster-facade:hover img {
-            transform: scale(1.02);
-        }
-        .yt-play-btn {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 72px;
-            height: 72px;
-            border: none;
-            border-radius: 50%;
-            background: rgba(184, 0, 0, 0.92);
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
-            transition: transform 0.2s ease, background-color 0.2s ease;
-        }
-        .yt-poster-facade:hover .yt-play-btn {
-            transform: translate(-50%, -50%) scale(1.08);
-            background: var(--news-red-dark);
-        }
-        .yt-play-btn svg {
-            width: 28px;
-            height: 28px;
-            fill: currentColor;
-            margin-left: 4px;
-        }
-        .yt-player-box {
-            display: none;
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            margin-top: 12px;
-            border-radius: 4px;
-            overflow: hidden;
-            background: #000;
-        }
-        .yt-player-box iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-            display: block;
-        }
-        .yt-player-box.expanded-fallback {
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100dvh;
-            aspect-ratio: auto;
-            margin-top: 0;
-            border-radius: 0;
-            z-index: 9998;
-            background: #000;
-        }
-        .yt-close-expanded {
-            display: none;
-            position: fixed;
-            top: 14px;
-            right: 14px;
-            z-index: 9999;
-            background: rgba(0, 0, 0, 0.85);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            border-radius: 4px;
-            padding: 8px 12px;
-            font-size: 0.85rem;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .yt-player-box.expanded-fallback .yt-close-expanded {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .yt-fs-bar {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 8px;
-        }
-        .yt-fs-btn {
-            background: #222;
-            color: #fff;
-            border: none;
-            border-radius: 3px;
-            padding: 7px 13px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: background-color 0.2s ease;
-        }
-        .yt-fs-btn:hover {
-            background: var(--news-red);
-        }
-
         .video-card h3 { 
             font-family: 'Georgia', 'Times New Roman', serif; 
             font-size: 1.75rem; 
@@ -1151,25 +1010,6 @@
             background: #000; 
             margin-top: 12px; 
             border-radius: 3px;
-        }
-
-        /* ESTILOS ARTÍCULOS GENERALES */
-        .article-content h4 {
-            font-family: 'Georgia', 'Times New Roman', serif;
-            font-size: 1.32rem;
-            color: var(--ink-black);
-            margin-top: 34px;
-            border-bottom: 2px solid var(--news-red);
-            padding-bottom: 6px;
-            display: inline-block;
-        }
-        .article-content p { 
-            text-align: justify; 
-            hyphens: auto;
-            margin-bottom: 16px; 
-            font-size: 1.05rem; 
-            color: #222; 
-            line-height: 1.72;
         }
 
         .caption-note {
@@ -1268,7 +1108,15 @@
             }
             .header-logo { height: 50px; width: 50px; border-radius: 6px; flex-shrink: 0; }
             .titulos-container { flex: 1; justify-content: flex-start; min-width: 0; min-height: 54px; }
-            header h1 { font-size: clamp(0.95rem, 4.7vw, 1.48rem); text-align: left; letter-spacing: 0.2px; }
+            header h1 { font-size: clamp(0.95rem, 4.7vw, 1.48rem); text-align: left; letter-spacing: 0.2px; align-items: baseline; }
+            .d-audio-btn {
+                width: 0.78em;
+                height: 0.72em;
+                margin: 0 0.04em 0 0.02em;
+                border-radius: 0.16em;
+                align-self: baseline;
+                top: -0.02em;
+            }
             
             #lema-emergente {
                 left: 0;
@@ -1302,7 +1150,7 @@
             }
             nav button { 
                 padding: 10px 4px;
-                font-size: clamp(0.49rem, 2.08vw, 0.72rem);
+                font-size: clamp(0.55rem, 2.35vw, 0.75rem);
                 flex: 0 1 auto;
                 letter-spacing: 0px;
                 text-align: center;
@@ -1347,11 +1195,8 @@
             }
             .bio-manifiesto h3 { font-size: 1.2rem; }
             .bio-manifiesto p { font-size: 0.98rem; line-height: 1.58; }
-            .article-content p { text-align: left; hyphens: none; }
         }
     </style>
-    
-    <script src="https://www.youtube.com/iframe_api" async></script>
 </head>
 <body>
 
@@ -1388,8 +1233,7 @@
 
 <nav aria-label="Navegación principal">
     <button type="button" data-tab="bio" onclick="openTab('bio')">Bio</button>
-    <button type="button" data-tab="geopolitica" onclick="openTab('geopolitica')" id="btn-geopolitica">Geopolítica</button>
-    <button type="button" data-tab="espana" onclick="openTab('espana')">España</button>
+    <button type="button" data-tab="actualidad" onclick="openTab('actualidad')" id="btn-actualidad">Actualidad</button>
     <button type="button" data-tab="dehistoria" onclick="openTab('dehistoria')">Dehistoria</button>
     <button type="button" data-tab="entrevistas" onclick="openTab('entrevistas')">Entrevistas</button>
     <button type="button" data-tab="mis-videos" onclick="openTab('mis-videos')" id="defaultOpen">Mis Vídeos</button>
@@ -1422,166 +1266,7 @@
         </section>
     </div>
 
-    <div id="geopolitica" class="tab-content">
-    </div>
-
-    <!-- SECCIÓN ESPAÑA: SOLO SIGLO XX -->
-    <div id="espana" class="tab-content">
-        <div class="video-card accordion-trigger" onclick="toggleSection('sigloXX-content', this)" style="border-left: 5px solid var(--news-red); background-color: #faf9f6;">
-            <h3 style="margin:0; display:flex; justify-content:space-between; align-items:center;">
-                España en el siglo XX
-                <span class="accordion-icon" style="font-size: 1.5rem; color: var(--news-red);">+</span>
-            </h3>
-            <p style="margin: 6px 0 0 0; color: var(--muted-grey);">Archivo Audiovisual y Guerra Civil.</p>
-        </div>
-
-        <div id="sigloXX-content" style="display: none; padding: 10px 0 20px 0;">
-            <div class="video-card accordion-trigger" onclick="toggleSection('guerra-civil-content', this)" style="border-left: 3px solid #555; background-color: #f3f2ef; margin-bottom: 20px;">
-                <h4 style="margin:0; display:flex; justify-content:space-between; align-items:center; font-size: 1.2rem; border: none; padding: 0;">
-                    La Guerra Civil
-                    <span class="accordion-icon" style="font-size: 1.3rem; color: #555;">+</span>
-                </h4>
-            </div>
-
-            <div id="guerra-civil-content" class="article-content" style="display: none; padding: 30px; border: 1px solid var(--border-color); background: white; margin-bottom: 30px;">
-                <div class="video-card accordion-trigger" onclick="toggleSection('ruta-bunquer-content', this)" style="border-left: 4px solid var(--news-red); background-color: #f8f7f4; margin-bottom: 25px; padding: 18px 20px;">
-                    <h4 style="margin:0; display:flex; justify-content:space-between; align-items:center; font-size: 1.25rem; border: none; padding: 0;">
-                        De ruta por el búnker
-                        <span class="accordion-icon" style="font-size: 1.3rem; color: var(--news-red);">+</span>
-                    </h4>
-                    <p style="margin: 6px 0 0 0; color: var(--muted-grey); font-size: 0.95rem; text-align: left;">Fortificaciones, visitas sobre el terreno y memoria material de la Guerra Civil.</p>
-                </div>
-
-                <div id="ruta-bunquer-content" style="display: none; padding: 20px; border: 1px solid var(--border-color); background: #fcfcfb; margin-bottom: 35px;">
-                    <div class="video-card accordion-trigger" onclick="toggleSection('blockhaus13-content', this)" style="border-left: 3px solid #333; background-color: #f3f2ef; margin-bottom: 20px; padding: 15px 18px;">
-                        <h4 style="margin:0; display:flex; justify-content:space-between; align-items:center; font-size: 1.15rem; border: none; padding: 0;">
-                            Blockhaus-13 en Colmenar del Arroyo
-                            <span class="accordion-icon" style="font-size: 1.2rem; color: #333;">+</span>
-                        </h4>
-                        <p style="margin: 6px 0 0 0; color: var(--muted-grey); font-size: 0.92rem; text-align: left;">Fortín de hormigón armado (1938-1939), Bien de Interés Cultural en la Sierra Oeste madrileña.</p>
-                    </div>
-
-                    <div id="blockhaus13-content" style="display: none; padding: 22px; border: 1px solid var(--border-color); background: white; margin-bottom: 20px;">
-                        <h4 style="margin-top: 0; font-family: 'Georgia', serif;">Blockhaus-13 en Colmenar del Arroyo</h4>
-                        <p>Situado a unos dos kilómetros al noreste del casco urbano de <strong>Colmenar del Arroyo</strong> (cerca del kilómetro 33,670 de la M-510, hacia Navalagamella), el <strong>Blockhaus-13</strong> se levantó en un sector retaguardista y de control de comunicaciones tras la ocupación de la zona a finales de 1936 y la estabilización del frente tras la batalla de Brunete.</p>
-                        <p>Construido entre finales de 1938 y comienzos de 1939 por la <strong>2.ª Compañía del Batallón de Zapadores n.º 7</strong> (División 71), formaba parte de un plan proyectado de cerca de una veintena de fortines de hormigón armado inspirados en modelos de la Primera Guerra Mundial, del que fue el único concluido antes del final de la contienda. Su planta circular con cuatro nidos semiesféricos conectados por un ambulatorio interior abovedado con fusileras, patio central con escalinatas y posición superior está declarada <strong>Bien de Interés Cultural</strong> (Zona de Interés Arqueológico, Decreto 309/2019).</p>
-
-                        <div class="video-card" style="border:none; padding:0; margin-bottom: 30px;">
-                            <h4 style="margin-top:0; font-family:'Georgia', serif;">Vídeo 1: Exterior y ascenso con dron sobre los nidos del Blockhaus-13</h4>
-                            <video controls playsinline poster="poster_blockhaus13.jpg" preload="none" style="width:100%; height:auto; margin-top:10px;">
-                                <source src="video_1.mp4" type="video/mp4">
-                            </video>
-                        </div>
-
-                        <div class="video-card" style="border:none; padding:0; margin-bottom: 30px;">
-                            <h4 style="margin-top:0; font-family:'Georgia', serif;">Vídeo 2: Panorámica aérea del fortín y el entorno de Colmenar del Arroyo</h4>
-                            <video controls playsinline poster="poster_blockhaus13.jpg" preload="none" style="width:100%; height:auto; margin-top:10px;">
-                                <source src="video_2.mp4" type="video/mp4">
-                            </video>
-                        </div>
-
-                        <div class="video-card" style="border:none; padding:0; margin-bottom: 30px;">
-                            <h4 style="margin-top:0; font-family:'Georgia', serif;">Vídeo 3: Vista aérea sobre el patio central y las cúpulas de hormigón</h4>
-                            <video controls playsinline poster="poster_blockhaus13.jpg" preload="none" style="width:100%; height:auto; margin-top:10px;">
-                                <source src="video_3.mp4" type="video/mp4">
-                            </video>
-                        </div>
-
-                        <div class="video-card" style="border:none; padding:0; margin-bottom: 0;">
-                            <h4 style="margin-top:0; font-family:'Georgia', serif;">Vídeo 4: Detalle aéreo de la estructura superior y los nidos defensivos</h4>
-                            <video controls playsinline poster="poster_blockhaus13.jpg" preload="none" style="width:100%; height:auto; margin-top:10px;">
-                                <source src="video_4.mp4" type="video/mp4">
-                            </video>
-                        </div>
-                    </div>
-
-                    <div class="video-card accordion-trigger" onclick="toggleSection('quijorna-content', this)" style="border-left: 3px solid #333; background-color: #f3f2ef; margin-bottom: 20px; padding: 15px 18px;">
-                        <h4 style="margin:0; display:flex; justify-content:space-between; align-items:center; font-size: 1.15rem; border: none; padding: 0;">
-                            Fortificaciones de Quijorna
-                            <span class="accordion-icon" style="font-size: 1.2rem; color: #333;">+</span>
-                        </h4>
-                        <p style="margin: 6px 0 0 0; color: var(--muted-grey); font-size: 0.92rem; text-align: left;">Búnkeres y nidos de ametralladora en el sector de Quijorna (Guerra Civil).</p>
-                    </div>
-
-                    <div id="quijorna-content" style="display: none; padding: 22px; border: 1px solid var(--border-color); background: white;" onclick="event.stopPropagation()">
-                        <h4 style="margin-top: 0; font-family: 'Georgia', serif;">Fortificaciones de Quijorna</h4>
-                        <p>En los alrededores de <strong>Quijorna</strong>, en el sector occidental madrileño vinculado a los combates de la batalla de Brunete (julio de 1937) y a la consolidación de líneas defensivas en la zona, se conservan restos de fortificaciones de hormigón, nidos de ametralladora y posiciones de vigilancia integradas en el relieve.</p>
-
-                        <div class="video-card" style="border:none; padding:0; margin-bottom: 30px;">
-                            <h4 style="margin-top:0; font-family:'Georgia', serif;">Fortificaciones de Quijorna (1)</h4>
-                            <div id="facade-quijorna-1" class="yt-poster-facade" onclick="reproducirQuijorna(1, event)">
-                                <img src="quijorna_portada_1.jpg" alt="Vista aérea con dron de una fortificación de hormigón en Quijorna" class="no-modal" loading="lazy">
-                                <button type="button" class="yt-play-btn" aria-label="Reproducir Fortificaciones de Quijorna (1)">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
-                                </button>
-                            </div>
-                            <div id="wrapper-quijorna-1" class="yt-player-box">
-                                <div id="yt-quijorna-1" style="width:100%; height:100%;"></div>
-                                <button type="button" class="yt-close-expanded" onclick="cerrarAmpliadoQuijorna(1, event)">
-                                    <i class="fas fa-times" aria-hidden="true"></i> Cerrar
-                                </button>
-                            </div>
-                            <div class="yt-fs-bar">
-                                <button type="button" class="yt-fs-btn" onclick="pantallaCompletaQuijorna(1, event)">
-                                    <i class="fas fa-expand" aria-hidden="true"></i> Ampliar
-                                </button>
-                            </div>
-                            <p class="caption-note">
-                                Toma aérea con dron en zona de monte bajo y encinar que aproxima el plano a una fortificación de hormigón de perfil redondeado/abovedado situada en ladera junto a un sendero, concebida como búnker o casamata de protección y control del terreno.
-                            </p>
-                        </div>
-
-                        <div class="video-card" style="border:none; padding:0; margin-bottom: 0;">
-                            <h4 style="margin-top:0; font-family:'Georgia', serif;">Fortificaciones Quijorna (2)</h4>
-                            <div id="facade-quijorna-2" class="yt-poster-facade" onclick="reproducirQuijorna(2, event)">
-                                <img src="quijorna_portada_2.jpg" alt="Plano aéreo de posición fortificada de hormigón en ladera de Quijorna" class="no-modal" loading="lazy">
-                                <button type="button" class="yt-play-btn" aria-label="Reproducir Fortificaciones Quijorna (2)">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
-                                </button>
-                            </div>
-                            <div id="wrapper-quijorna-2" class="yt-player-box">
-                                <div id="yt-quijorna-2" style="width:100%; height:100%;"></div>
-                                <button type="button" class="yt-close-expanded" onclick="cerrarAmpliadoQuijorna(2, event)">
-                                    <i class="fas fa-times" aria-hidden="true"></i> Cerrar
-                                </button>
-                            </div>
-                            <div class="yt-fs-bar">
-                                <button type="button" class="yt-fs-btn" onclick="pantallaCompletaQuijorna(2, event)">
-                                    <i class="fas fa-expand" aria-hidden="true"></i> Ampliar
-                                </button>
-                            </div>
-                            <p class="caption-note">
-                                Plano aéreo en ladera despejada con matorral sobre una posición fortificada de hormigón con dominio visual sobre el entorno, propia de un búnker o nido de ametralladora/observatorio defensivo del sector de Quijorna.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <h3 style="font-family:'Georgia',serif; font-size:1.95rem; margin-top:0; margin-bottom:10px; color:var(--ink-black);">El Ojo de Hearst: La Guerra Civil</h3>
-                <p>Presentamos material inédito grabado originalmente para los noticiarios estadounidenses del magnate William Randolph Hearst.</p>
-
-                <div class="video-card" style="border:none; padding:0; margin-bottom: 40px;">
-                    <h4 style="margin-top:0; font-family:'Georgia', serif;">Pozuelo de Alarcón: Zona Cero (8 de enero, 1937)</h4>
-                    <video controls playsinline poster="portada_pozuelo.jpg" preload="none" style="width:100%; height:auto; margin-top:10px;">
-                        <source src="pozuelo.mp4" type="video/mp4">
-                    </video>
-                    <p class="caption-note">
-                        Documento histórico que muestra el estado de Pozuelo de Alarcón tras los combates en el frente de Madrid a comienzos de enero de 1937, reflejando los daños sufridos por la localidad durante la Guerra Civil.
-                    </p>
-                </div>
-
-                <div class="video-card" style="border:none; padding:0; margin-bottom: 0;">
-                    <h4 style="margin-top:0; font-family:'Georgia', serif;">Sierra de Teruel (1938): una película sobre la guerra civil grabada en plena guerra civil</h4>
-                    <video controls playsinline poster="portada_sierra.jpg" preload="none" style="width:100%; height:auto; margin-top:10px;">
-                        <source src="sierra.mp4" type="video/mp4">
-                    </video>
-                    <p class="caption-note">
-                        Dirigida por André Malraux bajo el título "Espoir, sierra de Teruel". Secuencia grabada en Tarragona.
-                    </p>
-                    <a href="https://vm.tiktok.com/ZNRfvCdMV/" class="btn-tiktok" target="_blank" rel="noopener noreferrer" style="margin-top:12px;">VER EXPLICACIÓN EN TIKTOK</a>
-                </div>
-            </div>
-        </div>
+    <div id="actualidad" class="tab-content">
     </div>
 
     <!-- SECCIÓN DEHISTORIA: ARTÍCULOS DE HISTORIA (PORTADA DE PERIÓDICO CLICABLE) -->
@@ -2641,22 +2326,7 @@ updateStats(); renderQuiz();
     }
 
     // =========================================================
-    // 3. DESPLEGABLES DE ESPAÑA
-    // =========================================================
-    function toggleSection(contentId, triggerElement) {
-        var content = document.getElementById(contentId);
-        var icon = triggerElement.querySelector('.accordion-icon');
-        if (content.style.display === "none" || content.style.display === "") {
-            content.style.display = "block";
-            if (icon) icon.innerText = "−";
-        } else {
-            content.style.display = "none";
-            if (icon) icon.innerText = "+";
-        }
-    }
-
-    // =========================================================
-    // 4. MODAL DE PANTALLA COMPLETA PARA PRESENTACIÓN Y CUESTIONARIO EVAU
+    // 3. MODAL DE PANTALLA COMPLETA PARA PRESENTACIÓN Y CUESTIONARIO EVAU
     // =========================================================
     function abrirModalEvau(templateId, title) {
         var tpl = document.getElementById(templateId);
@@ -2699,86 +2369,7 @@ updateStats(); renderQuiz();
     }
 
     // =========================================================
-    // 5. REPRODUCTOR QUIJORNA (YOUTUBE)
-    // =========================================================
-    const QUIJORNA_IDS = { 1: 'Q-82O9m55lY', 2: 'B5B3q0K0X5w' };
-    const quijornaPlayers = {};
-    let ytApiLista = false;
-    const colaQuijorna = [];
-
-    function onYouTubeIframeAPIReady() {
-        ytApiLista = true;
-        while (colaQuijorna.length > 0) {
-            const num = colaQuijorna.shift();
-            inicializarPlayerQuijorna(num);
-        }
-    }
-
-    function inicializarPlayerQuijorna(num) {
-        if (quijornaPlayers[num]) {
-            try { quijornaPlayers[num].playVideo(); } catch (e) {}
-            return;
-        }
-        quijornaPlayers[num] = new YT.Player('yt-quijorna-' + num, {
-            videoId: QUIJORNA_IDS[num],
-            playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, origin: window.location.origin },
-            events: {
-                onReady: function(event) { event.target.playVideo(); },
-                onStateChange: function(event) {
-                    if (event.data === YT.PlayerState.ENDED) {
-                        event.target.seekTo(0);
-                        event.target.pauseVideo();
-                    }
-                }
-            }
-        });
-    }
-
-    function reproducirQuijorna(num, event) {
-        if (event) event.stopPropagation();
-        var facade = document.getElementById('facade-quijorna-' + num);
-        var wrapper = document.getElementById('wrapper-quijorna-' + num);
-        if (facade) facade.style.display = 'none';
-        if (wrapper) wrapper.style.display = 'block';
-
-        if (ytApiLista && window.YT && window.YT.Player) {
-            inicializarPlayerQuijorna(num);
-        } else if (!colaQuijorna.includes(num)) {
-            colaQuijorna.push(num);
-        }
-    }
-
-    function pantallaCompletaQuijorna(num, event) {
-        if (event) event.stopPropagation();
-        var facade = document.getElementById('facade-quijorna-' + num);
-        var wrapper = document.getElementById('wrapper-quijorna-' + num);
-        if (facade && facade.style.display !== 'none') reproducirQuijorna(num);
-        if (!wrapper) return;
-
-        if (wrapper.requestFullscreen) {
-            wrapper.requestFullscreen().catch(function() {
-                wrapper.classList.add('expanded-fallback');
-                document.body.style.overflow = 'hidden';
-            });
-        } else if (wrapper.webkitRequestFullscreen) {
-            wrapper.webkitRequestFullscreen();
-        } else {
-            wrapper.classList.add('expanded-fallback');
-            document.body.style.overflow = 'hidden';
-        }
-    }
-
-    function cerrarAmpliadoQuijorna(num, event) {
-        if (event) event.stopPropagation();
-        var wrapper = document.getElementById('wrapper-quijorna-' + num);
-        if (wrapper) {
-            wrapper.classList.remove('expanded-fallback');
-            document.body.style.overflow = '';
-        }
-    }
-
-    // =========================================================
-    // 6. MODAL DE IMÁGENES AMPLIADAS + TECLA ESCAPE
+    // 4. MODAL DE IMÁGENES AMPLIADAS + TECLA ESCAPE
     // =========================================================
     function cerrarModalFoto() {
         document.getElementById('modal-foto').style.display = 'none';
@@ -2788,14 +2379,12 @@ updateStats(); renderQuiz();
         if (event.key === 'Escape') {
             cerrarModalFoto();
             cerrarModalEvau();
-            cerrarAmpliadoQuijorna(1);
-            cerrarAmpliadoQuijorna(2);
         }
     });
 
     // =========================================================
-    // 7. ANIMACIÓN DE CABECERA + AUDIO EN LA "D" ROJA ESTILO YOUTUBE
-    //    (NO SUENA AL ABRIR; APARECE AL FINAL CON MISMO TAMAÑO)
+    // 5. ANIMACIÓN DE CABECERA + AUDIO EN LA "D" ROJA ESTILO YOUTUBE
+    //    (NO SUENA AL ABRIR; APARECE AL FINAL)
     // =========================================================
     document.addEventListener("DOMContentLoaded", function() {
         openTab('bio');
