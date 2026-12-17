@@ -418,6 +418,10 @@
             cursor: pointer;
             transition: background-color 0.15s ease;
         }
+        .news-card-link { display:block; color:inherit; text-decoration:none; }
+        .news-card-link:focus-visible { outline:2px solid var(--news-red); outline-offset:4px; }
+        .news-card-static .news-card-media { background:#f1ede4; }
+        .news-card-static .news-card-media img { height:auto; object-fit:contain; }
         .news-card:first-child {
             padding-top: 6px;
         }
@@ -1141,6 +1145,39 @@
 
         <!-- PORTADA DEL PERIÓDICO (LISTA CLICABLE DE ARTÍCULOS) -->
         <div id="articles-portada" class="news-feed">
+            <article class="news-card news-card-static">
+                <a class="news-card-link" href="/torques-cuatro-piezas.html" aria-labelledby="torques-cuatro-piezas-title">
+                    <span class="news-card-topic">Arqueología · La plata prerromana · 1 de 3</span>
+                    <h3 class="news-card-title" id="torques-cuatro-piezas-title">Cuatro torques de plata, tres yacimientos</h3>
+                    <div class="news-card-media"><img src="/torques-cuatro-piezas.svg" width="1200" height="600" alt="Esquema de los cuatro torques de plata estudiados en tres yacimientos" loading="lazy"></div>
+                    <div class="news-card-byline">Guillermo García Delgado</div>
+                    <p class="news-card-summary">Un ocho en un collar hallado en Palencia, una serie de ochos en dos piezas de Burgos y tres en un ejemplar de Lugo permiten comparar una tradición orfebre que no fue igual en todas partes.</p>
+                    <span class="news-card-readmore"><span class="dash"></span> Leer artículo completo</span>
+                </a>
+            </article>
+
+            <article class="news-card news-card-static">
+                <a class="news-card-link" href="/torques-diseno-viajero.html" aria-labelledby="torques-diseno-viajero-title">
+                    <span class="news-card-topic">Arqueología · La plata prerromana · 2 de 3</span>
+                    <h3 class="news-card-title" id="torques-diseno-viajero-title">¿Cómo viajaba un diseño en la Edad del Hierro?</h3>
+                    <div class="news-card-media"><img src="/torques-diseno-viajero.svg" width="1200" height="600" alt="Tres mecanismos posibles de transmisión: ganadería, intercambio y artesanos" loading="lazy"></div>
+                    <div class="news-card-byline">Guillermo García Delgado</div>
+                    <p class="news-card-summary">Los torques de plata de la Meseta Norte y el noroeste comparten formas, pero no revelan una ruta única. El intercambio, los desplazamientos ganaderos y los artesanos itinerantes ofrecen explicaciones posibles.</p>
+                    <span class="news-card-readmore"><span class="dash"></span> Leer artículo completo</span>
+                </a>
+            </article>
+
+            <article class="news-card news-card-static">
+                <a class="news-card-link" href="/torques-prestigio.html" aria-labelledby="torques-prestigio-title">
+                    <span class="news-card-topic">Arqueología · La plata prerromana · 3 de 3</span>
+                    <h3 class="news-card-title" id="torques-prestigio-title">¿Quién podía llevar un torques?</h3>
+                    <div class="news-card-media"><img src="/torques-prestigio.svg" width="1200" height="600" alt="Esquema sobre el metal, el trabajo especializado y el posible prestigio asociado a los torques" loading="lazy"></div>
+                    <div class="news-card-byline">Guillermo García Delgado</div>
+                    <p class="news-card-summary">El metal precioso y el trabajo especializado hacían de estos collares un signo de distinción. Saber quién los llevaba es más difícil, sobre todo cuando aparecen en tesoros y no junto a quien los usó.</p>
+                    <span class="news-card-readmore"><span class="dash"></span> Leer artículo completo</span>
+                </a>
+            </article>
+
             <!-- ARTÍCULO 1 EN PORTADA -->
             <article class="news-card" role="button" tabindex="0" onclick="abrirArticuloHistoria('art-canton-1')" onkeydown="if(event.key==='Enter'||event.key===' ')abrirArticuloHistoria('art-canton-1')">
                 <span class="news-card-topic">Cantón de Cartagena · Primera República (1873)</span>
