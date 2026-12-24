@@ -126,7 +126,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .masthead-name { white-space: nowrap; }
 .masthead-monogram {
   display: inline-block;
-  vertical-align: -.045em;
+  vertical-align: -.16em;
   width: .67em;
   height: .74em;
   color: transparent;
