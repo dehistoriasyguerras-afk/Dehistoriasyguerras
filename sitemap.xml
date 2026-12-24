@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://elhilodelahistoria.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -62,5 +62,23 @@
   </url>
   <url>
     <loc>https://elhilodelahistoria.com/torques-prestigio.html</loc>
+  </url>
+  <url>
+    <loc>https://elhilodelahistoria.com/sargon-alejandro-conquistar-para-reinar.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://elhilodelahistoria.com/sargon-alejandro-hombres-y-dioses.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://elhilodelahistoria.com/sargon-alejandro-construccion-imperio.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
