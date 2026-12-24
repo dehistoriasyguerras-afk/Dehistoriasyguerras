@@ -184,7 +184,7 @@ nav button.active, nav a.active, nav a[aria-current="page"] {
 .editorial-article { background: var(--editorial-paper); }
 .editorial-article > main { max-width: 884px; padding-inline: 28px; margin: 28px auto 0; }
 .editorial-article .article { border-top: 2px solid var(--editorial-ink); padding-top: 20px; }
-.editorial-article .article h1, .editorial-interview h2.article-title, .press-headline {
+.editorial-article .article h1, .editorial-interview h1.article-title, .press-headline {
   font-family: var(--editorial-serif);
   font-size: clamp(2.1rem, 5.2vw, 3.7rem);
   font-weight: 680;
@@ -224,7 +224,7 @@ nav button.active, nav a.active, nav a[aria-current="page"] {
   hyphens: none;
   color: var(--editorial-ink);
 }
-.editorial-article .body h2, .editorial-interview .article-body h3, .press-body h4 {
+.editorial-article .body h2, .editorial-interview .article-body h2, .press-body h4 {
   font-family: var(--editorial-serif);
   font-size: clamp(1.37rem, 3.1vw, 1.78rem);
   font-weight: 660;
@@ -262,7 +262,7 @@ footer { background: var(--editorial-paper); border-top: 1px solid var(--editori
 footer a { color: var(--editorial-accent); }
 @media (max-width: 600px) {
   .editorial-article > main { padding-inline: 18px; margin-top: 18px; }
-  .editorial-article .article h1, .editorial-interview h2.article-title { font-size: clamp(2rem, 7.3vw, 2.55rem); }
+  .editorial-article .article h1, .editorial-interview h1.article-title { font-size: clamp(2rem, 7.3vw, 2.55rem); }
   .editorial-article .body, .editorial-interview .article-body, .press-body { font-size: 1.12rem; line-height: 1.73; }
   .bio-text p, .bio-manifiesto p { font-size: 1.02rem; }
 }
@@ -316,3 +316,9 @@ footer {
   color: #e4ded5;
 }
 footer a { color: #fffdfa; }
+
+/* Dossier navigation: small, editorial, and crawlable. */
+.collection-link { margin: 0 0 18px; font: 650 .85rem/1.55 var(--editorial-sans); }
+.collection-link a { color: var(--editorial-accent); text-decoration: none; border-bottom: 1px solid #bca3a0; }
+.collection-link a:hover { color: var(--editorial-accent-dark); border-bottom-color: var(--editorial-accent-dark); }
+.news-reader-counter[href] { text-decoration: underline; text-underline-offset: .17em; }
