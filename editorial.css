@@ -269,3 +269,50 @@ footer a { color: var(--editorial-accent); }
 @media (prefers-reduced-motion: reduce) {
   .tab-content, .news-reader, .news-card-media img { animation: none; transition: none; }
 }
+
+/* Signature accents: the warm paper remains, framed by ink and garnet. */
+nav {
+  background: #211f1e;
+  border-bottom: 3px solid var(--editorial-accent);
+  box-shadow: none;
+}
+nav button, nav a {
+  color: #fffdfa;
+  background: transparent;
+  border-bottom-color: transparent;
+}
+nav button:hover, nav a:hover {
+  background: #3a302e;
+  color: #fffdfa;
+}
+nav button.active, nav a.active, nav a[aria-current="page"] {
+  background: var(--editorial-accent);
+  color: #fffdfa;
+  border-bottom-color: #bf8281;
+}
+nav button:focus-visible, nav a:focus-visible {
+  outline: 2px solid #fffdfa;
+  outline-offset: -4px;
+}
+.newspaper-section-header {
+  position: relative;
+  border-top: 2px solid var(--editorial-ink);
+}
+.newspaper-section-header::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 84px;
+  height: 3px;
+  background: var(--editorial-accent);
+}
+.editorial-article .article {
+  border-top: 2px solid var(--editorial-accent);
+}
+footer {
+  background: #211f1e;
+  border-top: 3px solid var(--editorial-accent);
+  color: #e4ded5;
+}
+footer a { color: #fffdfa; }
