@@ -115,3 +115,62 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     font-size: clamp(1.25rem, 8.3vw, 2.6rem);
   }
 }
+
+/* Integrated newspaper wordmark. The separate logo is reserved for favicons. */
+#titulo-principal {
+  display: block;
+  text-align: center;
+  font-size: clamp(2.15rem, 6vw, 4.85rem);
+  line-height: 1.12;
+}
+.masthead-name { white-space: nowrap; }
+.masthead-monogram {
+  display: inline-block;
+  vertical-align: -.045em;
+  width: .67em;
+  height: .74em;
+  color: transparent;
+  background: url("/escudo.png?v=editorial") center / 1.10em 1.10em no-repeat;
+  mix-blend-mode: multiply;
+  margin-right: .015em;
+}
+.masthead-thread {
+  position: relative;
+  display: inline-block;
+}
+.masthead-thread::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: -.04em;
+  right: -.09em;
+  height: .14em;
+  bottom: -.115em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14' preserveAspectRatio='none'%3E%3Cpath d='M1 10C32 3 55 4 89 7S133 12 159 1C138 13 114 14 88 10S31 5 1 10Z' fill='%231a1a1a'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+@media (max-width: 600px) {
+  #zona-cabecera, #zona-cabecera .titulos-container { justify-content:center; }
+  #titulo-principal { font-size: clamp(1.35rem, 9.2vw, 2.9rem); }
+}
+@media (forced-colors: active) {
+  .masthead-monogram { background: none; color: CanvasText; width: auto; height: auto; }
+}
+
+/* Same wordmark at a more compact scale on individual articles and interviews. */
+header .article-masthead {
+  display: inline-block;
+  color: #141414;
+  font-family: "Chomsky", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 5.2vw, 2.45rem);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+}
+header .article-masthead h1 {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  margin: 0;
+}
